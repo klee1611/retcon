@@ -169,3 +169,5 @@ pnpm test:e2e                       # Playwright guided tour (mock backend)
 ```
 
 Set `RETCON_TEST_DB` to give each test run its own database.
+
+License: MIT. See [LICENSE](LICENSE).
