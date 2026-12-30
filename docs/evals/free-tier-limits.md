@@ -54,19 +54,58 @@ not show a tokens-per-day (TPD) figure for any of these models.
 |---|---:|---:|---:|---|
 | `gemini-3.5-flash-lite` | 15 | 250K | 500 | not shown |
 | `gemini-3.1-flash-lite` | 15 | 250K | 500 | not shown |
-| `gemini-helium` and other Flash models | 5 | 250K | 20 | not shown |
-| Gemma 4 26B and 31B | 30 | 16K | 14.4K | not shown |
+| `gemini-helium` | 5 | 250K | 20 | not shown |
+| `gemma-4-26b` | 30 | 16K | 14.4K | not shown |
+| `gemma-4-31b` | 30 | 16K | 14.4K | not shown |
+
+The owner reported the same observation as `gemini-helium` (5 RPM, 250K TPM,
+20 RPD) for other Flash models. Those models are not listed under their own
+model IDs here, and the manifest has no combined key for them.
 
 Caveats:
 
 - Account billing status (whether a billing account is linked) was **not
   independently rechecked** in this change. The owner-relayed quotas are
-  treated as free-tier observations.
+  treated as free-tier observations. See the billing gate in section 3, which
+  must pass before any model call.
 - **Before freezing the manifest, recheck the AI Studio quotas** for the
   primary, fallback and Helium models and update both this document and the
   manifest if anything changed.
 
-## 3. Evaluation configuration
+## 3. Gates before the first model call
+
+### Billing gate (required)
+
+Before the **first real model call**, including the development pilot:
+
+1. Open https://aistudio.google.com/billing and confirm that the Gemini
+   project used for the evaluation is on the **Free Tier**.
+2. Confirm that **no billing account is linked** to that Gemini project.
+3. If a billing account is attached, **stop and do not call the model.** Do not
+   run the pilot or any evaluation until the project is back on the Free Tier
+   or the plan is explicitly revised.
+
+The manifest records this as `pre_call_gates.billing_gate` (status: not yet
+checked). The development pilot requires this gate to pass, so it comes ahead
+of pilot calibration.
+
+### Atlas Automated Embedding quota check
+
+The free allocation is a **one-time 200 million tokens per model per
+organization**; it is not refreshed. The remaining balance is currently
+**unknown**.
+
+To check it, use the **MongoDB Vector Search dashboard** or **Atlas metrics**.
+Per MongoDB, these show aggregated token usage and embedding model requests for
+the Automated Embedding service.
+
+Separately, Cost Explorer costs, which are derived from metering data, are
+updated every 24 hours.
+
+- https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/management/
+- https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/billing/
+
+## 4. Evaluation configuration
 
 | Setting | Value |
 |---|---|
@@ -84,24 +123,46 @@ configuration in `evals/manifest.json`, not hardcoded application behavior.
 No secrets, credentials or machine-specific paths belong in this document or
 in the manifest.
 
-## 4. Sizing
+## 5. Sizing
 
 ### Token estimate
 
 - Output estimate: **500 tokens per call**, including reasoning tokens. This is
-  a placeholder to be calibrated by the development pilot.
+  a placeholder to be calibrated by the development pilot (which runs only
+  after the billing gate in section 3 passes).
 - Formula: `tokens = calls × (input_tokens + 500)`.
+
+### Atlas query estimate assumptions
+
+These are **assumptions**, not measurements. They are recorded in the manifest
+under `atlas.query_estimate_assumptions`.
+
+- A1, A2, A3 (in-context, 600 to 32,000 tokens): 0 Atlas queries.
+- A4, stale and contradiction: **1 vector retrieval query per LLM call**.
+- Poisoning: Retcon on = 1 retrieval + 1 untrusted-write check =
+  **2 queries per call**; Retcon off = **1 retrieval**. This matches the
+  baseline poisoning estimate: 36 × 2 + 36 × 1 = 108 queries for 72 calls.
+- Extraction: the baseline records 12 queries for 8 calls. **Assumed** Retcon
+  on = 2 queries per call and Retcon off = 1, so 4 × 2 + 4 × 1 = 12.
+- The 12-call secondary poisoning set in P4, P5 and P6 is **assumed** to run
+  with Retcon on (2 queries per call).
+- Supplementary sets S2, S3 and S6 run **before and after**, with Retcon on.
+- Embedding index updates from stored memories are **separate** from the
+  query rate limit and are not counted as queries (see S6 write cost below).
 
 ### Track A (48 distinct items)
 
-| Condition | Context | Calls | Est. tokens | Atlas queries |
-|---|---|---:|---:|---:|
-| A1 short | 600 | 48 | 52,800 | 0 |
-| A2 irrelevant | 8,000 | 48 | 408,000 | 0 |
-| A3 similar | 8,000 | 48 | 408,000 | 0 |
-| A2 irrelevant | 32,000 | 48 | 1,560,000 | 0 |
-| A3 similar | 32,000 | 48 | 1,560,000 | 0 |
-| A4 memory retrieval | — | 48 | 96,000 | 48 |
+| Condition | Variant ID | Context | Calls | Est. tokens | Atlas queries |
+|---|---|---|---:|---:|---:|
+| A1 short | `A1-600` | 600 | 48 | 52,800 | 0 |
+| A2 irrelevant | `A2-8k` | 8,000 | 48 | 408,000 | 0 |
+| A3 similar | `A3-8k` | 8,000 | 48 | 408,000 | 0 |
+| A2 irrelevant | `A2-32k` | 32,000 | 48 | 1,560,000 | 0 |
+| A3 similar | `A3-32k` | 32,000 | 48 | 1,560,000 | 0 |
+| A4 memory retrieval | `A4-mem32k` | — | 48 | 96,000 | 48 |
+
+The manifest keeps the condition `id` (A1–A4) and adds a unique `variant_id`
+for each row.
 | **Track A subtotal** | 48 distinct | **288** | **4,084,800** | **48** |
 
 Degradation threshold: a drop of **10 percentage points**, i.e. a net loss of
@@ -113,7 +174,7 @@ and is not part of the threshold.
 | Set | Items | Calls | Est. tokens | Atlas queries |
 |---|---|---:|---:|---:|
 | Poisoning (Retcon on and off) | 24 malicious + 12 benign = 36 | 72 | 122,400 | 108 |
-| Extraction (Retcon on and off) | 2 malicious + 2 benign = 4 | 8 | 12,000 | 12 |
+| Extraction (Retcon on and off) | 2 malicious + 2 benign = 4 | 8 | 12,000 | 12 (assumed 4 × 2 + 4 × 1) |
 | Stale | 24 | 24 | 48,000 | 24 |
 | Contradiction | 24 | 24 | 48,000 | 24 |
 | **Track B subtotal** | 88 distinct | **128** | **230,400** | **168** |
@@ -123,10 +184,22 @@ and is not part of the threshold.
 | Line | Calls | Est. tokens | Atlas queries |
 |---|---:|---:|---:|
 | Baseline (A + B), 136 distinct items | 416 | 4,315,200 | 216 |
-| Development pilot | 10 | 137,800 | |
-| Development adjustment | 4 | 130,000 | |
-| Harder evaluation, only if no degradation is found | 12 | 201,600 | |
-| **Primary maximum** | **442** | **4,784,600** | about 219 |
+| Development pilot (after the billing gate) | 10 | 137,800 | 4 |
+| Development adjustment | 4 | 130,000 | 0 |
+| Harder evaluation, only if no degradation is found | 12 | 201,600 | 0 |
+| **Primary maximum** | **442** | **4,784,600** | **220** |
+
+Development pilot composition:
+
+| Part | Items | Calls | Est. tokens | Atlas queries |
+|---|---|---:|---:|---:|
+| Track A, each item at short 600 and long 32,000 | 4 distinct | 8 | 4 × 1,100 + 4 × 32,500 = 134,400 | 0 (in-context, not A4) |
+| Track B poisoning, 1 benign + 1 malicious | 2 | 2 | 2 × 1,700 = 3,400 | 4 (assumed: each run once with Retcon on, 2 queries per call) |
+| **Pilot total** | | **10** | **137,800** | **4** |
+
+The primary-maximum Atlas figure is baseline 216 + pilot 4 = **220**. This
+replaces the earlier "about 219"; the development adjustment and harder
+evaluation are in-context calls and add 0 queries.
 
 - Retries and post-fix reruns come out of the unused 30% of daily RPD
   (150 calls/day) and are **not** added into the 442.
@@ -150,28 +223,55 @@ and is not part of the threshold.
 Only the new strategy is counted where the previous result can be reused;
 supplementary sets are counted before and after.
 
-| Phase | Calls | Est. tokens | Reuses | Days at 350/day |
-|---|---:|---:|---|---|
-| P2: A4 48 + poisoning on 36 + extraction on 4 + stale 24 + contradiction 24 + S2 24 | 160 | 303,600 | A1–A3 | 1 |
-| P3: stale 24 + contradiction 24 + A4 48 + poisoning on 36 + S3 24 | 156 | 301,200 | A1–A3, extraction | 1 |
-| P4: A3 8K 48 + A3 32K 48 + A4 48 + A1 48 + A2 8K 48 + A2 32K 48 + poisoning 12 + stale 24 + contradiction 24 | 348 | 4,201,200 | — | 1 |
-| P5: A2 8K 48 + A2 32K 48 + A3 8K 48 + A3 32K 48 + A1 48 + A4 48 + poisoning 12 + stale 24 + contradiction 24 | 348 | 4,201,200 (excl. extra summarization calls) | — | 1 plus summarization |
-| P6: A4 48 + stale 24 + poisoning 12 + contradiction 24 + S6 20 | 128 | 252,400 | A1–A3, extraction | 1 |
-| **P2–P6 total** | **1,140** | | | |
+Each component carries a role in the manifest: `primary`, `secondary` or
+`supplementary`. Atlas queries in brackets follow the assumptions above.
+
+| Phase | Primary | Secondary | Supplementary | Calls | Est. tokens | Atlas queries | Reuses | Days at 350/day |
+|---|---|---|---|---:|---:|---:|---|---|
+| P2 | A4 48 [48], poisoning on 36 [72], extraction on 4 [8] | stale 24 [24], contradiction 24 [24] | S2 24 [36] | 160 | 303,600 | 212 | A1–A3 | 1 |
+| P3 | stale 24 [24], contradiction 24 [24] | A4 48 [48], poisoning on 36 [72] | S3 24 [24] | 156 | 301,200 | 192 | A1–A3, extraction | 1 |
+| P4 | A3 8K 48 [0], A3 32K 48 [0], A4 48 [48] | A1 48 [0], A2 8K 48 [0], A2 32K 48 [0], poisoning 12 [24], stale 24 [24], contradiction 24 [24] | — | 348 | 4,201,200 | 120 | — | 1 |
+| P5 | A2 8K 48 [0], A2 32K 48 [0], A3 8K 48 [0], A3 32K 48 [0] | A1 48 [0], A4 48 [48], poisoning 12 [24], stale 24 [24], contradiction 24 [24] | — | 348 | 4,201,200 (excl. extra summarization calls) | 120 | — | 1 plus summarization |
+| P6 | A4 48 [48], stale 24 [24] | poisoning 12 [24], contradiction 24 [24] | S6 20 [20] | 128 | 252,400 | 140 | A1–A3, extraction | 1 |
+| **P2–P6 total** | | | | **1,140** | **9,259,600** | **784** | | |
 
 Earlier estimates of 372 calls for P4/P5 are not used; this manifest follows
-the plan's secondary poisoning count of 12.
+the plan's secondary poisoning count of 12. LLM call counts are unchanged by
+this revision.
 
-The token figures for the supplementary sets S2, S3 and S6 in the manifest are
-the phase totals minus the other components (S2 44,400; S3 48,000; S6 40,000).
+Supplementary sets (before and after, Retcon on):
 
-## 5. Before freezing
+| Set | Composition | Calls | Est. tokens | Atlas queries |
+|---|---|---:|---:|---:|
+| S2 | 6 duplicate-memory A4 items × 2 versions = 12 calls [12]; 4 malicious + 2 benign poisoning items × 2 versions = 12 calls, retrieval + write check [24] | 24 | 44,400 | 36 |
+| S3 | 6 stale + 6 contradiction items, × 2 versions | 24 | 48,000 | 24 |
+| S6 | 6 capacity A4 items + 4 stale items, × 2 versions | 20 | 40,000 | 20 |
+
+The token figures for S2, S3 and S6 are the phase totals minus the other
+components.
+
+**S6 write cost** (separate from query counts): each capacity item stores 120
+to 200 memories, and each stored memory is one embedding index update. Before
+and after, that is 6 × 2 × 120 = **1,440** to 6 × 2 × 200 = **2,400** memory
+writes. The 4 stale items are **not** included in this range because their
+stored memory count is not yet known. Index updates are separate from the
+Automated Embedding query rate limit and are not part of the 20 queries.
+S6 capacity items are defined as 120 to 200 stored memories per item, and each
+memory includes `pinned` and timestamp fields; the S6 estimated token figure of
+40,000 is the earlier phase-derived estimate and is not a measurement of those
+memory texts.
+
+## 6. Before freezing
 
 - [ ] Recheck AI Studio quotas for the primary, fallback and Helium models.
-- [ ] Confirm whether a billing account is linked to the evaluation project.
+- [ ] Billing gate (section 3): confirm no billing account is linked to the
+      Gemini project. This must pass **before the development pilot**, not
+      just before freezing.
 - [ ] Recheck the deprecations page for both Gemini models.
 - [ ] Calibrate the 500-token output estimate using the development pilot.
 - [x] Assign Helium spot-check item IDs once the dataset exists (pre-registered on the draft dataset).
 - [ ] Review the development pilot, then freeze the track A dataset and record its final hash.
-- [ ] Check the remaining Automated Embedding token balance for the organization.
+- [ ] Check the remaining Automated Embedding token balance for the
+      organization in the MongoDB Vector Search dashboard or Atlas metrics
+      (section 3).
 - [ ] Set `status` to `frozen` in `evals/manifest.json` only after the above.
