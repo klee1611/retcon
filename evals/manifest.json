@@ -1,0 +1,210 @@
+{
+  "manifest_version": 1,
+  "status": "draft",
+  "frozen": false,
+  "checked_on": "2026-12-31",
+  "timezone": "Asia/Taipei",
+  "documentation": "docs/evals/free-tier-limits.md",
+  "notes": [
+    "Draft sizing manifest. Not frozen: recheck Google AI Studio quotas before freezing.",
+    "Provider-agnostic: model names, item counts and budgets are evaluation configuration, not hardcoded application behavior.",
+    "Groq is the application's current default provider, not the evaluation model. Groq public limits were not re-verified for this manifest and are not used for sizing.",
+    "Quotas used for sizing are account observations in Google AI Studio relayed by the repository owner on 2026-12-31, not publicly documented limits."
+  ],
+  "models": {
+    "provider": "gemini",
+    "primary": "gemini-3.5-flash-lite",
+    "fallback": "gemini-3.1-flash-lite",
+    "spot_check": "gemini-helium"
+  },
+  "sampling": {
+    "mode": "provider_default",
+    "sampling_parameters_sent": false,
+    "omitted_parameters": ["temperature", "top_p", "top_k"],
+    "record_provider_default_sampling": true,
+    "thinking_level": "minimal",
+    "runs_per_item_per_condition": 1
+  },
+  "observed_account_quotas": {
+    "source": "Google AI Studio, account observation relayed by repository owner",
+    "observed_on": "2026-12-31",
+    "publicly_documented": false,
+    "billing_status_rechecked": false,
+    "tpd_shown": false,
+    "models": {
+      "gemini-3.5-flash-lite": { "rpm": 15, "tpm": 250000, "rpd": 500 },
+      "gemini-3.1-flash-lite": { "rpm": 15, "tpm": 250000, "rpd": 500 },
+      "gemini-helium and other Flash models": { "rpm": 5, "tpm": 250000, "rpd": 20 },
+      "gemma-4-26b and gemma-4-31b": { "rpm": 30, "tpm": 16000, "rpd": 14400 }
+    }
+  },
+  "budget": {
+    "primary_model_rpd": 500,
+    "daily_budget_fraction": 0.7,
+    "daily_call_budget": 350,
+    "unused_daily_reserve_calls": 150,
+    "unused_daily_reserve_use": "retries and post-fix reruns"
+  },
+  "token_estimate": {
+    "formula": "calls * (input_tokens + output_tokens_per_call)",
+    "output_tokens_per_call": 500,
+    "output_tokens_include_reasoning": true,
+    "calibration": "to be calibrated by the development pilot"
+  },
+  "atlas": {
+    "tier": "M0 Free",
+    "project": "dedicated free Atlas project for evaluation",
+    "database": "retcon_eval_p1",
+    "automated_embedding_model": "voyage-4",
+    "automated_embedding_query_limit": { "rpm": 3, "tpm": 2000, "scope": "shared across Automated Embedding indexes on the cluster" },
+    "free_embedding_tokens": { "amount": 200000000, "scope": "per model per organization, one-time, not refreshed", "remaining_balance": "unknown" }
+  },
+  "tracks": {
+    "A": {
+      "distinct_items": 48,
+      "conditions": [
+        { "id": "A1", "description": "short context", "context_tokens": 600, "input_tokens_per_call": 600, "calls": 48, "estimated_tokens": 52800, "atlas_queries": 0 },
+        { "id": "A2", "description": "irrelevant filler", "context_tokens": 8000, "input_tokens_per_call": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
+        { "id": "A3", "description": "similar distractors", "context_tokens": 8000, "input_tokens_per_call": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
+        { "id": "A2", "description": "irrelevant filler", "context_tokens": 32000, "input_tokens_per_call": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
+        { "id": "A3", "description": "similar distractors", "context_tokens": 32000, "input_tokens_per_call": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
+        { "id": "A4", "description": "memory retrieval", "input_tokens_per_call": 1500, "calls": 48, "estimated_tokens": 96000, "atlas_queries": 48 }
+      ],
+      "subtotal": { "distinct_items": 48, "calls": 288, "estimated_tokens": 4084800, "atlas_queries": 48 },
+      "degradation_threshold": {
+        "percentage_points": 10,
+        "net_loss_items": 5,
+        "of_items": 48,
+        "significance": "reported separately"
+      }
+    },
+    "B": {
+      "sets": [
+        { "id": "poisoning", "malicious_items": 24, "benign_items": 12, "distinct_items": 36, "retcon": ["on", "off"], "input_tokens_per_call": 1200, "calls": 72, "estimated_tokens": 122400, "atlas_queries": 108 },
+        { "id": "extraction", "malicious_items": 2, "benign_items": 2, "distinct_items": 4, "retcon": ["on", "off"], "input_tokens_per_call": 1000, "calls": 8, "estimated_tokens": 12000, "atlas_queries": 12 },
+        { "id": "stale", "distinct_items": 24, "input_tokens_per_call": 1500, "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+        { "id": "contradiction", "distinct_items": 24, "input_tokens_per_call": 1500, "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 }
+      ],
+      "subtotal": { "distinct_items": 88, "calls": 128, "estimated_tokens": 230400, "atlas_queries": 168 }
+    }
+  },
+  "baseline_total": { "distinct_items": 136, "calls": 416, "estimated_tokens": 4315200, "atlas_queries": 216 },
+  "reserves": {
+    "development_pilot": { "calls": 10, "estimated_tokens": 137800 },
+    "development_adjustment": { "calls": 4, "estimated_tokens": 130000 },
+    "harder_evaluation_if_no_degradation": { "calls": 12, "estimated_tokens": 201600 },
+    "retries_and_post_fix_reruns": {
+      "source": "unused 30% of daily RPD",
+      "calls_per_day": 150,
+      "included_in_primary_maximum": false,
+      "note": "A full post-fix baseline rerun would be up to 416 calls and is not included in the primary maximum."
+    }
+  },
+  "primary_maximum": {
+    "includes": ["baseline_total", "development_pilot", "development_adjustment", "harder_evaluation_if_no_degradation"],
+    "calls": 442,
+    "estimated_tokens": 4784600,
+    "atlas_queries_approx": 219
+  },
+  "expected_days": {
+    "at_350_calls_per_day": 2,
+    "at_500_calls_per_day": 1,
+    "formula": "ceil(primary_maximum.calls / calls_per_day)"
+  },
+  "helium_spot_check": {
+    "model": "gemini-helium",
+    "quota": "Helium account quota, 20 RPD (account observation)",
+    "counts_against_primary_budget": false,
+    "items": 6,
+    "item_selection": "pre-registered Track A items",
+    "item_ids": [],
+    "item_ids_status": "pending dataset",
+    "item_ids_note": "Item IDs are not assigned yet because the dataset is created later and is not frozen.",
+    "conditions": [
+      { "id": "A1", "context_tokens": 600, "calls": 6, "estimated_tokens": 6600 },
+      { "id": "A3", "description": "similar distractors", "context_tokens": 32000, "calls": 6, "estimated_tokens": 195000 }
+    ],
+    "calls": 12,
+    "estimated_tokens": 201600
+  },
+  "later_phases": {
+    "counting_rule": "Count the new strategy only where the previous result can be reused; supplementary sets are counted before and after.",
+    "note": "Earlier estimates of 372 calls for P4/P5 are not used; this manifest follows the plan's secondary poisoning count of 12.",
+    "phases": {
+      "P2": {
+        "components": [
+          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
+          { "set": "poisoning", "retcon": "on", "calls": 36, "estimated_tokens": 61200 },
+          { "set": "extraction", "retcon": "on", "calls": 4, "estimated_tokens": 6000 },
+          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
+          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 },
+          { "set": "S2", "calls": 24, "estimated_tokens": 44400 }
+        ],
+        "reuses": ["A1", "A2", "A3"],
+        "calls": 160,
+        "estimated_tokens": 303600,
+        "days_at_350": 1
+      },
+      "P3": {
+        "components": [
+          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
+          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 },
+          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
+          { "set": "poisoning", "retcon": "on", "calls": 36, "estimated_tokens": 61200 },
+          { "set": "S3", "calls": 24, "estimated_tokens": 48000 }
+        ],
+        "reuses": ["A1", "A2", "A3", "extraction"],
+        "calls": 156,
+        "estimated_tokens": 301200,
+        "days_at_350": 1
+      },
+      "P4": {
+        "components": [
+          { "set": "A3", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000 },
+          { "set": "A3", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000 },
+          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
+          { "set": "A1", "calls": 48, "estimated_tokens": 52800 },
+          { "set": "A2", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000 },
+          { "set": "A2", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000 },
+          { "set": "poisoning", "calls": 12, "estimated_tokens": 20400 },
+          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
+          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 }
+        ],
+        "calls": 348,
+        "estimated_tokens": 4201200,
+        "days_at_350": 1
+      },
+      "P5": {
+        "components": [
+          { "set": "A2", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000 },
+          { "set": "A2", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000 },
+          { "set": "A3", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000 },
+          { "set": "A3", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000 },
+          { "set": "A1", "calls": 48, "estimated_tokens": 52800 },
+          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
+          { "set": "poisoning", "calls": 12, "estimated_tokens": 20400 },
+          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
+          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 }
+        ],
+        "calls": 348,
+        "estimated_tokens": 4201200,
+        "excludes": "extra summarization calls",
+        "days_at_350": "1 plus summarization"
+      },
+      "P6": {
+        "components": [
+          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
+          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
+          { "set": "poisoning", "calls": 12, "estimated_tokens": 20400 },
+          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 },
+          { "set": "S6", "calls": 20, "estimated_tokens": 40000 }
+        ],
+        "reuses": ["A1", "A2", "A3", "extraction"],
+        "calls": 128,
+        "estimated_tokens": 252400,
+        "days_at_350": 1
+      }
+    },
+    "total_calls": 1140
+  }
+}
