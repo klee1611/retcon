@@ -1,5 +1,6 @@
-# Planning docs stay local (per request)
-docs/
+# Planning docs stay local (per request); evaluation docs are committed
+docs/*
+!docs/evals/
 
 # Secrets
 .env
