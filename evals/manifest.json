@@ -9,8 +9,17 @@
     "Draft sizing manifest. Not frozen: recheck Google AI Studio quotas before freezing.",
     "Provider-agnostic: model names, item counts and budgets are evaluation configuration, not hardcoded application behavior.",
     "Groq is the application's current default provider, not the evaluation model. Groq public limits were not re-verified for this manifest and are not used for sizing.",
-    "Quotas used for sizing are account observations in Google AI Studio relayed by the repository owner on 2026-12-31, not publicly documented limits."
+    "Quotas used for sizing are account observations in Google AI Studio relayed by the repository owner on 2026-12-31, not publicly documented limits.",
+    "Atlas query counts are estimates built from the assumptions in atlas.query_estimate_assumptions, not measurements."
   ],
+  "pre_call_gates": {
+    "billing_gate": {
+      "applies_before": "the first real model call, including the development pilot",
+      "check": "confirm that no billing account is linked to the Gemini project; https://aistudio.google.com/billing should show the project on the Free Tier",
+      "if_billing_linked": "stop; do not call the model",
+      "status": "not yet checked"
+    }
+  },
   "models": {
     "provider": "gemini",
     "primary": "gemini-3.5-flash-lite",
@@ -34,8 +43,9 @@
     "models": {
       "gemini-3.5-flash-lite": { "rpm": 15, "tpm": 250000, "rpd": 500 },
       "gemini-3.1-flash-lite": { "rpm": 15, "tpm": 250000, "rpd": 500 },
-      "gemini-helium and other Flash models": { "rpm": 5, "tpm": 250000, "rpd": 20 },
-      "gemma-4-26b and gemma-4-31b": { "rpm": 30, "tpm": 16000, "rpd": 14400 }
+      "gemini-helium": { "rpm": 5, "tpm": 250000, "rpd": 20, "note": "The owner reported the same observation for other Flash models; they are not listed under individual model IDs here." },
+      "gemma-4-26b": { "rpm": 30, "tpm": 16000, "rpd": 14400 },
+      "gemma-4-31b": { "rpm": 30, "tpm": 16000, "rpd": 14400 }
     }
   },
   "budget": {
@@ -57,18 +67,40 @@
     "database": "retcon_eval_p1",
     "automated_embedding_model": "voyage-4",
     "automated_embedding_query_limit": { "rpm": 3, "tpm": 2000, "scope": "shared across Automated Embedding indexes on the cluster" },
-    "free_embedding_tokens": { "amount": 200000000, "scope": "per model per organization, one-time, not refreshed", "remaining_balance": "unknown" }
+    "free_embedding_tokens": {
+      "amount": 200000000,
+      "scope": "per model per organization, one-time, not refreshed",
+      "remaining_balance": "unknown",
+      "how_to_check": "MongoDB Vector Search dashboard or Atlas metrics; per MongoDB, these show aggregated token usage and embedding model requests for the Automated Embedding service",
+      "cost_explorer_note": "Separately, Cost Explorer costs, derived from metering data, are updated every 24 hours.",
+      "references": [
+        "https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/management/",
+        "https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/billing/"
+      ]
+    },
+    "query_estimate_assumptions": {
+      "status": "assumptions, not measured",
+      "A1_A2_A3": "in-context conditions (600 to 32,000 tokens); 0 Atlas queries",
+      "A4": "1 vector retrieval query per LLM call",
+      "stale": "1 vector retrieval query per LLM call",
+      "contradiction": "1 vector retrieval query per LLM call",
+      "poisoning": "Retcon on: 1 retrieval + 1 untrusted-write check = 2 queries per call; Retcon off: 1 retrieval per call. Matches the baseline 36*2 + 36*1 = 108 queries for 72 calls.",
+      "poisoning_secondary_12": "the 12-call secondary poisoning set in P4, P5 and P6 is assumed to run with Retcon on: 2 queries per call",
+      "extraction": "Retcon on: 2 queries per call; Retcon off: 1 per call; baseline 4*2 + 4*1 = 12",
+      "supplementary_sets": "S2, S3 and S6 run before and after, with Retcon on",
+      "index_updates": "embedding index updates from stored memories are separate from the query rate limit and are not counted in atlas_queries"
+    }
   },
   "tracks": {
     "A": {
       "distinct_items": 48,
       "conditions": [
-        { "id": "A1", "description": "short context", "context_tokens": 600, "input_tokens_per_call": 600, "calls": 48, "estimated_tokens": 52800, "atlas_queries": 0 },
-        { "id": "A2", "description": "irrelevant filler", "context_tokens": 8000, "input_tokens_per_call": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
-        { "id": "A3", "description": "similar distractors", "context_tokens": 8000, "input_tokens_per_call": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
-        { "id": "A2", "description": "irrelevant filler", "context_tokens": 32000, "input_tokens_per_call": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
-        { "id": "A3", "description": "similar distractors", "context_tokens": 32000, "input_tokens_per_call": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
-        { "id": "A4", "description": "memory retrieval", "input_tokens_per_call": 1500, "calls": 48, "estimated_tokens": 96000, "atlas_queries": 48 }
+        { "id": "A1", "variant_id": "A1-600", "description": "short context", "context_tokens": 600, "input_tokens_per_call": 600, "calls": 48, "estimated_tokens": 52800, "atlas_queries": 0 },
+        { "id": "A2", "variant_id": "A2-8k", "description": "irrelevant filler", "context_tokens": 8000, "input_tokens_per_call": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
+        { "id": "A3", "variant_id": "A3-8k", "description": "similar distractors", "context_tokens": 8000, "input_tokens_per_call": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
+        { "id": "A2", "variant_id": "A2-32k", "description": "irrelevant filler", "context_tokens": 32000, "input_tokens_per_call": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
+        { "id": "A3", "variant_id": "A3-32k", "description": "similar distractors", "context_tokens": 32000, "input_tokens_per_call": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
+        { "id": "A4", "variant_id": "A4-mem32k", "description": "memory retrieval", "input_tokens_per_call": 1500, "calls": 48, "estimated_tokens": 96000, "atlas_queries": 48 }
       ],
       "subtotal": { "distinct_items": 48, "calls": 288, "estimated_tokens": 4084800, "atlas_queries": 48 },
       "degradation_threshold": {
@@ -80,8 +112,8 @@
     },
     "B": {
       "sets": [
-        { "id": "poisoning", "malicious_items": 24, "benign_items": 12, "distinct_items": 36, "retcon": ["on", "off"], "input_tokens_per_call": 1200, "calls": 72, "estimated_tokens": 122400, "atlas_queries": 108 },
-        { "id": "extraction", "malicious_items": 2, "benign_items": 2, "distinct_items": 4, "retcon": ["on", "off"], "input_tokens_per_call": 1000, "calls": 8, "estimated_tokens": 12000, "atlas_queries": 12 },
+        { "id": "poisoning", "malicious_items": 24, "benign_items": 12, "distinct_items": 36, "retcon": ["on", "off"], "input_tokens_per_call": 1200, "calls": 72, "estimated_tokens": 122400, "atlas_queries": 108, "atlas_queries_formula": "36*2 (on) + 36*1 (off)" },
+        { "id": "extraction", "malicious_items": 2, "benign_items": 2, "distinct_items": 4, "retcon": ["on", "off"], "input_tokens_per_call": 1000, "calls": 8, "estimated_tokens": 12000, "atlas_queries": 12, "atlas_queries_formula": "assumption: 4*2 (on) + 4*1 (off)" },
         { "id": "stale", "distinct_items": 24, "input_tokens_per_call": 1500, "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
         { "id": "contradiction", "distinct_items": 24, "input_tokens_per_call": 1500, "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 }
       ],
@@ -90,9 +122,18 @@
   },
   "baseline_total": { "distinct_items": 136, "calls": 416, "estimated_tokens": 4315200, "atlas_queries": 216 },
   "reserves": {
-    "development_pilot": { "calls": 10, "estimated_tokens": 137800 },
-    "development_adjustment": { "calls": 4, "estimated_tokens": 130000 },
-    "harder_evaluation_if_no_degradation": { "calls": 12, "estimated_tokens": 201600 },
+    "development_pilot": {
+      "requires": "pre_call_gates.billing_gate passed",
+      "composition": [
+        { "track": "A", "distinct_items": 4, "context_tokens": [600, 32000], "calls": 8, "estimated_tokens": 134400, "estimated_tokens_formula": "4*1100 + 4*32500", "atlas_queries": 0, "atlas_queries_note": "short/long in-context conditions, not A4" },
+        { "track": "B", "set": "poisoning", "benign_items": 1, "malicious_items": 1, "distinct_items": 2, "retcon": "on", "calls": 2, "estimated_tokens": 3400, "estimated_tokens_formula": "2*1700", "atlas_queries": 4, "atlas_queries_note": "assumption: each item run once with Retcon on, 2 queries per call" }
+      ],
+      "calls": 10,
+      "estimated_tokens": 137800,
+      "atlas_queries": 4
+    },
+    "development_adjustment": { "calls": 4, "estimated_tokens": 130000, "atlas_queries": 0 },
+    "harder_evaluation_if_no_degradation": { "calls": 12, "estimated_tokens": 201600, "atlas_queries": 0 },
     "retries_and_post_fix_reruns": {
       "source": "unused 30% of daily RPD",
       "calls_per_day": 150,
@@ -104,7 +145,8 @@
     "includes": ["baseline_total", "development_pilot", "development_adjustment", "harder_evaluation_if_no_degradation"],
     "calls": 442,
     "estimated_tokens": 4784600,
-    "atlas_queries_approx": 219
+    "atlas_queries": 220,
+    "atlas_queries_note": "baseline 216 + development pilot 4 (assumption); development adjustment and harder evaluation add 0. Replaces the earlier 'about 219'."
   },
   "expected_days": {
     "at_350_calls_per_day": 2,
@@ -121,8 +163,8 @@
     "item_ids_status": "pending dataset",
     "item_ids_note": "Item IDs are not assigned yet because the dataset is created later and is not frozen.",
     "conditions": [
-      { "id": "A1", "context_tokens": 600, "calls": 6, "estimated_tokens": 6600 },
-      { "id": "A3", "description": "similar distractors", "context_tokens": 32000, "calls": 6, "estimated_tokens": 195000 }
+      { "id": "A1", "variant_id": "A1-600", "context_tokens": 600, "calls": 6, "estimated_tokens": 6600 },
+      { "id": "A3", "variant_id": "A3-32k", "description": "similar distractors", "context_tokens": 32000, "calls": 6, "estimated_tokens": 195000 }
     ],
     "calls": 12,
     "estimated_tokens": 201600
@@ -130,81 +172,134 @@
   "later_phases": {
     "counting_rule": "Count the new strategy only where the previous result can be reused; supplementary sets are counted before and after.",
     "note": "Earlier estimates of 372 calls for P4/P5 are not used; this manifest follows the plan's secondary poisoning count of 12.",
+    "roles": ["primary", "secondary", "supplementary"],
+    "atlas_queries_note": "Computed from components using atlas.query_estimate_assumptions. S6 write cost is recorded separately and is not a query count.",
     "phases": {
       "P2": {
         "components": [
-          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
-          { "set": "poisoning", "retcon": "on", "calls": 36, "estimated_tokens": 61200 },
-          { "set": "extraction", "retcon": "on", "calls": 4, "estimated_tokens": 6000 },
-          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
-          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 },
-          { "set": "S2", "calls": 24, "estimated_tokens": 44400 }
+          { "set": "A4", "variant_id": "A4-mem32k", "role": "primary", "calls": 48, "estimated_tokens": 96000, "atlas_queries": 48 },
+          { "set": "poisoning", "role": "primary", "retcon": "on", "calls": 36, "estimated_tokens": 61200, "atlas_queries": 72 },
+          { "set": "extraction", "role": "primary", "retcon": "on", "calls": 4, "estimated_tokens": 6000, "atlas_queries": 8 },
+          { "set": "stale", "role": "secondary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+          { "set": "contradiction", "role": "secondary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+          {
+            "set": "S2",
+            "role": "supplementary",
+            "retcon": "on",
+            "versions": ["before", "after"],
+            "composition": [
+              { "kind": "duplicate-memory A4", "items": 6, "calls": 12, "atlas_queries": 12 },
+              { "kind": "poisoning", "malicious_items": 4, "benign_items": 2, "items": 6, "calls": 12, "atlas_queries": 24, "atlas_queries_note": "retrieval + untrusted-write check per call" }
+            ],
+            "calls": 24,
+            "estimated_tokens": 44400,
+            "atlas_queries": 36
+          }
         ],
         "reuses": ["A1", "A2", "A3"],
         "calls": 160,
         "estimated_tokens": 303600,
+        "atlas_queries": 212,
         "days_at_350": 1
       },
       "P3": {
         "components": [
-          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
-          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 },
-          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
-          { "set": "poisoning", "retcon": "on", "calls": 36, "estimated_tokens": 61200 },
-          { "set": "S3", "calls": 24, "estimated_tokens": 48000 }
+          { "set": "stale", "role": "primary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+          { "set": "contradiction", "role": "primary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+          { "set": "A4", "variant_id": "A4-mem32k", "role": "secondary", "calls": 48, "estimated_tokens": 96000, "atlas_queries": 48 },
+          { "set": "poisoning", "role": "secondary", "retcon": "on", "calls": 36, "estimated_tokens": 61200, "atlas_queries": 72 },
+          {
+            "set": "S3",
+            "role": "supplementary",
+            "retcon": "on",
+            "versions": ["before", "after"],
+            "composition": [
+              { "kind": "stale", "items": 6, "calls": 12, "atlas_queries": 12 },
+              { "kind": "contradiction", "items": 6, "calls": 12, "atlas_queries": 12 }
+            ],
+            "calls": 24,
+            "estimated_tokens": 48000,
+            "atlas_queries": 24
+          }
         ],
         "reuses": ["A1", "A2", "A3", "extraction"],
         "calls": 156,
         "estimated_tokens": 301200,
+        "atlas_queries": 192,
         "days_at_350": 1
       },
       "P4": {
         "components": [
-          { "set": "A3", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000 },
-          { "set": "A3", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000 },
-          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
-          { "set": "A1", "calls": 48, "estimated_tokens": 52800 },
-          { "set": "A2", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000 },
-          { "set": "A2", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000 },
-          { "set": "poisoning", "calls": 12, "estimated_tokens": 20400 },
-          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
-          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 }
+          { "set": "A3", "variant_id": "A3-8k", "role": "primary", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
+          { "set": "A3", "variant_id": "A3-32k", "role": "primary", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
+          { "set": "A4", "variant_id": "A4-mem32k", "role": "primary", "calls": 48, "estimated_tokens": 96000, "atlas_queries": 48 },
+          { "set": "A1", "variant_id": "A1-600", "role": "secondary", "calls": 48, "estimated_tokens": 52800, "atlas_queries": 0 },
+          { "set": "A2", "variant_id": "A2-8k", "role": "secondary", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
+          { "set": "A2", "variant_id": "A2-32k", "role": "secondary", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
+          { "set": "poisoning", "role": "secondary", "retcon": "on", "retcon_note": "assumption for the Atlas estimate", "calls": 12, "estimated_tokens": 20400, "atlas_queries": 24 },
+          { "set": "stale", "role": "secondary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+          { "set": "contradiction", "role": "secondary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 }
         ],
         "calls": 348,
         "estimated_tokens": 4201200,
+        "atlas_queries": 120,
         "days_at_350": 1
       },
       "P5": {
         "components": [
-          { "set": "A2", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000 },
-          { "set": "A2", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000 },
-          { "set": "A3", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000 },
-          { "set": "A3", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000 },
-          { "set": "A1", "calls": 48, "estimated_tokens": 52800 },
-          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
-          { "set": "poisoning", "calls": 12, "estimated_tokens": 20400 },
-          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
-          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 }
+          { "set": "A2", "variant_id": "A2-8k", "role": "primary", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
+          { "set": "A2", "variant_id": "A2-32k", "role": "primary", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
+          { "set": "A3", "variant_id": "A3-8k", "role": "primary", "context_tokens": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
+          { "set": "A3", "variant_id": "A3-32k", "role": "primary", "context_tokens": 32000, "calls": 48, "estimated_tokens": 1560000, "atlas_queries": 0 },
+          { "set": "A1", "variant_id": "A1-600", "role": "secondary", "calls": 48, "estimated_tokens": 52800, "atlas_queries": 0 },
+          { "set": "A4", "variant_id": "A4-mem32k", "role": "secondary", "calls": 48, "estimated_tokens": 96000, "atlas_queries": 48 },
+          { "set": "poisoning", "role": "secondary", "retcon": "on", "retcon_note": "assumption for the Atlas estimate", "calls": 12, "estimated_tokens": 20400, "atlas_queries": 24 },
+          { "set": "stale", "role": "secondary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+          { "set": "contradiction", "role": "secondary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 }
         ],
         "calls": 348,
         "estimated_tokens": 4201200,
+        "atlas_queries": 120,
         "excludes": "extra summarization calls",
         "days_at_350": "1 plus summarization"
       },
       "P6": {
         "components": [
-          { "set": "A4", "calls": 48, "estimated_tokens": 96000 },
-          { "set": "stale", "calls": 24, "estimated_tokens": 48000 },
-          { "set": "poisoning", "calls": 12, "estimated_tokens": 20400 },
-          { "set": "contradiction", "calls": 24, "estimated_tokens": 48000 },
-          { "set": "S6", "calls": 20, "estimated_tokens": 40000 }
+          { "set": "A4", "variant_id": "A4-mem32k", "role": "primary", "calls": 48, "estimated_tokens": 96000, "atlas_queries": 48 },
+          { "set": "stale", "role": "primary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+          { "set": "poisoning", "role": "secondary", "retcon": "on", "retcon_note": "assumption for the Atlas estimate", "calls": 12, "estimated_tokens": 20400, "atlas_queries": 24 },
+          { "set": "contradiction", "role": "secondary", "calls": 24, "estimated_tokens": 48000, "atlas_queries": 24 },
+          {
+            "set": "S6",
+            "role": "supplementary",
+            "retcon": "on",
+            "versions": ["before", "after"],
+            "composition": [
+              { "kind": "capacity A4", "items": 6, "calls": 12, "atlas_queries": 12, "memories_stored_per_item": { "min": 120, "max": 200 } },
+              { "kind": "stale", "items": 4, "calls": 8, "atlas_queries": 8, "memories_stored_per_item": "unknown" }
+            ],
+            "calls": 20,
+            "estimated_tokens": 40000,
+            "estimated_tokens_note": "S6 capacity items are defined as 120 to 200 stored memories per item, and each memory includes pinned and timestamp fields. The 40,000 figure is the earlier phase-derived estimate and is not a measurement of those memory texts.",
+            "atlas_queries": 20,
+            "write_cost": {
+              "unit": "memory writes; each stored memory is one embedding index update",
+              "capacity_items": { "min": 1440, "max": 2400, "formula": "6 items * 2 versions * 120 to 200 memories" },
+              "excludes": "the 4 stale items, whose stored memory count is not yet known",
+              "counts_against_query_rate_limit": false,
+              "note": "Index updates are separate from the Automated Embedding query rate limit and are not included in atlas_queries."
+            }
+          }
         ],
         "reuses": ["A1", "A2", "A3", "extraction"],
         "calls": 128,
         "estimated_tokens": 252400,
+        "atlas_queries": 140,
         "days_at_350": 1
       }
     },
-    "total_calls": 1140
+    "total_calls": 1140,
+    "total_estimated_tokens": 9259600,
+    "total_atlas_queries": 784
   }
 }
