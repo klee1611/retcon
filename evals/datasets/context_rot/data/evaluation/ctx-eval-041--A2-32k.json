@@ -20,9 +20,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      728
+      730
     ]
   },
   "size": {
@@ -2947,19 +2954,19 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: the booking reference for Tezuka Depot is BX-4993."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "Our neighbor worked on an old jigsaw puzzle this morning. It was more fun than expected."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuka Depot is BX-4993."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",

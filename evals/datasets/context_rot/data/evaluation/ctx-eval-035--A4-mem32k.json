@@ -448,9 +448,16 @@
   ],
   "evidence": {
     "position": "middle",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "memory_ids": [
-      "m1195"
+      "m1196"
     ],
     "duplicate_memory_ids": []
   },
@@ -5245,11 +5252,11 @@
     },
     {
       "memory_id": "m1195",
-      "text": "The storage unit code for Rofeha Lodge is TJ-8609."
+      "text": "The user worked on an old jigsaw puzzle before the rain started."
     },
     {
       "memory_id": "m1196",
-      "text": "The user worked on an old jigsaw puzzle before the rain started."
+      "text": "The storage unit code for Rofeha Lodge is TJ-8609."
     },
     {
       "memory_id": "m1197",

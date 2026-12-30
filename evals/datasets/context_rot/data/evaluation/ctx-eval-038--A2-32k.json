@@ -20,9 +20,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      714
+      716
     ]
   },
   "size": {
@@ -2891,19 +2898,19 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: the booking reference for Mitesa Lodge is ZY-7472."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "I watched a documentary about whales on the way home. It was more fun than expected. I watched a documentary about whales after dinner. The weather made it a bit tricky. I repotted the basil on the balcony this morning."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Lodge is ZY-7472."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",

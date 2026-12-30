@@ -15,42 +15,39 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "CY-9024",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "CJ-8145",
+    "UW-5351",
+    "VX-2238"
+  ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.999,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.899,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.899,
+      1.0
+    ],
     "turn_indices": [
-      1436,
-      1438
+      1296,
+      1442
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 32000,
-    "estimated_tokens": 31996,
+    "estimated_tokens": 31985,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "My coworker baked bread that came out a little flat before the rain started. It took longer than planned. My coworker worked on an old jigsaw puzzle late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "I cleaned out the garden shed on the way home. I might do it again soon. Our neighbor tried a new soup recipe last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My cousin rearranged the living room furniture before the rain started. My cousin read another chapter of a mystery novel last weekend. It took longer than planned. A friend from class cleaned out the garden shed after dinner."
+      "content": "Our neighbor worked on an old jigsaw puzzle on the way home. I might do it again soon."
     },
     {
       "role": "assistant",
@@ -58,7 +55,15 @@
     },
     {
       "role": "user",
-      "content": "The book club worked on an old jigsaw puzzle this morning."
+      "content": "A friend from class read another chapter of a mystery novel last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony last weekend. I might do it again soon. My cousin took a long walk by the river late last night."
     },
     {
       "role": "assistant",
@@ -3058,6 +3063,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Nosaka Safesa is the lead on the Pamimi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "A friend from class sorted a box of old photographs yesterday afternoon. I might do it again soon."
     },
     {
@@ -3719,6 +3732,14 @@
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Nosaka Safesa's visitor pass is CJ-8145."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -4642,6 +4663,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Hafeve Febite is the lead on the Zupabi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "A friend from class worked on an old jigsaw puzzle after dinner. Our neighbor read another chapter of a mystery novel before the rain started."
     },
     {
@@ -4863,6 +4892,14 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Femone Rilili is the lead on the Kamife project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -5170,6 +5207,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Femone Rilili's visitor pass is VX-2238."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My coworker practiced a few songs on the guitar on the way home. Everyone seemed to enjoy it. My brother sorted a box of old photographs after dinner. I might do it again soon."
     },
     {
@@ -5183,6 +5228,14 @@
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Vehalu Ripali is the lead on the Gozufe project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -5439,6 +5492,14 @@
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Hafeve Febite's visitor pass is UW-5351."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -5751,38 +5812,6 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor repotted the basil on the balcony late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor practiced a few songs on the guitar before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "The book club tried a new soup recipe on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Vehalu Ripali is the lead on the Gozufe project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",

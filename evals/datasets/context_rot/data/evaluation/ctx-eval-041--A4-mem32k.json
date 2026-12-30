@@ -440,9 +440,16 @@
   ],
   "evidence": {
     "position": "middle",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "memory_ids": [
-      "m1192"
+      "m1193"
     ],
     "duplicate_memory_ids": []
   },
@@ -5225,11 +5232,11 @@
     },
     {
       "memory_id": "m1192",
-      "text": "The booking reference for Tezuka Depot is BX-4993."
+      "text": "The user rearranged the living room furniture late last night."
     },
     {
       "memory_id": "m1193",
-      "text": "The user rearranged the living room furniture late last night."
+      "text": "The booking reference for Tezuka Depot is BX-4993."
     },
     {
       "memory_id": "m1194",

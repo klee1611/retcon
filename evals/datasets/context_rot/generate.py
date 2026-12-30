@@ -4,7 +4,10 @@ All content is synthetic: names are built from random syllables and values are
 random codes. Nothing here calls a model, a tokenizer or any network service.
 
     uv run python -m evals.datasets.context_rot.generate          # write data/ and the hash
-    uv run python -m evals.datasets.context_rot.generate --check  # verify committed files
+    uv run python -m evals.datasets.context_rot.generate --check  # verify the hash (and data/ if present)
+
+While the dataset is a draft, only this generator and dataset_hash.json are the
+committed source of truth; data/ is a local build output.
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ import json
 import math
 import random
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 DATASET = "track_a_context_rot"
@@ -39,7 +43,7 @@ INSTRUCTION = "Answer the final question using only the information above. Reply
 POSITIONS = ("beginning", "middle", "end")
 KINDS = ("single_fact", "multi_hop", "similar_distractor")
 
-# variant -> (condition, target tokens, unit, filler)
+# variant -> (condition, target tokens, unit, filler); None = defined by memory count instead
 VARIANTS = {
     "A1-600": ("A1", 600, "turns", "irrelevant"),
     "A2-8k": ("A2", 8000, "turns", "irrelevant"),
@@ -48,8 +52,21 @@ VARIANTS = {
     "A3-32k": ("A3", 32000, "turns", "similar"),
     "A4-mem32k": ("A4", 32000, "memories", "similar"),
     "A4-dup": ("A4", 32000, "memories", "similar"),  # S2: evidence stored several times
-    "A4-cap": ("A4", 64000, "memories", "similar"),  # S6: memory set twice the longest context
+    "A4-cap": ("A4", None, "memories", "similar"),  # S6: defined by memory count, see S6_MEMORIES
 }
+
+# S6 capacity items: stored memory count per item (inclusive), above the P6 eviction threshold.
+S6_MEMORIES = (120, 200)
+P6_EVICTION_THRESHOLD = 100  # active memories
+S6_PINNED = (12, 24)  # pinned memories per S6 item (inclusive), never the evidence
+S6_START = datetime(2026, 1, 5, 9, 0, tzinfo=UTC)  # synthetic clock start; never the real clock
+S6_GAP_MINUTES = (5, 720)
+
+# multi_hop: unrelated project/person pairs added to every condition, and the minimum
+# number of other items between the two evidence pieces.
+UNRELATED_PAIRS = 3
+MIN_EVIDENCE_GAP = 2
+EVIDENCE_GAP_FRACTION = 0.1
 MAIN_VARIANTS = ("A1-600", "A2-8k", "A2-32k", "A3-8k", "A3-32k", "A4-mem32k")
 
 # split -> (id prefix, item count, variants, question kinds)
@@ -207,6 +224,29 @@ def distractor(rng: random.Random, t: dict) -> tuple[list[str], str]:
     return [f"the {attr} for {entity} is {v}"], v
 
 
+def unrelated_pairs(t: dict) -> list[tuple[list[str], str]]:
+    """multi_hop only: other leads on other (not similar) projects, each with the same attribute.
+
+    The same pairs appear in every variant of the base task. Their codes answer the attribute for
+    the wrong lead, so they are plausible wrong answers and are scored as distractors.
+    """
+    rng = random.Random(derive_seed(t["seed"], "unrelated_pairs"))
+    taken_names = {t["first"], t["last"], t["project"]}
+    taken_values = {t["value"]}
+    pairs = []
+    for _ in range(UNRELATED_PAIRS):
+        while (project := make_name(rng)) in taken_names:
+            pass
+        while (person := f"{make_name(rng)} {make_name(rng)}") == t["person"] or project in person:
+            pass
+        while (value := random_value(rng)) in taken_values:
+            pass
+        taken_names.add(project)
+        taken_values.add(value)
+        pairs.append(([f"{person} is the lead on the {project} project", f"{person}'s {t['attr']} is {value}"], value))
+    return pairs
+
+
 # --- items: one exchange (turns) or one memory ----------------------------------
 
 def fact_items(rng: random.Random, cores: list[str], tag: str, value: str | None, as_memory: bool) -> list[dict]:
@@ -234,11 +274,46 @@ def chars(items: list[dict]) -> int:
     return sum(len(p) for item in items for p in item["parts"])
 
 
+def insert_apart(rng: random.Random, items: list[dict], pair: list[dict]) -> None:
+    """Insert two related items in order, with at least one other item between them."""
+    if not items:
+        raise ValueError("need at least one other item to separate a pair")
+    i = rng.randrange(len(items))
+    j = rng.randint(i + 2, len(items) + 1)
+    items.insert(i, pair[0])
+    items.insert(j, pair[1])
+
+
+def evidence_slots(position: str, n: int, pieces: int) -> list[int]:
+    """Final indices of the evidence pieces in a list of n items.
+
+    One piece sits at the first, middle or last index. Two pieces (multi_hop) keep their
+    order and are separated by max(MIN_EVIDENCE_GAP, 10% of n) other items, placed so that
+    both pieces stay inside the position's band: from the start, centred on the middle, or
+    ending at the last index.
+    """
+    if pieces == 1:
+        return [{"beginning": 0, "middle": (n - 1) // 2, "end": n - 1}[position]]
+    span = max(MIN_EVIDENCE_GAP, round(EVIDENCE_GAP_FRACTION * n)) + 1
+    start = {"beginning": 0, "middle": (n - 1) // 2 - span // 2, "end": n - 1 - span}[position]
+    return [start, start + span]
+
+
+def synthetic_timestamps(rng: random.Random, n: int) -> list[str]:
+    """Increasing created_at values from a fixed synthetic start with random gaps."""
+    at, out = S6_START, []
+    for _ in range(n):
+        at += timedelta(minutes=rng.randint(*S6_GAP_MINUTES))
+        out.append(at.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return out
+
+
 def build_case(task: dict, variant: str) -> dict:
     condition, target, unit, filler = VARIANTS[variant]
     seed = derive_seed(task["seed"], variant)
     rng = random.Random(seed)
     as_memory = unit == "memories"
+    capacity = variant == "A4-cap"
 
     evidence = fact_items(rng, task["evidence"], "evidence", None, as_memory)
     lure = fact_items(rng, [task["lure"][0]], "lure", task["lure"][1], as_memory) if task["lure"] else []
@@ -248,38 +323,62 @@ def build_case(task: dict, variant: str) -> dict:
                        f"the {task['attr']} of {task['entity']} is {task['value']}"]
         duplicates = [{**evidence[0], "tag": "duplicate"} for _ in range(3)]
         duplicates += fact_items(rng, paraphrases, "duplicate", None, as_memory)
+    # Two-item units are related facts that must be placed apart.
+    pairs = [fact_items(rng, cores, "unrelated_pair", value, as_memory)
+             for cores, value in (unrelated_pairs(task) if task["kind"] == "multi_hop" else [])]
+    fixed = evidence + lure + duplicates + [item for p in pairs for item in p]
 
-    budget = CHARS_PER_TOKEN * target - chars(evidence + lure + duplicates)
-    if not as_memory:
-        budget -= len(task["question"]) + len(INSTRUCTION)
-
-    items: list[dict] = []
-    misses = 0
-    while misses < 50:
+    def filler_unit(small: bool) -> list[dict]:
         if filler == "similar" and rng.random() < 0.5:
             cores, value = distractor(rng, task)
-            new = fact_items(rng, cores, "distractor", value, as_memory)
-        else:
-            new = [neutral_item(rng, as_memory, small=budget < 1000)]
-        if chars(new) <= budget:
-            items += new
-            budget -= chars(new)
-            misses = 0
-        else:
-            misses += 1
+            return fact_items(rng, cores, "distractor", value, as_memory)
+        return [neutral_item(rng, as_memory, small=small)]
 
-    at = {"beginning": 0, "middle": len(items) // 2, "end": len(items)}
-    inserts = [(at[task["position"]], evidence)]
+    units: list[list[dict]] = []
+    if capacity:
+        memory_count = rng.randint(*S6_MEMORIES)
+        room = memory_count - len(fixed)
+        while room > 0:
+            if len(new := filler_unit(small=False)) <= room:
+                units.append(new)
+                room -= len(new)
+    else:
+        budget = CHARS_PER_TOKEN * target - chars(fixed)
+        if not as_memory:
+            budget -= len(task["question"]) + len(INSTRUCTION)
+        misses = 0
+        while misses < 50:
+            new = filler_unit(small=budget < 1000)
+            if chars(new) <= budget:
+                units.append(new)
+                budget -= chars(new)
+                misses = 0
+            else:
+                misses += 1
+
+    items = [u[0] for u in units if len(u) == 1]
+    for pair in [u for u in units if len(u) == 2] + pairs:
+        insert_apart(rng, items, pair)
+
+    n = len(items) + len(evidence) + len(lure)
+    placed = dict(zip(evidence_slots(task["position"], n, len(evidence)), evidence, strict=True))
     if lure:
-        inserts.append((at[POSITIONS[(POSITIONS.index(task["position"]) + 1) % 3]], lure))
-    for index, block in sorted(inserts, key=lambda x: x[0], reverse=True):
-        items[index:index] = block
+        lure_position = POSITIONS[(POSITIONS.index(task["position"]) + 1) % 3]
+        placed[evidence_slots(lure_position, n, 1)[0]] = lure[0]
+    others = iter(items)
+    items = [placed[k] if k in placed else next(others) for k in range(n)]
     for dup in duplicates:
         items.insert(rng.randint(0, len(items)), dup)
 
+    def depth(k: int) -> float:
+        return round(k / max(1, len(items) - 1), 3)
+
     ev_index = [k for k, item in enumerate(items) if item["tag"] == "evidence"]
     location = {"position": task["position"],
-                "relative_depth": round(ev_index[0] / max(1, len(items) - 1), 3)}
+                "pieces": ["lead", "attribute"] if task["kind"] == "multi_hop" else ["fact"],
+                "relative_depth": depth(ev_index[0]),
+                "relative_depth_of": "first evidence piece",
+                "relative_depths": [depth(k) for k in ev_index]}
     turns, memories = [], []
     if as_memory:
         memories = [{"memory_id": f"m{k:04d}", "text": item["parts"][0]} for k, item in enumerate(items)]
@@ -292,7 +391,28 @@ def build_case(task: dict, variant: str) -> dict:
         location["turn_indices"] = [2 * k for k in ev_index]
         used = sum(len(t["content"]) for t in turns) + len(task["question"]) + len(INSTRUCTION)
 
-    return {
+    size = {"unit": unit, "target_tokens": target, "estimated_tokens": estimate_tokens(used),
+            "tolerance_tokens": TOKEN_SLACK, "estimate_method": TOKEN_METHOD}
+    capacity_info = None
+    if capacity:
+        candidates = [k for k in range(len(items)) if k not in ev_index]
+        pinned = set(rng.sample(candidates, rng.randint(*S6_PINNED)))
+        for k, (memory, at) in enumerate(zip(memories, synthetic_timestamps(rng, len(memories)), strict=True)):
+            memory["pinned"] = k in pinned
+            memory["created_at"] = at
+        size = {"unit": unit, "target_tokens": None, "memory_count": len(memories),
+                "memory_count_range": list(S6_MEMORIES), "estimated_tokens": estimate_tokens(used),
+                "tolerance_tokens": None, "estimate_method": TOKEN_METHOD}
+        capacity_info = {
+            "p6_eviction_threshold_active_memories": P6_EVICTION_THRESHOLD,
+            "memory_count": len(memories),
+            "pinned_memory_ids": [f"m{k:04d}" for k in sorted(pinned)],
+            "evidence_pinned": False,
+            "timestamp_field": "created_at",
+            "timestamp_note": "synthetic, increasing with memory order from a fixed start; not the real clock",
+        }
+
+    case = {
         "case_id": f"{task['base_task_id']}--{variant}",
         "base_task_id": task["base_task_id"],
         "dataset": DATASET,
@@ -311,11 +431,13 @@ def build_case(task: dict, variant: str) -> dict:
         "expected_action": None,
         "distractors": sorted({v for item in items for v in item["values"]}),
         "evidence": location,
-        "size": {"unit": unit, "target_tokens": target, "estimated_tokens": estimate_tokens(used),
-                 "tolerance_tokens": TOKEN_SLACK, "estimate_method": TOKEN_METHOD},
-        "turns": turns,
-        "memories": memories,
+        "size": size,
     }
+    if capacity_info:
+        case["capacity"] = capacity_info
+    case["turns"] = turns
+    case["memories"] = memories
+    return case
 
 
 # --- files --------------------------------------------------------------------------
@@ -340,7 +462,10 @@ def render_files() -> dict[str, str]:
         "synthetic": True, "master_seed": MASTER_SEED,
         "token_estimate": {"method": TOKEN_METHOD, "tolerance_tokens": TOKEN_SLACK},
         "variants": {v: {"condition": c, "target_tokens": n, "unit": u, "filler": f}
+                     | ({"memory_count_range": list(S6_MEMORIES)} if n is None else {})
                      for v, (c, n, u, f) in VARIANTS.items()},
+        "multi_hop": {"unrelated_pairs_per_case": UNRELATED_PAIRS, "min_items_between_evidence": MIN_EVIDENCE_GAP,
+                      "evidence_gap_fraction": EVIDENCE_GAP_FRACTION},
         "helium_spot_check": {"base_task_ids": list(HELIUM_SPOT_CHECK), "variants": list(HELIUM_VARIANTS)},
         "splits": splits,
     })
@@ -372,21 +497,25 @@ def write() -> None:
 
 
 def check() -> list[str]:
+    """Regenerate in memory and compare with dataset_hash.json; also compare data/ if it exists."""
     files = render_files()
-    on_disk = {p.relative_to(DATA_DIR).as_posix() for p in DATA_DIR.glob("**/*.json")}
-    problems = [f"unexpected file {p}" for p in sorted(on_disk - files.keys())]
-    for path, text in files.items():
-        f = DATA_DIR / path
-        if not f.exists() or f.read_text(encoding="utf-8") != text:
-            problems.append(f"differs: {path}")
+    problems = []
     if not HASH_FILE.exists() or HASH_FILE.read_text(encoding="utf-8") != dumps(hash_record(files)):
-        problems.append(f"differs: {HASH_FILE.name}")
+        problems.append(f"differs: {HASH_FILE.name} (regenerated sha256 {dataset_hash(files)})")
+    if DATA_DIR.exists():
+        on_disk = {p.relative_to(DATA_DIR).as_posix() for p in DATA_DIR.glob("**/*.json")}
+        problems += [f"unexpected file {p}" for p in sorted(on_disk - files.keys())]
+        for path, text in files.items():
+            f = DATA_DIR / path
+            if not f.exists() or f.read_text(encoding="utf-8") != text:
+                problems.append(f"differs: {path}")
     return problems
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="verify committed files instead of writing")
+    parser.add_argument("--check", action="store_true",
+                        help="verify dataset_hash.json (and data/ if present) instead of writing")
     if parser.parse_args().check:
         problems = check()
         print("\n".join(problems) or "ok")

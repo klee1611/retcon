@@ -20,9 +20,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.495,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      180
+      182
     ]
   },
   "size": {
@@ -755,19 +762,19 @@
     },
     {
       "role": "user",
-      "content": "Please remember that the booking reference for Tezuka Depot is BX-4993."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "A friend from class fixed the squeaky kitchen door before the rain started. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezuka Depot is BX-4993."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",

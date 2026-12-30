@@ -15,19 +15,32 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "US-9255",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "DR-7762",
+    "WE-9352",
+    "XG-5518"
+  ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0,
+      0.15
+    ],
     "turn_indices": [
       0,
-      2
+      6
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 600,
-    "estimated_tokens": 600,
+    "estimated_tokens": 594,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
@@ -42,35 +55,27 @@
     },
     {
       "role": "user",
+      "content": "The book club repotted the basil on the balcony after dinner. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club rearranged the living room furniture this morning. Nothing special, but it was nice. My brother watched a documentary about whales late last night. It took longer than planned. The book club repotted the basil on the balcony yesterday afternoon. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
       "content": "Please remember that Darofe Fepasa's badge number is US-9255."
     },
     {
       "role": "assistant",
       "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "My brother read another chapter of a mystery novel yesterday afternoon. I sorted a box of old photographs last weekend. It took longer than planned."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "A friend from class read another chapter of a mystery novel after dinner. The book club sorted a box of old photographs last weekend. It was more fun than expected. Our neighbor took a long walk by the river late last night. The weather made it a bit tricky."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "My cousin worked on an old jigsaw puzzle late last night. My brother watched a documentary about whales late last night. It took longer than planned. The book club repotted the basil on the balcony yesterday afternoon. It took longer than planned."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
     },
     {
       "role": "user",
@@ -90,7 +95,55 @@
     },
     {
       "role": "user",
-      "content": "I practiced a few songs on the guitar on the way home. My cousin cleaned out the garden shed on the way home. Nothing special, but it was nice."
+      "content": "The book club tried a new soup recipe before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Dapasa Tetomo is the lead on the Halugo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Saligo Terosa is the lead on the Morofe project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Mozufe Totone is the lead on the Notero project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Saligo Terosa's badge number is WE-9352."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker worked on an old jigsaw puzzle on the way home."
     },
     {
       "role": "assistant",
@@ -122,6 +175,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Dapasa Tetomo's badge number is XG-5518."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor took a long walk by the river late last night."
     },
     {
@@ -138,11 +199,11 @@
     },
     {
       "role": "user",
-      "content": "My brother baked bread that came out a little flat on the way home."
+      "content": "Quick note for later: Mozufe Totone's badge number is DR-7762."
     },
     {
       "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -151,30 +212,6 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My cousin watched a documentary about whales on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "My cousin worked on an old jigsaw puzzle on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "I practiced a few songs on the guitar yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
     }
   ],
   "memories": []

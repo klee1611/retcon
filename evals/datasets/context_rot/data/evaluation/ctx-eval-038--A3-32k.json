@@ -180,9 +180,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      946
+      948
     ]
   },
   "size": {
@@ -3979,19 +3986,19 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: the booking reference for Mitesa Lodge is ZY-7472."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "My cousin sorted a box of old photographs after dinner. It took longer than planned."
     },
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Lodge is ZY-7472."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",

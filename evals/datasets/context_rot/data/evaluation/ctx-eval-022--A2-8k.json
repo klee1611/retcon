@@ -15,13 +15,26 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "ZD-4270",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "AV-2371",
+    "HD-6393",
+    "HH-3702"
+  ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0,
+      0.107
+    ],
     "turn_indices": [
       0,
-      2
+      38
     ]
   },
   "size": {
@@ -42,31 +55,7 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Tekari Mipaha's desk extension is ZD-4270."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class practiced a few songs on the guitar last weekend. It took longer than planned."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My coworker sorted a box of old photographs last weekend. Everyone seemed to enjoy it. I took a long walk by the river on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "My coworker sorted a box of old photographs late last night. My coworker repotted the basil on the balcony after dinner. I might do it again soon. My coworker fixed the squeaky kitchen door before the rain started."
+      "content": "A friend from class baked bread that came out a little flat yesterday afternoon. A friend from class sorted a box of old photographs on the way home. It took longer than planned. The book club baked bread that came out a little flat after dinner. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
@@ -210,6 +199,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Tekari Mipaha's desk extension is ZD-4270."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "My cousin took a long walk by the river on the way home. A friend from class tried a new soup recipe after dinner."
     },
     {
@@ -255,6 +252,14 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Morosa Nelito is the lead on the Zuromi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -378,6 +383,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Kaveto Bilimo is the lead on the Hamito project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "A friend from class read another chapter of a mystery novel late last night. A friend from class rearranged the living room furniture last weekend. I rearranged the living room furniture yesterday afternoon."
     },
     {
@@ -479,6 +492,14 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Morosa Nelito's desk extension is AV-2371."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -831,6 +852,14 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Gokapa Risane is the lead on the Dakato project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1314,6 +1343,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Gokapa Risane's desk extension is HH-3702."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "My brother rearranged the living room furniture before the rain started. Our neighbor fixed the squeaky kitchen door last weekend. Our neighbor sorted a box of old photographs this morning. The weather made it a bit tricky."
     },
     {
@@ -1362,19 +1399,43 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor worked on an old jigsaw puzzle this morning. My coworker baked bread that came out a little flat before the rain started. I might do it again soon."
+      "content": "The book club fixed the squeaky kitchen door this morning."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",
-      "content": "Our neighbor rearranged the living room furniture last weekend."
+      "content": "Our neighbor baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class rearranged the living room furniture last weekend."
     },
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Kaveto Bilimo's desk extension is HD-6393."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1410,43 +1471,11 @@
     },
     {
       "role": "user",
-      "content": "I read another chapter of a mystery novel after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class read another chapter of a mystery novel on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
       "content": "My coworker repotted the basil on the balcony on the way home."
     },
     {
       "role": "assistant",
       "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My cousin took a long walk by the river before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My coworker watched a documentary about whales late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
     }
   ],
   "memories": []

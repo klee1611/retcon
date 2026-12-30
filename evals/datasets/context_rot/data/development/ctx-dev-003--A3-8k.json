@@ -18,6 +18,7 @@
   "distractors": [
     "AB-4954",
     "BN-0564",
+    "CW-3457",
     "DG-9634",
     "ER-1227",
     "FF-7461",
@@ -28,6 +29,7 @@
     "KB-8356",
     "KH-4611",
     "KY-7084",
+    "MH-6048",
     "MN-9820",
     "NX-7510",
     "PK-0075",
@@ -54,6 +56,7 @@
     "PK-9175",
     "PK-9375",
     "PK-9575",
+    "PK-9675",
     "PK-9705",
     "PK-9775",
     "PK-9875",
@@ -62,6 +65,7 @@
     "TS-3079",
     "UZ-5876",
     "VN-7538",
+    "VU-0172",
     "WB-3015",
     "WL-1222",
     "XH-5099",
@@ -72,28 +76,29 @@
   ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.996,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.897,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.897,
+      1.0
+    ],
     "turn_indices": [
-      496,
-      498
+      452,
+      504
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 8000,
-    "estimated_tokens": 7991,
+    "estimated_tokens": 7998,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
-    {
-      "role": "user",
-      "content": "Quick note for later: Bitofe Pakalu's visitor pass is PK-9079."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
     {
       "role": "user",
       "content": "My coworker tried a new soup recipe on the way home. Everyone seemed to enjoy it. My brother took a long walk by the river this morning. It took longer than planned."
@@ -160,6 +165,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Nerika Noluda is the lead on the Lihano project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "My cousin baked bread that came out a little flat before the rain started. It took longer than planned."
     },
     {
@@ -208,11 +221,27 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Nesato Nomono is the lead on the Lihate project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Bitofe Pakalu's visitor pass is PK-9705."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Vemoda Moneto is the lead on the Lihazu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -232,43 +261,19 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Feroto Negomi is the lead on the Lihalu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "Quick note for later: Bitofe Pakalu's visitor pass is PK-9079."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Fesave Teteve is the lead on the Lihano project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Fesave Teteve's desk extension is PK-9074."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Katoka Kanone is the lead on the Lihaha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Katoka Kanone's desk extension is PK-9705."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -285,22 +290,6 @@
     {
       "role": "assistant",
       "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Feroto Negomi is the lead on the Lihalu project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Feroto Negomi's desk extension is PK-9057."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -344,6 +333,30 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Hateka Lusave is the lead on the Lihane project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Gomili Mosalu is the lead on the Lihago project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Feroto Negomi's desk extension is PK-9057."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "A friend from class baked bread that came out a little flat late last night. Nothing special, but it was nice. I fixed the squeaky kitchen door this morning. The weather made it a bit tricky."
     },
     {
@@ -352,19 +365,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Totomo Norine is the lead on the Lihapa project."
+      "content": "Quick note for later: Saluri Pamida is the lead on the Lihari project."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Totomo Norine's desk extension is ZQ-3145."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -400,19 +405,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Saneve Tezuli is the lead on the Lihasa project."
+      "content": "Writing this down here: Hateka Lusave's desk extension is PK-9057."
     },
     {
       "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Saneve Tezuli's desk extension is PK-9057."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -477,22 +474,6 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Saluri Pamida is the lead on the Lihari project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Saluri Pamida's desk extension is PK-9705."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -568,14 +549,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Rosaro Rifefe's desk extension is PK-9575."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "My brother read another chapter of a mystery novel after dinner. Our neighbor worked on an old jigsaw puzzle this morning. Nothing special, but it was nice. A friend from class rearranged the living room furniture before the rain started. It took longer than planned."
     },
     {
@@ -600,23 +573,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Gomili Mosalu is the lead on the Lihago project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Gomili Mosalu's desk extension is PK-9705."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Morite Vetomi is the lead on the Lihafe project."
+      "content": "Quick note for later: Ronezu Miropa is the lead on the Lihano project."
     },
     {
       "role": "assistant",
@@ -624,11 +581,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Morite Vetomi's desk extension is PK-9076."
+      "content": "Quick note for later: Saluri Pamida's desk extension is PK-9705."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -680,27 +637,19 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Nenofe Mipalu is the lead on the Lihago project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Nenofe Mipalu's desk extension is PK-0975."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "The book club read another chapter of a mystery novel late last night. I might do it again soon."
     },
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Vemoda Moneto's desk extension is PK-0975."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -717,22 +666,6 @@
     {
       "role": "assistant",
       "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Hateka Lusave is the lead on the Lihane project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Hateka Lusave's desk extension is PK-9057."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -768,22 +701,6 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Pazumi Neveka is the lead on the Lihabi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Pazumi Neveka's desk extension is PK-0075."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "A friend from class worked on an old jigsaw puzzle late last night. It took longer than planned. A friend from class baked bread that came out a little flat after dinner."
     },
     {
@@ -800,6 +717,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Luneri Pasazu is the lead on the Lihali project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor baked bread that came out a little flat last weekend."
     },
     {
@@ -808,19 +733,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Dazuve Temine is the lead on the Lihabi project."
+      "content": "Writing this down here: Riluve Riluri is the lead on the Lihari project."
     },
     {
       "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Dazuve Temine's desk extension is KY-7084."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -837,22 +754,6 @@
     {
       "role": "assistant",
       "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Litopa Nobito is the lead on the Lihari project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Litopa Nobito's desk extension is YV-3409."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -901,6 +802,14 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rosaro Rifefe's desk extension is PK-9575."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -960,23 +869,23 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Rihaha Robimi is the lead on the Lihano project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Pazumi Neveka is the lead on the Lihabi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Please remember that Bitofe Pakalu's badge number is PK-9015."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Vemoda Moneto is the lead on the Lihazu project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Vemoda Moneto's desk extension is PK-0975."
     },
     {
       "role": "assistant",
@@ -1032,6 +941,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Ronezu Miropa's desk extension is KH-4611."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "My brother read another chapter of a mystery novel on the way home."
     },
     {
@@ -1064,6 +981,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Fesave Teteve is the lead on the Lihano project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor cleaned out the garden shed on the way home. Everyone seemed to enjoy it. The book club worked on an old jigsaw puzzle last weekend. Nothing special, but it was nice. I watched a documentary about whales on the way home."
     },
     {
@@ -1080,11 +1005,27 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Morite Vetomi is the lead on the Lihafe project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "A friend from class cleaned out the garden shed yesterday afternoon. Everyone seemed to enjoy it. My brother worked on an old jigsaw puzzle on the way home."
     },
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Riluve Riluri's desk extension is PK-9875."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1096,35 +1037,19 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Nesato Nomono is the lead on the Lihate project."
+      "content": "Quick note for later: Romoda Kazubi is the lead on the Lihada project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Palife Vebimo is the lead on the Lihasa project."
     },
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Nesato Nomono's desk extension is BN-0564."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tomoto Gonesa is the lead on the Lihago project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tomoto Gonesa's desk extension is VN-7538."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -1144,27 +1069,27 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Torito Vezuli is the lead on the Lihano project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Torito Vezuli's desk extension is PK-8075."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: Bitofe Pakato's desk extension is FQ-2196."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Saneve Tezuli is the lead on the Lihasa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Morite Vetomi's desk extension is PK-9076."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1181,22 +1106,6 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Romoda Kazubi is the lead on the Lihada project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Romoda Kazubi's desk extension is PK-9057."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -1240,59 +1149,11 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Ronezu Miropa is the lead on the Lihano project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Ronezu Miropa's desk extension is KH-4611."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Luneri Pasazu is the lead on the Lihali project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Luneri Pasazu's desk extension is PK-3075."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "My brother cleaned out the garden shed on the way home."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Palife Vebimo is the lead on the Lihasa project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Palife Vebimo's desk extension is PK-9705."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -1312,6 +1173,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Nerika Noluda's desk extension is PK-9070."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Quick note for later: Bitofe Pakalu's visitor pass is PK-5075."
     },
     {
@@ -1328,39 +1197,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Riluve Riluri is the lead on the Lihari project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Riluve Riluri's desk extension is PK-9875."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "Just so you know, Bitofe Pakave's desk extension is AB-4954."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Rihazu Nopali is the lead on the Lihari project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Rihazu Nopali's desk extension is PK-9057."
     },
     {
       "role": "assistant",
@@ -1373,22 +1210,6 @@
     {
       "role": "assistant",
       "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Rihaha Robimi is the lead on the Lihano project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Rihaha Robimi's desk extension is PK-9705."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1413,6 +1234,14 @@
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Bibipa Terobi is the lead on the Nomono project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1464,6 +1293,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Dazuve Temine is the lead on the Lihabi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "A friend from class worked on an old jigsaw puzzle this morning. It took longer than planned. My coworker worked on an old jigsaw puzzle on the way home. The book club read another chapter of a mystery novel late last night. Nothing special, but it was nice."
     },
     {
@@ -1488,6 +1325,30 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Katoka Kanone is the lead on the Lihaha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Nesato Nomono's desk extension is BN-0564."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Luneri Pasazu's desk extension is PK-3075."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "A friend from class fixed the squeaky kitchen door after dinner. Our neighbor tried a new soup recipe yesterday afternoon."
     },
     {
@@ -1501,6 +1362,14 @@
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Gomili Mosalu's desk extension is PK-9705."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1616,6 +1485,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Fesave Teteve's desk extension is PK-9074."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Quick note for later: Bitofe Pakago's desk extension is JM-3896."
     },
     {
@@ -1648,6 +1525,22 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Rihaha Robimi's desk extension is PK-9705."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Saneve Tezuli's desk extension is PK-9057."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "Quick note for later: Bitofe Pakane's desk extension is PK-9095."
     },
     {
@@ -1677,6 +1570,14 @@
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Dazuve Temine's desk extension is KY-7084."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1720,6 +1621,22 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Romoda Kazubi's desk extension is PK-9057."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Litopa Nobito is the lead on the Lihari project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My cousin worked on an old jigsaw puzzle before the rain started. My coworker fixed the squeaky kitchen door this morning."
     },
     {
@@ -1741,6 +1658,14 @@
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Totomo Norine is the lead on the Lihapa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1776,19 +1701,27 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Nerika Noluda is the lead on the Lihano project."
+      "content": "Please remember that Nenofe Mipalu is the lead on the Lihago project."
     },
     {
       "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "Noted."
     },
     {
       "role": "user",
-      "content": "Please remember that Nerika Noluda's desk extension is PK-9070."
+      "content": "Quick note for later: Katoka Kanone's desk extension is PK-9705."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Nenofe Mipalu's desk extension is PK-0975."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1808,6 +1741,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Bibipa Terobi's desk extension is VU-0172."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "My coworker fixed the squeaky kitchen door after dinner."
     },
     {
@@ -1824,6 +1765,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Pazumi Neveka's desk extension is PK-0075."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin watched a documentary about whales late last night. The weather made it a bit tricky. Our neighbor took a long walk by the river after dinner. It took longer than planned."
     },
     {
@@ -1837,6 +1786,30 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Rihazu Nopali is the lead on the Lihari project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tomoto Gonesa is the lead on the Lihago project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Zuzute Rilufe is the lead on the Sabine project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1864,6 +1837,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Feneka Rokazu is the lead on the Zugobi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "My coworker sorted a box of old photographs this morning. It took longer than planned."
     },
     {
@@ -1877,6 +1858,14 @@
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Zuzute Rilufe's desk extension is CW-3457."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1920,6 +1909,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Bitofe Pakalu is the lead on the Lihave project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "A friend from class cleaned out the garden shed before the rain started. I might do it again soon. A friend from class cleaned out the garden shed after dinner."
     },
     {
@@ -1944,6 +1941,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Totomo Norine's desk extension is ZQ-3145."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor tried a new soup recipe this morning. It took longer than planned. A friend from class cleaned out the garden shed on the way home. I might do it again soon. The book club sorted a box of old photographs after dinner."
     },
     {
@@ -1960,7 +1965,31 @@
     },
     {
       "role": "user",
-      "content": "I fixed the squeaky kitchen door before the rain started."
+      "content": "Please remember that Tomoto Gonesa's desk extension is VN-7538."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Palife Vebimo's desk extension is PK-9705."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Bikabi Nehaka is the lead on the Lihami project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe late last night."
     },
     {
       "role": "assistant",
@@ -1968,15 +1997,31 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Lilika Tedane is the lead on the Lihada project."
+      "content": "Quick note for later: Feneka Rokazu's desk extension is MH-6048."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
-      "content": "Please remember that Lilika Tedane's desk extension is PK-0975."
+      "content": "Quick note for later: Bikabi Nehaka's desk extension is PK-9077."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Bitofe Pakalu's visitor pass is PK-9175."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Bitofe Pakalu's badge number is PK-9057."
     },
     {
       "role": "assistant",
@@ -1992,35 +2037,27 @@
     },
     {
       "role": "user",
-      "content": "My brother practiced a few songs on the guitar before the rain started. The weather made it a bit tricky. The book club baked bread that came out a little flat before the rain started. Our neighbor read another chapter of a mystery novel after dinner."
+      "content": "My brother rearranged the living room furniture late last night."
     },
     {
       "role": "assistant",
-      "content": "Thanks for sharing that."
+      "content": "Good to hear."
     },
     {
       "role": "user",
-      "content": "The book club repotted the basil on the balcony after dinner."
+      "content": "Just so you know, Bitofe Pakalu's visitor pass is PK-9078."
     },
     {
       "role": "assistant",
-      "content": "Glad it went well."
+      "content": "Noted."
     },
     {
       "role": "user",
-      "content": "I tried a new soup recipe this morning."
+      "content": "Writing this down here: Torito Vezuli is the lead on the Lihano project."
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Bitofe Pakano's desk extension is PK-9071."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -2028,11 +2065,43 @@
     },
     {
       "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Bitofe Pakalu's badge number is PK-9675."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar late last night."
+    },
+    {
+      "role": "assistant",
       "content": "Glad it went well."
     },
     {
       "role": "user",
-      "content": "Quick note for later: Bitofe Pakaha's desk extension is PK-0975."
+      "content": "Just so you know, Litopa Nobito's desk extension is YV-3409."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rihazu Nopali's desk extension is PK-9057."
     },
     {
       "role": "assistant",
@@ -2040,43 +2109,11 @@
     },
     {
       "role": "user",
-      "content": "I took a long walk by the river this morning."
+      "content": "Please remember that Torito Vezuli's desk extension is PK-8075."
     },
     {
       "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "I sorted a box of old photographs yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "I tried a new soup recipe late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Bitofe Pakalu's badge number is PK-0975."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Bitofe Pakalu is the lead on the Lihave project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "Noted."
     },
     {
       "role": "user",

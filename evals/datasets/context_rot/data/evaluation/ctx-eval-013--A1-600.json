@@ -18,7 +18,14 @@
   "distractors": [],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]

@@ -201,7 +201,14 @@
   ],
   "evidence": {
     "position": "middle",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.499,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.499
+    ],
     "turn_indices": [
       958
     ]

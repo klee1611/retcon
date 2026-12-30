@@ -15,34 +15,39 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "AR-4988",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "EP-3996",
+    "GN-7748",
+    "GU-0190"
+  ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.471,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.45,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.45,
+      0.6
+    ],
     "turn_indices": [
-      16,
-      18
+      18,
+      24
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 600,
-    "estimated_tokens": 594,
+    "estimated_tokens": 597,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "My brother tried a new soup recipe yesterday afternoon. My brother watched a documentary about whales before the rain started. I rearranged the living room furniture on the way home. Everyone seemed to enjoy it."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "The book club tried a new soup recipe before the rain started. I tried a new soup recipe last weekend. Everyone seemed to enjoy it."
+      "content": "A friend from class tried a new soup recipe last weekend. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
@@ -58,6 +63,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Kagomo Zuluro is the lead on the Tedago project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "The book club repotted the basil on the balcony after dinner. A friend from class rearranged the living room furniture late last night. It was more fun than expected. I rearranged the living room furniture after dinner. It was more fun than expected."
     },
     {
@@ -66,7 +79,15 @@
     },
     {
       "role": "user",
-      "content": "My cousin tried a new soup recipe last weekend. Everyone seemed to enjoy it."
+      "content": "My cousin worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony after dinner."
     },
     {
       "role": "assistant",
@@ -74,7 +95,71 @@
     },
     {
       "role": "user",
-      "content": "I watched a documentary about whales last weekend. The book club baked bread that came out a little flat after dinner. Our neighbor rearranged the living room furniture last weekend."
+      "content": "Writing this down here: Telida Mifete is the lead on the Birolu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class rearranged the living room furniture last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Verono Fetolu is the lead on the Fekalu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Rikaro Rikali is the lead on the Bidamo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Telida Mifete's visitor pass is GN-7748."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Rikaro Rikali's visitor pass is AR-4988."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother tried a new soup recipe yesterday afternoon."
     },
     {
       "role": "assistant",
@@ -90,27 +175,19 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Verono Fetolu's visitor pass is GU-0190."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "My cousin rearranged the living room furniture on the way home."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Rikaro Rikali is the lead on the Bidamo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Rikaro Rikali's visitor pass is AR-4988."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -122,59 +199,19 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Kagomo Zuluro's visitor pass is EP-3996."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My cousin took a long walk by the river on the way home."
     },
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "My coworker rearranged the living room furniture after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "My cousin read another chapter of a mystery novel late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "I tried a new soup recipe after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "The book club worked on an old jigsaw puzzle yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor watched a documentary about whales late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "The book club took a long walk by the river this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
     }
   ],
   "memories": []

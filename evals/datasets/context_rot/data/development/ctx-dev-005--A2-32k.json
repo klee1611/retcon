@@ -20,9 +20,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      708
+      710
     ]
   },
   "size": {
@@ -2867,19 +2874,19 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, the invoice number for Vegoto Annex is TF-7859."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "My coworker read another chapter of a mystery novel after dinner. Nothing special, but it was nice. Our neighbor rearranged the living room furniture before the rain started. I might do it again soon."
     },
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Annex is TF-7859."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",

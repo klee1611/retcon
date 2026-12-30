@@ -180,9 +180,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      902
+      904
     ]
   },
   "size": {
@@ -3803,19 +3810,19 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, the booking reference for Mosave Annex is TR-1121."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Quick note for later: the booking reference for Mosada Annex is TR-1120."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mosave Annex is TR-1121."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",

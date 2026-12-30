@@ -81,7 +81,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]
@@ -1040,19 +1047,19 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: the storage unit code for Ludane Annex is WV-8526."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: the storage unit code for Ludate Annex is NE-6374."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Ludane Annex is WV-8526."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",

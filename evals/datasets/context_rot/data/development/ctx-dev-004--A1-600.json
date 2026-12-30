@@ -15,19 +15,32 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "NX-8542",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "DW-1084",
+    "GN-1452",
+    "VY-8071"
+  ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0,
+      0.158
+    ],
     "turn_indices": [
       0,
-      2
+      6
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 600,
-    "estimated_tokens": 599,
+    "estimated_tokens": 592,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
@@ -42,6 +55,22 @@
     },
     {
       "role": "user",
+      "content": "My cousin read another chapter of a mystery novel before the rain started. It took longer than planned. A friend from class baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony last weekend. It took longer than planned. The book club baked bread that came out a little flat before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Rotebi Zunego's desk extension is NX-8542."
     },
     {
@@ -50,15 +79,15 @@
     },
     {
       "role": "user",
-      "content": "I read another chapter of a mystery novel last weekend. Everyone seemed to enjoy it. Our neighbor practiced a few songs on the guitar after dinner. It took longer than planned. Our neighbor took a long walk by the river after dinner. It was more fun than expected."
+      "content": "I baked bread that came out a little flat this morning. Nothing special, but it was nice. My cousin baked bread that came out a little flat before the rain started. My coworker read another chapter of a mystery novel before the rain started."
     },
     {
       "role": "assistant",
-      "content": "Thanks for sharing that."
+      "content": "Good to hear."
     },
     {
       "role": "user",
-      "content": "Our neighbor took a long walk by the river before the rain started. It was more fun than expected. I took a long walk by the river on the way home. Nothing special, but it was nice. The book club took a long walk by the river yesterday afternoon. The weather made it a bit tricky."
+      "content": "The book club tried a new soup recipe late last night."
     },
     {
       "role": "assistant",
@@ -66,15 +95,15 @@
     },
     {
       "role": "user",
-      "content": "My cousin worked on an old jigsaw puzzle after dinner. My cousin baked bread that came out a little flat before the rain started. My coworker read another chapter of a mystery novel before the rain started."
+      "content": "A friend from class cleaned out the garden shed yesterday afternoon."
     },
     {
       "role": "assistant",
-      "content": "Good to hear."
+      "content": "That sounds like a good way to spend the time."
     },
     {
       "role": "user",
-      "content": "A friend from class tried a new soup recipe late last night. I might do it again soon. My brother sorted a box of old photographs late last night. It took longer than planned."
+      "content": "A friend from class read another chapter of a mystery novel this morning."
     },
     {
       "role": "assistant",
@@ -82,23 +111,7 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor read another chapter of a mystery novel before the rain started. It was more fun than expected. A friend from class read another chapter of a mystery novel yesterday afternoon. The weather made it a bit tricky. My cousin read another chapter of a mystery novel late last night. The weather made it a bit tricky."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "I took a long walk by the river yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "My cousin worked on an old jigsaw puzzle this morning."
+      "content": "My brother read another chapter of a mystery novel after dinner."
     },
     {
       "role": "assistant",
@@ -106,31 +119,7 @@
     },
     {
       "role": "user",
-      "content": "My cousin worked on an old jigsaw puzzle last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "I cleaned out the garden shed after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class practiced a few songs on the guitar last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "My coworker repotted the basil on the balcony yesterday afternoon."
+      "content": "My cousin worked on an old jigsaw puzzle late last night."
     },
     {
       "role": "assistant",
@@ -138,7 +127,63 @@
     },
     {
       "role": "user",
-      "content": "My brother baked bread that came out a little flat on the way home."
+      "content": "Writing this down here: Vetoka Nopafe is the lead on the Saromi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Rohazu Misaka is the lead on the Mihari project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Vetoka Nopafe's desk extension is DW-1084."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Lugomo Roroha is the lead on the Kalupa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Rohazu Misaka's desk extension is GN-1452."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle this morning."
     },
     {
       "role": "assistant",
@@ -146,11 +191,19 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor repotted the basil on the balcony yesterday afternoon."
+      "content": "Quick note for later: Lugomo Roroha's desk extension is VY-8071."
     },
     {
       "role": "assistant",
-      "content": "Good to hear."
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
     }
   ],
   "memories": []

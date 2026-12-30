@@ -194,7 +194,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]
@@ -4001,19 +4008,19 @@
     },
     {
       "role": "user",
-      "content": "Please remember that the shuttle pass for Bifezu Annex is LT-4529."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "Just so you know, the shuttle pass for Lumizu Yard is LT-4992."
     },
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Bifezu Annex is LT-4529."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",

@@ -211,9 +211,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      954
+      956
     ]
   },
   "size": {
@@ -4042,19 +4049,19 @@
     },
     {
       "role": "user",
-      "content": "Please remember that the invoice number for Vegoto Annex is TF-7859."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: the invoice number for Vegoto Works is TF-7459."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegoto Annex is TF-7859."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",

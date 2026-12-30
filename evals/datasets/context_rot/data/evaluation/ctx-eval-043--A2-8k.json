@@ -20,7 +20,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]
@@ -787,19 +794,19 @@
     },
     {
       "role": "user",
-      "content": "A friend from class cleaned out the garden shed late last night. My cousin read another chapter of a mystery novel late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
       "content": "Quick note for later: the storage unit code for Ludate Annex is NE-6374."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed late last night. My cousin read another chapter of a mystery novel late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
     },
     {
       "role": "user",

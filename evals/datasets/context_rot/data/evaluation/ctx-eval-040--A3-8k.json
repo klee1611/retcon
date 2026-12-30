@@ -90,7 +90,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]
@@ -1089,19 +1096,19 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, the locker code for Zusalu Lodge is QY-3964."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: the locker code for Bikalu Hall is YY-0801."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the locker code for Zusalu Lodge is QY-3964."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",

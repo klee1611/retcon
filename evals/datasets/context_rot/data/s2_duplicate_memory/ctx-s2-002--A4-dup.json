@@ -443,7 +443,14 @@
   ],
   "evidence": {
     "position": "middle",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.501,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.501
+    ],
     "memory_ids": [
       "m1249"
     ],

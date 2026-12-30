@@ -15,42 +15,39 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "RA-1151",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "CV-9653",
+    "TK-8417",
+    "WJ-0562"
+  ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.999,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.899,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.899,
+      1.0
+    ],
     "turn_indices": [
-      1452,
-      1454
+      1314,
+      1462
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 32000,
-    "estimated_tokens": 31985,
+    "estimated_tokens": 31991,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "My coworker watched a documentary about whales after dinner. My coworker sorted a box of old photographs last weekend. Our neighbor took a long walk by the river late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "The book club repotted the basil on the balcony yesterday afternoon. I read another chapter of a mystery novel last weekend. Everyone seemed to enjoy it. My coworker rearranged the living room furniture after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class baked bread that came out a little flat last weekend. My brother repotted the basil on the balcony this morning. Nothing special, but it was nice."
+      "content": "I fixed the squeaky kitchen door on the way home."
     },
     {
       "role": "assistant",
@@ -58,15 +55,31 @@
     },
     {
       "role": "user",
-      "content": "I baked bread that came out a little flat late last night. My brother cleaned out the garden shed this morning."
+      "content": "My coworker practiced a few songs on the guitar late last night. My coworker rearranged the living room furniture last weekend."
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
+      "content": "That sounds relaxing."
     },
     {
       "role": "user",
-      "content": "A friend from class worked on an old jigsaw puzzle last weekend. A friend from class sorted a box of old photographs on the way home. The weather made it a bit tricky. I tried a new soup recipe this morning. It took longer than planned."
+      "content": "My brother cleaned out the garden shed last weekend. A friend from class baked bread that came out a little flat after dinner. My cousin rearranged the living room furniture late last night. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony this morning."
     },
     {
       "role": "assistant",
@@ -2706,6 +2719,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Rigozu Godazu is the lead on the Tenero project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "A friend from class practiced a few songs on the guitar yesterday afternoon. It took longer than planned."
     },
     {
@@ -4866,6 +4887,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Limiha Tepano is the lead on the Nomino project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor worked on an old jigsaw puzzle after dinner. I might do it again soon. The book club tried a new soup recipe last weekend. My cousin tried a new soup recipe last weekend."
     },
     {
@@ -4959,6 +4988,14 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Limiha Tepano's desk extension is TK-8417."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -5266,6 +5303,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Rilisa Hadano is the lead on the Danego project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "I repotted the basil on the balcony late last night. Our neighbor cleaned out the garden shed last weekend."
     },
     {
@@ -5354,6 +5399,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Rohalu Risago is the lead on the Sagoka project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "A friend from class rearranged the living room furniture after dinner. I might do it again soon. My brother rearranged the living room furniture yesterday afternoon."
     },
     {
@@ -5439,6 +5492,14 @@
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Rigozu Godazu's desk extension is CV-9653."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -5618,6 +5679,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Rohalu Risago's desk extension is WJ-0562."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My cousin sorted a box of old photographs yesterday afternoon. My coworker cleaned out the garden shed on the way home."
     },
     {
@@ -5738,23 +5807,15 @@
     },
     {
       "role": "user",
-      "content": "My cousin rearranged the living room furniture on the way home."
+      "content": "My cousin took a long walk by the river yesterday afternoon."
     },
     {
       "role": "assistant",
-      "content": "Glad it went well."
+      "content": "That sounds like a good way to spend the time."
     },
     {
       "role": "user",
-      "content": "The book club worked on an old jigsaw puzzle before the rain started. My coworker cleaned out the garden shed before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My coworker baked bread that came out a little flat late last night."
+      "content": "My cousin watched a documentary about whales before the rain started."
     },
     {
       "role": "assistant",
@@ -5762,7 +5823,31 @@
     },
     {
       "role": "user",
-      "content": "The book club repotted the basil on the balcony last weekend."
+      "content": "My cousin practiced a few songs on the guitar late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class practiced a few songs on the guitar before the rain started."
     },
     {
       "role": "assistant",
@@ -5774,11 +5859,11 @@
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
+      "content": "That sounds relaxing."
     },
     {
       "role": "user",
-      "content": "My coworker watched a documentary about whales late last night."
+      "content": "I fixed the squeaky kitchen door on the way home."
     },
     {
       "role": "assistant",
@@ -5786,23 +5871,7 @@
     },
     {
       "role": "user",
-      "content": "I worked on an old jigsaw puzzle on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "My coworker tried a new soup recipe before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "My brother worked on an old jigsaw puzzle on the way home."
+      "content": "A friend from class rearranged the living room furniture last weekend."
     },
     {
       "role": "assistant",
@@ -5810,23 +5879,7 @@
     },
     {
       "role": "user",
-      "content": "A friend from class repotted the basil on the balcony after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "My cousin rearranged the living room furniture after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "I took a long walk by the river after dinner."
+      "content": "My coworker read another chapter of a mystery novel on the way home."
     },
     {
       "role": "assistant",
@@ -5834,19 +5887,11 @@
     },
     {
       "role": "user",
-      "content": "The book club rearranged the living room furniture after dinner."
+      "content": "The book club tried a new soup recipe yesterday afternoon."
     },
     {
       "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Rilisa Hadano is the lead on the Danego project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",

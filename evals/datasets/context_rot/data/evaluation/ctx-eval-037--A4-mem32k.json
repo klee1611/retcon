@@ -421,7 +421,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "memory_ids": [
       "m0000"
     ],
@@ -5342,11 +5349,11 @@
     },
     {
       "memory_id": "m1226",
-      "text": "The door code for Lumizu Depot is LT-4595."
+      "text": "The shuttle pass for Lumizu Yard is LT-4992."
     },
     {
       "memory_id": "m1227",
-      "text": "The shuttle pass for Lumizu Yard is LT-4992."
+      "text": "The door code for Lumizu Depot is LT-4595."
     },
     {
       "memory_id": "m1228",

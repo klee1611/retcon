@@ -15,42 +15,55 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "ZE-8548",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "DY-4259",
+    "PV-5298",
+    "TV-0265"
+  ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.938,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.85,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.85,
+      1.0
+    ],
     "turn_indices": [
-      30,
-      32
+      34,
+      40
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 600,
-    "estimated_tokens": 588,
+    "estimated_tokens": 590,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "My cousin fixed the squeaky kitchen door after dinner. Our neighbor sorted a box of old photographs on the way home. Our neighbor tried a new soup recipe this morning."
+      "content": "My brother worked on an old jigsaw puzzle this morning."
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
+      "content": "Glad it went well."
     },
     {
       "role": "user",
-      "content": "A friend from class tried a new soup recipe last weekend. My cousin rearranged the living room furniture this morning. Nothing special, but it was nice. A friend from class watched a documentary about whales after dinner. The weather made it a bit tricky."
+      "content": "Please remember that Nefeto Modami is the lead on the Sakalu project."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
-      "content": "I fixed the squeaky kitchen door last weekend. It was more fun than expected."
+      "content": "I cleaned out the garden shed yesterday afternoon. It was more fun than expected. Our neighbor tried a new soup recipe after dinner. It was more fun than expected."
     },
     {
       "role": "assistant",
@@ -74,7 +87,7 @@
     },
     {
       "role": "user",
-      "content": "My coworker baked bread that came out a little flat last weekend. Our neighbor repotted the basil on the balcony on the way home. I might do it again soon."
+      "content": "Our neighbor baked bread that came out a little flat on the way home."
     },
     {
       "role": "assistant",
@@ -82,11 +95,59 @@
     },
     {
       "role": "user",
-      "content": "A friend from class practiced a few songs on the guitar on the way home."
+      "content": "A friend from class baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Monoro Nezuve is the lead on the Rozugo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tezusa Teneno is the lead on the Zurito project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Nefeto Modami's visitor pass is TV-0265."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar on the way home."
     },
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Monoro Nezuve's visitor pass is PV-5298."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -122,43 +183,27 @@
     },
     {
       "role": "user",
-      "content": "I rearranged the living room furniture this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "My brother repotted the basil on the balcony on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My cousin cleaned out the garden shed after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "My brother sorted a box of old photographs late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
       "content": "Quick note for later: Tonoto Nonozu is the lead on the Lulino project."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tezusa Teneno's visitor pass is DY-4259."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
     },
     {
       "role": "user",

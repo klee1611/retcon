@@ -20,9 +20,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      718
+      720
     ]
   },
   "size": {
@@ -2907,19 +2914,19 @@
     },
     {
       "role": "user",
-      "content": "Please remember that the booking reference for Mosave Annex is TR-1121."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Our neighbor repotted the basil on the balcony last weekend."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mosave Annex is TR-1121."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",

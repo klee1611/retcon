@@ -23,10 +23,13 @@
     "BJ-2623",
     "EA-4173",
     "EJ-6242",
+    "ET-2851",
+    "GB-7524",
     "GR-2019",
     "HK-1686",
     "HQ-7099",
     "JF-3445",
+    "KG-9213",
     "LA-6812",
     "MR-0688",
     "MW-6869",
@@ -49,7 +52,6 @@
     "TM-4436",
     "TM-4536",
     "TM-4836",
-    "TM-4906",
     "TM-4916",
     "TM-4926",
     "TM-4930",
@@ -67,89 +69,45 @@
     "TM-4976",
     "TM-4996",
     "TM-6936",
+    "TM-7936",
     "TM-8936",
     "TM-9436",
     "TM-9936",
+    "TW-4429",
     "UE-5377",
     "UN-4831",
     "VQ-9996",
+    "YM-0437",
     "ZC-0949"
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.496,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.445,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.445,
+      0.551
+    ],
     "turn_indices": [
-      260,
-      262
+      236,
+      292
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 8000,
-    "estimated_tokens": 7998,
+    "estimated_tokens": 7996,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "Quick note for later: Likave Datopa's badge number is TM-4996."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Likave Datogo's visitor pass is TM-4396."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Likave Datopa's desk extension is TM-4939."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Tohago Katepa is the lead on the Telimi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tohago Katepa's visitor pass is TM-4396."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "My brother fixed the squeaky kitchen door last weekend. I might do it again soon. My brother sorted a box of old photographs late last night. A friend from class practiced a few songs on the guitar late last night. It was more fun than expected."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "My cousin read another chapter of a mystery novel before the rain started. Everyone seemed to enjoy it. The book club worked on an old jigsaw puzzle yesterday afternoon. It took longer than planned."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Likave Datopa's badge number is TM-4906."
+      "content": "Writing this down here: Likave Datopa's badge number is TM-9436."
     },
     {
       "role": "assistant",
@@ -157,27 +115,59 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Likave Datopa's desk extension is TM-4937."
+      "content": "Quick note for later: Likave Datopa's desk extension is TM-4536."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
+      "content": "Noted."
     },
     {
       "role": "user",
-      "content": "Just so you know, Veneno Tegori is the lead on the Telito project."
+      "content": "Please remember that Likave Datobi's visitor pass is TM-7936."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
+      "content": "Noted."
     },
     {
       "role": "user",
-      "content": "Writing this down here: Veneno Tegori's visitor pass is EJ-6242."
+      "content": "Writing this down here: Likave Datomi's visitor pass is YM-0437."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar yesterday afternoon. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Fefeno Rimobi is the lead on the Telida project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Likave Datopa's desk extension is TM-4963."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
     },
     {
       "role": "user",
@@ -221,6 +211,22 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Tetete Damosa is the lead on the Telili project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Dahada Teneve is the lead on the Telimo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My brother read another chapter of a mystery novel before the rain started."
     },
     {
@@ -234,22 +240,6 @@
     {
       "role": "assistant",
       "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Rodave Torobi is the lead on the Teligo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Rodave Torobi's visitor pass is VQ-9996."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -341,59 +331,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Romika Nezumi is the lead on the Telili project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Romika Nezumi's visitor pass is QN-6876."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "Just so you know, Likave Datoro's visitor pass is TM-4946."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Vebiha Kalito is the lead on the Telito project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Vebiha Kalito's visitor pass is TM-4963."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Novego Mimono is the lead on the Teliha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Novego Mimono's visitor pass is QE-9512."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -429,59 +371,19 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Harolu Bihave is the lead on the Telika project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Harolu Bihave's visitor pass is TM-9436."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Nonesa Vegori is the lead on the Telive project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Nonesa Vegori's visitor pass is TM-9936."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Rirozu Hanoka is the lead on the Telimo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Rirozu Hanoka's visitor pass is TM-4916."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "I read another chapter of a mystery novel last weekend. Everyone seemed to enjoy it. My coworker sorted a box of old photographs last weekend. It took longer than planned. My coworker sorted a box of old photographs late last night. Nothing special, but it was nice."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Nemoro Lumoro is the lead on the Fetozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -533,6 +435,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Gomofe Lipamo is the lead on the Telimo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Quick note for later: Likave Datopa's badge number is PP-2619."
     },
     {
@@ -581,6 +491,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Gofefe Padamo is the lead on the Telulu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor took a long walk by the river late last night. It took longer than planned."
     },
     {
@@ -605,43 +523,11 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Fefeno Rimobi is the lead on the Telida project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Fefeno Rimobi's visitor pass is TM-4933."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "Please remember that Likave Datoli's visitor pass is TM-8936."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Lutove Tokaro is the lead on the Telito project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Lutove Tokaro's visitor pass is GR-2019."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -658,6 +544,14 @@
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Gomofe Lipamo's visitor pass is LA-6812."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -733,11 +627,35 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Daveve Zubida is the lead on the Telimo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rizuda Vemipa is the lead on the Telimo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "My cousin sorted a box of old photographs on the way home. Nothing special, but it was nice. I worked on an old jigsaw puzzle late last night."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Patezu Harino is the lead on the Teliha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -749,6 +667,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Dakave Rinopa is the lead on the Telibi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My brother rearranged the living room furniture this morning. I tried a new soup recipe before the rain started. The weather made it a bit tricky. The book club watched a documentary about whales after dinner. Everyone seemed to enjoy it."
     },
     {
@@ -757,35 +683,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Kaveha Totesa is the lead on the Teliro project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Kaveha Totesa's visitor pass is SW-2546."
+      "content": "Just so you know, Feneda Datomo is the lead on the Teline project."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Tesave Zuline is the lead on the Teliro project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Tesave Zuline's visitor pass is EA-4173."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -949,11 +851,35 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Velufe Palino is the lead on the Teliro project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Gofefe Padamo's visitor pass is GB-7524."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "The book club tried a new soup recipe last weekend. It was more fun than expected."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Velufe Palino's visitor pass is TM-4966."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -989,11 +915,35 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Veneno Tegori is the lead on the Telito project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Nonesa Vegori is the lead on the Telive project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "A friend from class took a long walk by the river last weekend."
     },
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Nemoro Lumoro's visitor pass is ET-2851."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1005,19 +955,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Feneda Datomo is the lead on the Teline project."
+      "content": "Please remember that Rizuda Vemipa's visitor pass is TM-4932."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Feneda Datomo's visitor pass is TM-6936."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -1045,27 +987,19 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Daveve Zubida is the lead on the Telimo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Daveve Zubida's visitor pass is TM-4916."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "I cleaned out the garden shed last weekend. A friend from class rearranged the living room furniture this morning. Nothing special, but it was nice."
     },
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Ludave Vetebi is the lead on the Telili project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1090,22 +1024,6 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Dakave Rinopa is the lead on the Telibi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Dakave Rinopa's visitor pass is MR-0688."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1138,14 +1056,6 @@
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Likave Datopa's visitor pass is TM-4936."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -1189,22 +1099,6 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Nezuri Kasali is the lead on the Telimi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Nezuri Kasali's visitor pass is TM-4963."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "My brother repotted the basil on the balcony before the rain started."
     },
     {
@@ -1237,43 +1131,19 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Sabiha Bivemi is the lead on the Telili project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Sabiha Bivemi's visitor pass is TM-4933."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Tetete Damosa is the lead on the Telili project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tetete Damosa's visitor pass is TM-4932."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Our neighbor sorted a box of old photographs late last night. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tonero Paneha is the lead on the Teliha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1294,6 +1164,22 @@
     {
       "role": "user",
       "content": "Just so you know, Likave Datone's visitor pass is TM-4136."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Lutove Tokaro is the lead on the Telito project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Dakave Rinopa's visitor pass is MR-0688."
     },
     {
       "role": "assistant",
@@ -1330,22 +1216,6 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Parote Sadada is the lead on the Telimo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Parote Sadada's visitor pass is TM-4963."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1397,6 +1267,22 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Veneno Tegori's visitor pass is EJ-6242."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Likave Datopa's visitor pass is TM-4936."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor baked bread that came out a little flat after dinner. It was more fun than expected."
     },
     {
@@ -1418,6 +1304,22 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Nezuri Kasali is the lead on the Telimi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Daveve Zubida's visitor pass is TM-4916."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1445,6 +1347,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Rodave Torobi is the lead on the Teligo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor cleaned out the garden shed last weekend. My brother practiced a few songs on the guitar yesterday afternoon. Everyone seemed to enjoy it. I cleaned out the garden shed yesterday afternoon. It took longer than planned."
     },
     {
@@ -1453,23 +1363,15 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Rizuda Vemipa is the lead on the Telimo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Rizuda Vemipa's visitor pass is TM-4932."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "Please remember that Likave Datone's visitor pass is AG-6681."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Harolu Bihave is the lead on the Telika project."
     },
     {
       "role": "assistant",
@@ -1493,6 +1395,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Tonero Paneha's visitor pass is TM-4963."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My cousin worked on an old jigsaw puzzle last weekend. I cleaned out the garden shed yesterday afternoon."
     },
     {
@@ -1509,43 +1419,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Zupano Ronoro is the lead on the Telife project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Zupano Ronoro's visitor pass is TM-3936."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "Quick note for later: Likave Datopa's badge number is TM-4396."
     },
     {
       "role": "assistant",
       "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Ludave Vetebi is the lead on the Telili project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Ludave Vetebi's visitor pass is TM-4536."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1578,6 +1456,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Romika Nezumi is the lead on the Telili project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1629,22 +1515,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Kanori Dateli is the lead on the Telive project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Kanori Dateli's visitor pass is TM-4963."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "My coworker baked bread that came out a little flat before the rain started. My coworker sorted a box of old photographs after dinner."
     },
     {
@@ -1661,22 +1531,6 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Veluro Luriha is the lead on the Teligo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Veluro Luriha's visitor pass is AA-8676."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "My coworker fixed the squeaky kitchen door on the way home. It took longer than planned. My cousin cleaned out the garden shed this morning. My cousin practiced a few songs on the guitar this morning. It was more fun than expected."
     },
     {
@@ -1690,6 +1544,14 @@
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Nonesa Vegori's visitor pass is TM-9936."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1733,11 +1595,27 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Zupano Ronoro is the lead on the Telife project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "A friend from class fixed the squeaky kitchen door last weekend. It was more fun than expected."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tesave Zuline is the lead on the Teliro project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1749,11 +1627,27 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Feneda Datomo's visitor pass is TM-6936."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "My cousin practiced a few songs on the guitar before the rain started."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Lumopa Nesami is the lead on the Riromi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1770,6 +1664,22 @@
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Harolu Bihave's visitor pass is TM-9436."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tesave Zuline's visitor pass is EA-4173."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1805,23 +1715,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Likave Datoha's visitor pass is TM-4934."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Patezu Harino is the lead on the Teliha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Patezu Harino's visitor pass is TM-4932."
+      "content": "Please remember that Lumopa Nesami's visitor pass is TW-4429."
     },
     {
       "role": "assistant",
@@ -1829,15 +1723,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Dahada Teneve is the lead on the Telimo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Dahada Teneve's visitor pass is TM-4436."
+      "content": "Writing this down here: Likave Datoha's visitor pass is TM-4934."
     },
     {
       "role": "assistant",
@@ -1850,6 +1736,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Vebiha Kalito is the lead on the Telito project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1869,6 +1763,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Parote Sadada is the lead on the Telimo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Likave Datopa's badge number is ZC-0949."
     },
     {
@@ -1885,11 +1787,35 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Nezuri Kasali's visitor pass is TM-4963."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Kaveha Totesa is the lead on the Teliro project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Likave Datori's visitor pass is TM-4996."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Lutove Tokaro's visitor pass is GR-2019."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1901,11 +1827,43 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Kanori Dateli is the lead on the Telive project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Likave Datoto's visitor pass is TM-4932."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rirozu Hanoka is the lead on the Telimo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rodave Torobi's visitor pass is VQ-9996."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Ludave Vetebi's visitor pass is TM-4536."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1917,7 +1875,23 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Gomofe Lipamo is the lead on the Telimo project."
+      "content": "Quick note for later: Veluro Luriha is the lead on the Teligo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Kanori Dateli's visitor pass is TM-4963."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rirozu Hanoka's visitor pass is TM-4916."
     },
     {
       "role": "assistant",
@@ -1925,7 +1899,15 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Gomofe Lipamo's visitor pass is LA-6812."
+      "content": "Quick note for later: Zupano Ronoro's visitor pass is TM-3936."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Dahada Teneve's visitor pass is TM-4436."
     },
     {
       "role": "assistant",
@@ -1946,6 +1928,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Romika Nezumi's visitor pass is QN-6876."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -2013,7 +2003,23 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Patezu Harino's visitor pass is TM-4932."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Likave Datogo's visitor pass is TM-4966."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Veluro Luriha's visitor pass is AA-8676."
     },
     {
       "role": "assistant",
@@ -2030,6 +2036,14 @@
     {
       "role": "user",
       "content": "Writing this down here: Likave Datopa's desk extension is UN-4831."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Parote Sadada's visitor pass is TM-4963."
     },
     {
       "role": "assistant",
@@ -2069,11 +2083,59 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Fefeno Rimobi's visitor pass is TM-4933."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tetete Damosa's visitor pass is TM-4932."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Kaveha Totesa's visitor pass is SW-2546."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor sorted a box of old photographs yesterday afternoon."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Vebiha Kalito's visitor pass is TM-4963."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Sabiha Bivemi is the lead on the Telili project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Novego Mimono is the lead on the Teliha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -2085,15 +2147,23 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor fixed the squeaky kitchen door last weekend. It took longer than planned."
+      "content": "I fixed the squeaky kitchen door after dinner."
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
+      "content": "That sounds relaxing."
     },
     {
       "role": "user",
-      "content": "Please remember that Likave Datoha's visitor pass is TM-3936."
+      "content": "Please remember that Sabiha Bivemi's visitor pass is TM-4933."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Likave Datoha's visitor pass is KG-9213."
     },
     {
       "role": "assistant",
@@ -2109,15 +2179,7 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Velufe Palino is the lead on the Teliro project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Velufe Palino's visitor pass is TM-4966."
+      "content": "Writing this down here: Novego Mimono's visitor pass is QE-9512."
     },
     {
       "role": "assistant",
@@ -2165,35 +2227,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Likave Datopa's desk extension is TM-4933."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Please remember that Likave Datopa's badge number is TM-4396."
     },
     {
       "role": "assistant",
       "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "My brother repotted the basil on the balcony before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My cousin cleaned out the garden shed last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
     }
   ],
   "memories": []

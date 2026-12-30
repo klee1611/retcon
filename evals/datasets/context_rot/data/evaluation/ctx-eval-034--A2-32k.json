@@ -20,7 +20,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]
@@ -2867,19 +2874,19 @@
     },
     {
       "role": "user",
-      "content": "My brother baked bread that came out a little flat late last night. My coworker worked on an old jigsaw puzzle this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
       "content": "Please remember that the shuttle pass for Dabimo Hall is PR-8008."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat late last night. My coworker worked on an old jigsaw puzzle this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
     },
     {
       "role": "user",

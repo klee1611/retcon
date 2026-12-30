@@ -89,9 +89,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.496,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      234
+      236
     ]
   },
   "size": {
@@ -1040,19 +1047,19 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: the booking reference for Tezuka Depot is BX-4993."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: the booking reference for Bihano Studio is BX-4943."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuka Depot is BX-4993."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",

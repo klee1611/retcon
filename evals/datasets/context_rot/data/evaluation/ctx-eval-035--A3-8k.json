@@ -84,9 +84,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.496,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      234
+      236
     ]
   },
   "size": {
@@ -1035,19 +1042,19 @@
     },
     {
       "role": "user",
-      "content": "Please remember that the storage unit code for Rofeha Lodge is TJ-8609."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "A friend from class cleaned out the garden shed this morning. It took longer than planned."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Rofeha Lodge is TJ-8609."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",

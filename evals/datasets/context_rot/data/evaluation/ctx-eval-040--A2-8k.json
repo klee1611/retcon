@@ -20,7 +20,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]
@@ -723,19 +730,19 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor baked bread that came out a little flat yesterday afternoon. It was more fun than expected."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
       "content": "Just so you know, the locker code for Bikalu Hall is YY-0801."
     },
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",

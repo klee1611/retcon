@@ -15,50 +15,39 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "KX-5041",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "KN-2890",
+    "LD-7568",
+    "SN-6977"
+  ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.944,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.842,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.842,
+      1.0
+    ],
     "turn_indices": [
-      34,
-      36
+      32,
+      38
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 600,
-    "estimated_tokens": 591,
+    "estimated_tokens": 587,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "The book club read another chapter of a mystery novel this morning. My cousin watched a documentary about whales before the rain started. The weather made it a bit tricky. I sorted a box of old photographs on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class read another chapter of a mystery novel yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "The book club fixed the squeaky kitchen door after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor read another chapter of a mystery novel after dinner. It took longer than planned. My brother watched a documentary about whales on the way home. The weather made it a bit tricky. My coworker read another chapter of a mystery novel after dinner."
+      "content": "The book club sorted a box of old photographs last weekend. Everyone seemed to enjoy it. My coworker baked bread that came out a little flat yesterday afternoon. Everyone seemed to enjoy it. The book club worked on an old jigsaw puzzle this morning."
     },
     {
       "role": "assistant",
@@ -66,15 +55,15 @@
     },
     {
       "role": "user",
-      "content": "My cousin rearranged the living room furniture last weekend. Everyone seemed to enjoy it. My cousin tried a new soup recipe this morning. The book club repotted the basil on the balcony before the rain started. It took longer than planned."
+      "content": "The book club repotted the basil on the balcony yesterday afternoon. Our neighbor rearranged the living room furniture on the way home. It was more fun than expected. My cousin fixed the squeaky kitchen door this morning."
     },
     {
       "role": "assistant",
-      "content": "Good to hear."
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",
-      "content": "My brother sorted a box of old photographs last weekend. It was more fun than expected."
+      "content": "My coworker cleaned out the garden shed late last night. I might do it again soon. My brother worked on an old jigsaw puzzle before the rain started. My brother sorted a box of old photographs last weekend. It was more fun than expected."
     },
     {
       "role": "assistant",
@@ -95,6 +84,14 @@
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rilimo Teroro is the lead on the Miveka project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -122,11 +119,43 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Zuvezu Tofemi is the lead on the Hasate project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Rilimo Teroro's badge number is SN-6977."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tetosa Nevebi is the lead on the Zurozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor worked on an old jigsaw puzzle yesterday afternoon."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tetosa Nevebi's badge number is KN-2890."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -146,6 +175,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Feveri Ridafe is the lead on the Pakazu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin took a long walk by the river on the way home."
     },
     {
@@ -154,27 +191,11 @@
     },
     {
       "role": "user",
-      "content": "I read another chapter of a mystery novel yesterday afternoon."
+      "content": "Please remember that Zuvezu Tofemi's badge number is LD-7568."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "My coworker repotted the basil on the balcony before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Feveri Ridafe is the lead on the Pakazu project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",

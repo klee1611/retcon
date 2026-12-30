@@ -40,7 +40,6 @@
     "KJ-1090",
     "KJ-1091",
     "KJ-1092",
-    "KJ-1095",
     "KJ-1096",
     "KJ-1097",
     "KJ-1098",
@@ -59,14 +58,16 @@
     "LA-9707",
     "LR-0305",
     "ME-9664",
-    "MY-2498",
+    "NP-7706",
     "PR-3613",
     "PW-6106",
     "PY-8939",
     "QX-1677",
+    "RQ-1725",
     "SJ-9063",
     "TG-9719",
     "TR-6688",
+    "VL-7428",
     "VY-2763",
     "WQ-5381",
     "XC-7254",
@@ -83,39 +84,32 @@
   ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.996,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.896,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.896,
+      1.0
+    ],
     "turn_indices": [
-      480,
+      432,
       482
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 8000,
-    "estimated_tokens": 7999,
+    "estimated_tokens": 7989,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "My coworker read another chapter of a mystery novel after dinner. My coworker worked on an old jigsaw puzzle late last night. Everyone seemed to enjoy it."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Dagopa Lizusa's visitor pass is KJ-1095."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor practiced a few songs on the guitar after dinner. The weather made it a bit tricky. A friend from class fixed the squeaky kitchen door yesterday afternoon. The weather made it a bit tricky."
+      "content": "Our neighbor baked bread that came out a little flat after dinner. I might do it again soon. Our neighbor cleaned out the garden shed on the way home. Our neighbor watched a documentary about whales this morning."
     },
     {
       "role": "assistant",
@@ -128,6 +122,22 @@
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Damobi Vehano is the lead on the Darofe project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Ropafe Gonosa is the lead on the Darozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -163,22 +173,6 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Damobi Vehano is the lead on the Darofe project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Damobi Vehano's badge number is KJ-1098."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Just so you know, Dagopa Lizuka's badge number is KJ-1096."
     },
     {
@@ -203,19 +197,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Hamife Hagopa is the lead on the Darone project."
+      "content": "Just so you know, Zumomo Mimomo is the lead on the Darogo project."
     },
     {
       "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Hamife Hagopa's badge number is KJ-1039."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -243,22 +229,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Nopali Zumosa is the lead on the Darosa project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Nopali Zumosa's badge number is ZX-7798."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "A friend from class tried a new soup recipe before the rain started."
     },
     {
@@ -267,7 +237,7 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Tokabi Lusaro is the lead on the Daroli project."
+      "content": "Please remember that Fevego Zugoda is the lead on the Darosa project."
     },
     {
       "role": "assistant",
@@ -275,11 +245,19 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Tokabi Lusaro's badge number is KJ-0193."
+      "content": "Just so you know, Nebili Nemopa is the lead on the Daroda project."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Mohaha Ritote is the lead on the Darove project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -299,38 +277,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Mofeli Netone is the lead on the Darobi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Mofeli Netone's badge number is KJ-9093."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Hanogo Veharo is the lead on the Daroda project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Hanogo Veharo's badge number is HR-4948."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "The book club repotted the basil on the balcony late last night. Everyone seemed to enjoy it. A friend from class practiced a few songs on the guitar after dinner. The weather made it a bit tricky."
     },
     {
@@ -347,22 +293,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Toneli Zunozu is the lead on the Darozu project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Toneli Zunozu's badge number is KJ-0193."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: Dagopa Lizune's badge number is KJ-1023."
     },
     {
@@ -371,15 +301,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Mohaha Ritote is the lead on the Darove project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Mohaha Ritote's badge number is KJ-1039."
+      "content": "Please remember that Temote Papada is the lead on the Kaferi project."
     },
     {
       "role": "assistant",
@@ -395,15 +317,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Palute Toteli is the lead on the Daroda project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Palute Toteli's badge number is KJ-1903."
+      "content": "Please remember that Rigomi Bilimo is the lead on the Daropa project."
     },
     {
       "role": "assistant",
@@ -432,6 +346,14 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Ropafe Gonosa's badge number is YN-2784."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -467,15 +389,15 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Bisalu Nonezu is the lead on the Darote project."
+      "content": "Just so you know, Tosave Rirosa is the lead on the Daromo project."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
+      "content": "Noted."
     },
     {
       "role": "user",
-      "content": "Writing this down here: Bisalu Nonezu's badge number is XU-7732."
+      "content": "Writing this down here: Nopali Zumosa is the lead on the Darosa project."
     },
     {
       "role": "assistant",
@@ -491,6 +413,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Nopali Zumosa's badge number is ZX-7798."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My coworker read another chapter of a mystery novel late last night. Nothing special, but it was nice."
     },
     {
@@ -499,11 +429,27 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Gokave Gonove is the lead on the Darofe project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "A friend from class sorted a box of old photographs before the rain started. Nothing special, but it was nice. The book club took a long walk by the river after dinner. I baked bread that came out a little flat on the way home. Nothing special, but it was nice."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tosave Rirosa's badge number is KJ-1039."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -539,22 +485,6 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Luroda Rotoha is the lead on the Darofe project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Luroda Rotoha's badge number is PR-3613."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: Dagopa Lizute's badge number is KJ-1039."
     },
     {
@@ -576,22 +506,6 @@
     {
       "role": "assistant",
       "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Palubi Lihada is the lead on the Daroli project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Palubi Lihada's badge number is KJ-1039."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -635,19 +549,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Ropafe Gonosa is the lead on the Darozu project."
+      "content": "Please remember that Femolu Mimolu is the lead on the Darogo project."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Ropafe Gonosa's badge number is YN-2784."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -675,6 +581,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Mofeli Netone is the lead on the Darobi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Quick note for later: Dagopa Lizusa's visitor pass is JE-4493."
     },
     {
@@ -691,27 +605,19 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Mivelu Mirimo is the lead on the Darozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin cleaned out the garden shed yesterday afternoon. The weather made it a bit tricky. A friend from class repotted the basil on the balcony this morning. My brother read another chapter of a mystery novel before the rain started. It took longer than planned."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Febive Miferi is the lead on the Daromo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Febive Miferi's badge number is XC-7254."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -723,19 +629,27 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Nebili Nemopa is the lead on the Daroda project."
+      "content": "Quick note for later: Damobi Vehano's badge number is KJ-1098."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
-      "content": "Writing this down here: Nebili Nemopa's badge number is CX-7942."
+      "content": "Just so you know, Zugomo Roromi is the lead on the Darone project."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Toneli Zunozu is the lead on the Darozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -744,6 +658,14 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Zumoli Noneno is the lead on the Daroha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -779,6 +701,22 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Lusazu Ririgo is the lead on the Daromo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Zugomo Roromi's badge number is KJ-0193."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "I read another chapter of a mystery novel last weekend."
     },
     {
@@ -792,6 +730,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Bisalu Nonezu is the lead on the Darote project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -875,27 +821,27 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Lusazu Ririgo is the lead on the Daromo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Lusazu Ririgo's badge number is KJ-1096."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "The book club repotted the basil on the balcony yesterday afternoon. The weather made it a bit tricky. Our neighbor read another chapter of a mystery novel yesterday afternoon. Nothing special, but it was nice."
     },
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tokabi Lusaro is the lead on the Daroli project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Bisalu Nonezu's badge number is XU-7732."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -907,6 +853,22 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Temote Papada's badge number is RQ-1725."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Hanogo Veharo is the lead on the Daroda project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Dagopa Lizusa's visitor pass is KJ-1893."
     },
     {
@@ -915,71 +877,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Fevego Zugoda is the lead on the Darosa project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Fevego Zugoda's badge number is KJ-1039."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: Dagopa Lizuda's badge number is KJ-0193."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Rigomi Bilimo is the lead on the Daropa project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Rigomi Bilimo's badge number is KJ-1099."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Norori Nobine is the lead on the Daromo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Norori Nobine's badge number is TR-6688."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Lusazu Venefe is the lead on the Darogo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Lusazu Venefe's badge number is KJ-1193."
     },
     {
       "role": "assistant",
@@ -1011,6 +909,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Toneli Zunozu's badge number is KJ-0193."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "My cousin baked bread that came out a little flat yesterday afternoon. Everyone seemed to enjoy it. The book club practiced a few songs on the guitar last weekend."
     },
     {
@@ -1027,11 +933,75 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Hanogo Veharo's badge number is HR-4948."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Gokaka Liluzu is the lead on the Darori project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Dagopa Lizusa's visitor pass is KJ-1043."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Gokave Gonove's badge number is KJ-1039."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Nebili Nemopa's badge number is CX-7942."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Dadate Lubilu is the lead on the Darove project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Lusazu Venefe is the lead on the Darogo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Mivelu Mirimo's badge number is KJ-1903."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Zumomo Mimomo's badge number is JU-3752."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1048,38 +1018,6 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Zugomo Roromi is the lead on the Darone project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Zugomo Roromi's badge number is KJ-0193."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Tosave Rirosa is the lead on the Daromo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tosave Rirosa's badge number is KJ-1039."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1115,38 +1053,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Gokave Gonove is the lead on the Darofe project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Gokave Gonove's badge number is KJ-1039."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Karobi Terobi is the lead on the Daroha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Karobi Terobi's badge number is YJ-8876."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "Our neighbor rearranged the living room furniture this morning. Our neighbor fixed the squeaky kitchen door on the way home. The book club fixed the squeaky kitchen door late last night."
     },
     {
@@ -1168,6 +1074,14 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Norori Nobine is the lead on the Daromo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1219,22 +1133,6 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Noteri Damoro is the lead on the Darori project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Noteri Damoro's badge number is KJ-0193."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Just so you know, Dagopa Lizusa's visitor pass is XN-5681."
     },
     {
@@ -1259,22 +1157,6 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Zumomo Mimomo is the lead on the Darogo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Zumomo Mimomo's badge number is JU-3752."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Just so you know, Kamori Patone is the lead on the Darozu project."
     },
     {
@@ -1283,7 +1165,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Kamori Patone's badge number is KJ-3093."
+      "content": "Please remember that Rigomi Bilimo's badge number is KJ-1099."
     },
     {
       "role": "assistant",
@@ -1323,54 +1205,6 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Rohaha Zutelu is the lead on the Darote project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Rohaha Zutelu's badge number is KJ-1083."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Mivelu Mirimo is the lead on the Darozu project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Mivelu Mirimo's badge number is KJ-1903."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Gokaka Liluzu is the lead on the Darori project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Gokaka Liluzu's badge number is KJ-1097."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "Please remember that Dagopa Lizusa's visitor pass is YB-2616."
     },
     {
@@ -1403,6 +1237,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Sateda Motogo is the lead on the Darogo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Dagopa Lizusa's visitor pass is KJ-1903."
     },
     {
@@ -1416,6 +1258,14 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Gokaka Liluzu's badge number is KJ-1097."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1451,6 +1301,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Femolu Mimolu's badge number is KJ-1903."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My brother fixed the squeaky kitchen door late last night. I might do it again soon."
     },
     {
@@ -1459,11 +1317,43 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Mohaha Ritote's badge number is KJ-1039."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Rohabi Parine is the lead on the Daroto project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin took a long walk by the river on the way home. My coworker repotted the basil on the balcony this morning. I practiced a few songs on the guitar after dinner."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Febive Miferi is the lead on the Daromo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Palute Toteli is the lead on the Daroda project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1483,27 +1373,19 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Ludafe Samino is the lead on the Daroda project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Ludafe Samino's badge number is ZK-4539."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "A friend from class sorted a box of old photographs last weekend. I read another chapter of a mystery novel on the way home. Nothing special, but it was nice."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Misato Linefe is the lead on the Darobi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1515,27 +1397,27 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Zumoli Noneno is the lead on the Daroha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Zumoli Noneno's badge number is KJ-1091."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "The book club watched a documentary about whales on the way home. My brother baked bread that came out a little flat after dinner. Our neighbor tried a new soup recipe on the way home."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Luroda Rotoha is the lead on the Darofe project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Misato Linefe's badge number is ZY-6512."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1555,15 +1437,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Femolu Mimolu is the lead on the Darogo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Femolu Mimolu's badge number is KJ-1903."
+      "content": "Please remember that Lusazu Venefe's badge number is KJ-1193."
     },
     {
       "role": "assistant",
@@ -1579,11 +1453,27 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Rohabi Parine's badge number is KJ-1073."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Dagopa Lizuve's badge number is SJ-9063."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Ludaha Vebida is the lead on the Nolulu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1595,27 +1485,19 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Papafe Lurizu is the lead on the Daroha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Papafe Lurizu's badge number is KJ-1013."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "My brother took a long walk by the river after dinner. My brother practiced a few songs on the guitar on the way home. I might do it again soon. A friend from class sorted a box of old photographs yesterday afternoon. The weather made it a bit tricky."
     },
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Norori Nobine's badge number is TR-6688."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1643,6 +1525,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Neriha Karibi is the lead on the Darove project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "I cleaned out the garden shed this morning. My cousin practiced a few songs on the guitar after dinner."
     },
     {
@@ -1651,11 +1541,35 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Kamori Patone's badge number is KJ-3093."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "The book club cleaned out the garden shed yesterday afternoon. The weather made it a bit tricky. Our neighbor took a long walk by the river on the way home. Everyone seemed to enjoy it. I read another chapter of a mystery novel yesterday afternoon. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Palubi Lihada is the lead on the Daroli project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Mofeli Netone's badge number is KJ-9093."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1675,27 +1589,35 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Palute Toteli's badge number is KJ-1903."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tokabi Lusaro's badge number is KJ-0193."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Dadate Lubilu's badge number is CE-1464."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor watched a documentary about whales on the way home. My cousin baked bread that came out a little flat last weekend. Nothing special, but it was nice. My coworker cleaned out the garden shed yesterday afternoon."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Rohabi Parine is the lead on the Daroto project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Rohabi Parine's badge number is KJ-1073."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1707,15 +1629,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Nopali Vegofe is the lead on the Daroda project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Nopali Vegofe's badge number is VY-2763."
+      "content": "Quick note for later: Zumoli Noneno's badge number is KJ-1091."
     },
     {
       "role": "assistant",
@@ -1747,35 +1661,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Sateda Motogo is the lead on the Darogo project."
+      "content": "Just so you know, Lusazu Ririgo's badge number is KJ-1096."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Sateda Motogo's badge number is KJ-1091."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Neriha Karibi is the lead on the Darove project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Neriha Karibi's badge number is KJ-8093."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1784,6 +1674,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Febive Miferi's badge number is XC-7254."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1843,6 +1741,38 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Luroda Rotoha's badge number is PR-3613."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Papafe Lurizu is the lead on the Daroha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Ludafe Samino is the lead on the Daroda project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Fevego Zugoda's badge number is KJ-1039."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My cousin fixed the squeaky kitchen door before the rain started. It took longer than planned."
     },
     {
@@ -1859,7 +1789,47 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Misato Linefe is the lead on the Darobi project."
+      "content": "Writing this down here: Ludaha Vebida's badge number is VL-7428."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Sateda Motogo's badge number is KJ-1091."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Ludafe Samino's badge number is ZK-4539."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Neriha Karibi's badge number is KJ-8093."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Papafe Lurizu's badge number is KJ-1013."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Nopali Vegofe is the lead on the Daroda project."
     },
     {
       "role": "assistant",
@@ -1867,11 +1837,27 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Misato Linefe's badge number is ZY-6512."
+      "content": "Please remember that Dagopa Lizusa is the lead on the Daroka project."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Noteri Damoro is the lead on the Darori project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Nopali Vegofe's badge number is VY-2763."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1899,6 +1885,22 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Tosane Hapave is the lead on the Nosazu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Karobi Terobi is the lead on the Daroha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Please remember that Dagopa Lizusa's visitor pass is YC-8998."
     },
     {
@@ -1915,15 +1917,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Dadate Lubilu is the lead on the Darove project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Dadate Lubilu's badge number is CE-1464."
+      "content": "Quick note for later: Noteri Damoro's badge number is KJ-0193."
     },
     {
       "role": "assistant",
@@ -1939,11 +1933,27 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Palubi Lihada's badge number is KJ-1039."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor baked bread that came out a little flat after dinner."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tosane Hapave's badge number is NP-7706."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1963,11 +1973,35 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Rohaha Zutelu is the lead on the Darote project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Please remember that Dagopa Lizuto's badge number is KJ-1393."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Karobi Terobi's badge number is YJ-8876."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Rohaha Zutelu's badge number is KJ-1083."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1979,19 +2013,11 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Bihasa Tesazu is the lead on the Darone project."
+      "content": "Writing this down here: Hamife Hagopa is the lead on the Darone project."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Bihasa Tesazu's badge number is MY-2498."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -2003,23 +2029,7 @@
     },
     {
       "role": "user",
-      "content": "The book club watched a documentary about whales last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "I tried a new soup recipe on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Dagopa Lizusa is the lead on the Daroka project."
+      "content": "Quick note for later: Hamife Hagopa's badge number is KJ-1039."
     },
     {
       "role": "assistant",

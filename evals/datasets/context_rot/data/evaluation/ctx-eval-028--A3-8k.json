@@ -21,6 +21,7 @@
     "AT-1597",
     "CS-6601",
     "DY-5202",
+    "GZ-7445",
     "HT-6582",
     "KC-0070",
     "KM-0169",
@@ -28,7 +29,6 @@
     "KM-2211",
     "KM-2611",
     "KM-3211",
-    "KM-4211",
     "KM-5211",
     "KM-6011",
     "KM-6111",
@@ -46,8 +46,8 @@
     "KM-6241",
     "KM-6251",
     "KM-6261",
-    "KM-6271",
     "KM-6281",
+    "KM-6311",
     "KM-6411",
     "KM-6511",
     "KM-6611",
@@ -61,38 +61,45 @@
     "LA-3629",
     "LU-0624",
     "NG-8283",
-    "NG-8539",
     "NL-1460",
     "NP-7397",
     "PG-0542",
     "PX-7731",
-    "QA-6696",
-    "QF-6326",
     "QL-7473",
+    "RT-9435",
     "SA-3804",
     "SP-8695",
     "SV-1960",
-    "TA-1782",
     "UD-6349",
     "VZ-0848",
+    "WN-2044",
     "WN-4884",
     "XP-6967",
     "YF-9365",
     "YX-3360",
-    "ZD-7735"
+    "ZT-6378"
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0,
+      0.105
+    ],
     "turn_indices": [
       0,
-      2
+      54
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 8000,
-    "estimated_tokens": 7999,
+    "estimated_tokens": 8000,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
@@ -107,23 +114,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Tosasa Harimo's badge number is KM-6211."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Tosasa Harimo's visitor pass is ZD-7735."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "My brother sorted a box of old photographs late last night. Nothing special, but it was nice. The book club worked on an old jigsaw puzzle this morning."
+      "content": "The book club rearranged the living room furniture on the way home. Our neighbor fixed the squeaky kitchen door this morning. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
@@ -131,31 +122,15 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Tosasa Harimo's visitor pass is KM-6281."
+      "content": "A friend from class rearranged the living room furniture last weekend. My cousin worked on an old jigsaw puzzle this morning. It took longer than planned. My brother repotted the basil on the balcony yesterday afternoon. It was more fun than expected."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",
-      "content": "Please remember that Tosasa Harimo's visitor pass is QA-6696."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tosasa Harine's badge number is KM-6210."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Nepane Nomigo is the lead on the Zutoro project."
+      "content": "Writing this down here: Fegoli Hafesa is the lead on the Zutono project."
     },
     {
       "role": "assistant",
@@ -163,19 +138,11 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Nepane Nomigo's badge number is KM-4211."
+      "content": "Please remember that Patego Nekasa is the lead on the Zutoto project."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tosasa Haripa's badge number is KM-6121."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -187,15 +154,15 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Norofe Mogono is the lead on the Zutono project."
+      "content": "Please remember that Bizuto Nelilu is the lead on the Zutosa project."
     },
     {
       "role": "assistant",
-      "content": "Noted."
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
-      "content": "Quick note for later: Norofe Mogono's badge number is NP-7397."
+      "content": "Please remember that Tosasa Harika's badge number is KM-6121."
     },
     {
       "role": "assistant",
@@ -203,7 +170,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Tosasa Harika's badge number is KM-6121."
+      "content": "Just so you know, Teharo Fepali is the lead on the Zutoha project."
     },
     {
       "role": "assistant",
@@ -224,6 +191,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tezusa Nebisa is the lead on the Zutoda project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -251,19 +226,11 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Nedazu Fekave is the lead on the Zutono project."
+      "content": "Please remember that Hadazu Midano is the lead on the Zutoka project."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Nedazu Fekave's badge number is KM-6210."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -291,11 +258,27 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Tohalu Miromo is the lead on the Zutoro project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My cousin practiced a few songs on the guitar this morning. Our neighbor worked on an old jigsaw puzzle late last night. My cousin read another chapter of a mystery novel late last night. Nothing special, but it was nice."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Hadazu Midano's badge number is KM-6311."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -307,19 +290,11 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Tomomo Savesa is the lead on the Zutori project."
+      "content": "Just so you know, Mihamo Lirigo is the lead on the Zutoto project."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Tomomo Savesa's badge number is YX-3360."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -347,19 +322,11 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Bifeha Toluno is the lead on the Zutoda project."
+      "content": "Writing this down here: Tosasa Harimo's badge number is KM-6211."
     },
     {
       "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Bifeha Toluno's badge number is UD-6349."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -376,6 +343,22 @@
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Lumife Limiro is the lead on the Zutomi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Kanoha Risada is the lead on the Mimoli project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -443,43 +426,11 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Teneto Tevene is the lead on the Zutoli project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Teneto Tevene's badge number is KM-6251."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: Tosasa Harimo's desk extension is KM-6213."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Dadano Bikate is the lead on the Zutobi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Dadano Bikate's badge number is LA-3629."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -515,19 +466,19 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Teharo Fepali is the lead on the Zutoha project."
+      "content": "Just so you know, Nelilu Rigoda is the lead on the Zutoto project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Luzune Lusasa is the lead on the Zutogo project."
     },
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Teharo Fepali's badge number is HT-6582."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -539,6 +490,22 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Mihamo Lirigo's badge number is KM-5211."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Ludapa Saluka is the lead on the Zutozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin rearranged the living room furniture yesterday afternoon. I fixed the squeaky kitchen door late last night. It took longer than planned."
     },
     {
@@ -547,43 +514,11 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor read another chapter of a mystery novel this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Fegoli Hafesa is the lead on the Zutono project."
+      "content": "Quick note for later: Tomomo Savesa is the lead on the Zutori project."
     },
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Fegoli Hafesa's badge number is KM-6121."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tosasa Harimo's visitor pass is KM-6121."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Patego Nekasa is the lead on the Zutoto project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -595,47 +530,15 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Bizuto Nelilu is the lead on the Zutosa project."
+      "content": "Our neighbor read another chapter of a mystery novel this morning."
     },
     {
       "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "Good to hear."
     },
     {
       "role": "user",
-      "content": "Just so you know, Bizuto Nelilu's badge number is KM-6218."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Zugobi Sagoto is the lead on the Zutomi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Zugobi Sagoto's badge number is KM-6111."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Mihamo Lirigo is the lead on the Zutoto project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Mihamo Lirigo's badge number is KM-5211."
+      "content": "Please remember that Tosasa Harimo's visitor pass is KM-6121."
     },
     {
       "role": "assistant",
@@ -644,38 +547,6 @@
     {
       "role": "user",
       "content": "Just so you know, Tosasa Harimo's visitor pass is KM-6251."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Dalumi Romoha is the lead on the Zutoto project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Dalumi Romoha's badge number is YF-9365."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Lumife Limiro is the lead on the Zutomi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Lumife Limiro's badge number is KN-0168."
     },
     {
       "role": "assistant",
@@ -715,11 +586,27 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Dahano Panoha is the lead on the Zutoli project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "The book club read another chapter of a mystery novel yesterday afternoon. It was more fun than expected. A friend from class tried a new soup recipe late last night. My coworker fixed the squeaky kitchen door after dinner. I might do it again soon."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Dalumi Romoha is the lead on the Zutoto project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -755,27 +642,19 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Nedazu Fekave is the lead on the Zutono project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Writing this down here: Tosasa Hariri's badge number is KM-6111."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Ririka Molito is the lead on the Zutofe project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Ririka Molito's badge number is KM-6231."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -788,22 +667,6 @@
     {
       "role": "user",
       "content": "Just so you know, Tosasa Harimo's desk extension is PX-7731."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Liteve Dakapa is the lead on the Zutoli project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Liteve Dakapa's badge number is KM-0211."
     },
     {
       "role": "assistant",
@@ -835,6 +698,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Gomosa Rovelu is the lead on the Zutosa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "I practiced a few songs on the guitar last weekend."
     },
     {
@@ -851,19 +722,11 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Pafeda Bineve is the lead on the Zutomo project."
+      "content": "Please remember that Ludapa Saluka's badge number is KM-0211."
     },
     {
       "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Pafeda Bineve's badge number is KM-7211."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -872,6 +735,14 @@
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Nelilu Rigoda's badge number is KM-6210."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -915,7 +786,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Tosasa Harili's badge number is NG-8283."
+      "content": "Quick note for later: Bifeha Toluno is the lead on the Zutoda project."
     },
     {
       "role": "assistant",
@@ -923,19 +794,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Ludapa Saluka is the lead on the Zutozu project."
+      "content": "Please remember that Tosasa Harili's badge number is NG-8283."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Ludapa Saluka's badge number is KM-0211."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -955,19 +818,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Ligolu Rimiri is the lead on the Zutomo project."
+      "content": "Writing this down here: Roluha Limisa is the lead on the Zutoka project."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Ligolu Rimiri's badge number is KM-6121."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -984,6 +839,14 @@
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Vedato Noneha is the lead on the Zutomi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1027,6 +890,30 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Nedazu Fekave's badge number is KM-6210."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Dalumi Romoha's badge number is YF-9365."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tezusa Nebisa's badge number is KM-6215."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "I fixed the squeaky kitchen door yesterday afternoon. Nothing special, but it was nice. My brother practiced a few songs on the guitar this morning."
     },
     {
@@ -1051,27 +938,35 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Kadaha Liriha is the lead on the Zutoda project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Bifeha Toluno's badge number is UD-6349."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Roluha Limisa's badge number is WN-4884."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor tried a new soup recipe this morning. It was more fun than expected. Our neighbor rearranged the living room furniture this morning. It was more fun than expected."
     },
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Hazuno Tenolu is the lead on the Zutomo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Hazuno Tenolu's badge number is KM-6121."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1115,6 +1010,30 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Fenero Darite is the lead on the Teveda project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Vedato Noneha's badge number is KM-6711."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Dadano Bikate is the lead on the Zutobi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor took a long walk by the river last weekend. The weather made it a bit tricky."
     },
     {
@@ -1136,22 +1055,6 @@
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Vedato Noneha is the lead on the Zutomi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Vedato Noneha's badge number is KM-6711."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1195,59 +1098,19 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Fegoli Hafesa's badge number is KM-6121."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Please remember that Tosasa Harizu's badge number is KM-6121."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Kadaha Liriha is the lead on the Zutoda project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Kadaha Liriha's badge number is KM-6281."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Zupari Tokato is the lead on the Zutoto project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Zupari Tokato's badge number is KM-6219."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Romobi Tosada is the lead on the Zutoli project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Romobi Tosada's badge number is DY-5202."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -1264,6 +1127,14 @@
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Kadaha Liriha's badge number is KM-6281."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1355,27 +1226,19 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Fefeno Nenogo is the lead on the Zutoto project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Fefeno Nenogo's badge number is KM-6214."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "My coworker tried a new soup recipe after dinner. My coworker practiced a few songs on the guitar late last night. It took longer than planned."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tefene Haparo is the lead on the Zutosa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1395,27 +1258,27 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Kanoha Risada's badge number is ZT-6378."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Lutene Kabive is the lead on the Pazulu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "A friend from class practiced a few songs on the guitar on the way home. My cousin took a long walk by the river last weekend. The weather made it a bit tricky."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Gomosa Rovelu is the lead on the Zutosa project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Gomosa Rovelu's badge number is KM-7211."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1475,22 +1338,6 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Mogozu Mofelu is the lead on the Zutone project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Mogozu Mofelu's badge number is KM-2611."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "My brother rearranged the living room furniture after dinner."
     },
     {
@@ -1531,38 +1378,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Roluha Limisa is the lead on the Zutoka project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Roluha Limisa's badge number is WN-4884."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Tohalu Miromo is the lead on the Zutoro project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Tohalu Miromo's badge number is KM-6219."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "My brother read another chapter of a mystery novel after dinner. Nothing special, but it was nice."
     },
     {
@@ -1576,6 +1391,14 @@
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Fenero Darite's badge number is GZ-7445."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1604,6 +1427,22 @@
     {
       "role": "user",
       "content": "Quick note for later: Tosasa Hariri's badge number is KM-9211."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Pafeda Bineve is the lead on the Zutomo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tohalu Miromo's badge number is KM-6219."
     },
     {
       "role": "assistant",
@@ -1643,19 +1482,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Toriri Satogo is the lead on the Zutopa project."
+      "content": "Writing this down here: Lutene Kabive's badge number is WN-2044."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Toriri Satogo's badge number is KM-6231."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1691,11 +1522,43 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Ligolu Rimiri is the lead on the Zutomo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Norofe Mogono is the lead on the Zutono project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Vetobi Rimine is the lead on the Zutozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Writing this down here: Tosasa Harimo's desk extension is NL-1460."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Dadano Bikate's badge number is LA-3629."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1707,7 +1570,23 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Zugobi Sagoto is the lead on the Zutomi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Writing this down here: Tosasa Harimo's visitor pass is KM-6511."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Toriri Satogo is the lead on the Zutopa project."
     },
     {
       "role": "assistant",
@@ -1731,6 +1610,30 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Teneto Tevene is the lead on the Zutoli project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Ririka Molito is the lead on the Zutofe project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Dakate Hasate is the lead on the Zutono project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "Quick note for later: Tosasa Harimo's desk extension is AF-7122."
     },
     {
@@ -1739,15 +1642,7 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Tezusa Nebisa is the lead on the Zutoda project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Tezusa Nebisa's badge number is KM-6215."
+      "content": "Writing this down here: Teharo Fepali's badge number is HT-6582."
     },
     {
       "role": "assistant",
@@ -1771,6 +1666,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Nefeka Fevemo is the lead on the Zutobi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "My cousin repotted the basil on the balcony this morning. I repotted the basil on the balcony before the rain started. Nothing special, but it was nice."
     },
     {
@@ -1784,6 +1687,22 @@
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Romobi Tosada is the lead on the Zutoli project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Fefeno Nenogo is the lead on the Zutoto project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1803,38 +1722,6 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Toluda Fetone is the lead on the Zutogo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Toluda Fetone's badge number is KM-2211."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Luzune Lusasa is the lead on the Zutogo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Luzune Lusasa's badge number is KM-6121."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "Just so you know, Tosasa Harika's badge number is KM-5211."
     },
     {
@@ -1851,27 +1738,27 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Nefeka Fevemo is the lead on the Zutobi project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Nefeka Fevemo's badge number is SV-1960."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "Our neighbor practiced a few songs on the guitar on the way home. My brother repotted the basil on the balcony after dinner."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Toriri Satogo's badge number is KM-6231."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Romobi Tosada's badge number is DY-5202."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1896,6 +1783,14 @@
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Zugobi Sagoto's badge number is KM-6111."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1939,6 +1834,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Bizuto Nelilu's badge number is KM-6218."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "A friend from class rearranged the living room furniture before the rain started. The book club practiced a few songs on the guitar before the rain started. It was more fun than expected. My coworker baked bread that came out a little flat late last night. Nothing special, but it was nice."
     },
     {
@@ -1947,15 +1850,15 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Dahano Panoha is the lead on the Zutoli project."
+      "content": "Please remember that Tosasa Harili's badge number is KM-6411."
     },
     {
       "role": "assistant",
-      "content": "Okay, I have written that down."
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
-      "content": "Writing this down here: Dahano Panoha's badge number is KM-6121."
+      "content": "Writing this down here: Ligolu Rimiri's badge number is KM-6121."
     },
     {
       "role": "assistant",
@@ -1963,11 +1866,11 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Tosasa Harili's badge number is KM-6411."
+      "content": "Just so you know, Nefeka Fevemo's badge number is SV-1960."
     },
     {
       "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1987,6 +1890,30 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Lumife Limiro's badge number is KN-0168."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Gomosa Rovelu's badge number is KM-7211."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Zupari Tokato is the lead on the Zutoto project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My brother fixed the squeaky kitchen door yesterday afternoon. My cousin took a long walk by the river on the way home. I cleaned out the garden shed on the way home."
     },
     {
@@ -1995,15 +1922,7 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Nelilu Rigoda is the lead on the Zutoto project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Nelilu Rigoda's badge number is KM-6210."
+      "content": "Just so you know, Tefene Haparo's badge number is KM-6121."
     },
     {
       "role": "assistant",
@@ -2011,15 +1930,23 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Dakate Hasate is the lead on the Zutono project."
+      "content": "Quick note for later: Hazuno Tenolu is the lead on the Zutomo project."
     },
     {
       "role": "assistant",
-      "content": "Noted."
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
-      "content": "Writing this down here: Dakate Hasate's badge number is KM-2611."
+      "content": "Writing this down here: Pafeda Bineve's badge number is KM-7211."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Teneto Tevene's badge number is KM-6251."
     },
     {
       "role": "assistant",
@@ -2035,15 +1962,55 @@
     },
     {
       "role": "user",
-      "content": "A friend from class baked bread that came out a little flat after dinner. My cousin fixed the squeaky kitchen door late last night. It was more fun than expected. The book club read another chapter of a mystery novel last weekend. Nothing special, but it was nice."
+      "content": "My brother baked bread that came out a little flat after dinner."
     },
     {
       "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",
-      "content": "Quick note for later: Tosasa Harimo's desk extension is KM-6214."
+      "content": "Writing this down here: Dakate Hasate's badge number is KM-2611."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Ririka Molito's badge number is KM-6231."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Vetobi Rimine's badge number is RT-9435."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Hazuno Tenolu's badge number is KM-6121."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tosasa Harimo's visitor pass is KM-6911."
     },
     {
       "role": "assistant",
@@ -2059,31 +2026,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Padano Nenofe's badge number is KM-6213."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "My brother rearranged the living room furniture before the rain started. I might do it again soon."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My brother watched a documentary about whales after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tosasa Harimo's visitor pass is NG-8539."
+      "content": "Please remember that Luzune Lusasa's badge number is KM-6121."
     },
     {
       "role": "assistant",
@@ -2091,31 +2034,15 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Misane Ferigo is the lead on the Zutori project."
+      "content": "Our neighbor practiced a few songs on the guitar last weekend."
     },
     {
       "role": "assistant",
-      "content": "Got it, I will keep that in mind."
+      "content": "Glad it went well."
     },
     {
       "role": "user",
-      "content": "Quick note for later: Misane Ferigo's badge number is QF-6326."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class rearranged the living room furniture last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Zulito Teneka is the lead on the Zutomi project."
+      "content": "Writing this down here: Liteve Dakapa is the lead on the Zutoli project."
     },
     {
       "role": "assistant",
@@ -2123,7 +2050,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Zulito Teneka's badge number is TA-1782."
+      "content": "Just so you know, Toluda Fetone is the lead on the Zutogo project."
     },
     {
       "role": "assistant",
@@ -2131,15 +2058,15 @@
     },
     {
       "role": "user",
-      "content": "My cousin took a long walk by the river yesterday afternoon."
+      "content": "A friend from class cleaned out the garden shed last weekend."
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
+      "content": "That sounds relaxing."
     },
     {
       "role": "user",
-      "content": "Just so you know, Lululi Biromi is the lead on the Zutopa project."
+      "content": "Please remember that Padano Nenofe's badge number is KM-2611."
     },
     {
       "role": "assistant",
@@ -2147,11 +2074,99 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Lululi Biromi's badge number is KM-6271."
+      "content": "Just so you know, Zupari Tokato's badge number is KM-6219."
     },
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Mogozu Mofelu is the lead on the Zutone project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Dahano Panoha's badge number is KM-6121."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Liteve Dakapa's badge number is KM-0211."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Norofe Mogono's badge number is NP-7397."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Mogozu Mofelu's badge number is KM-2611."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tomomo Savesa's badge number is YX-3360."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tosasa Harisa's badge number is KM-6121."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Fefeno Nenogo's badge number is KM-6214."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Toluda Fetone's badge number is KM-2211."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tosasa Harika's badge number is KM-8211."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     }
   ],
   "memories": []

@@ -15,66 +15,39 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "RV-1885",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "TL-9856",
+    "VL-6348",
+    "ZG-1268"
+  ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.444,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.45,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.45,
+      0.6
+    ],
     "turn_indices": [
-      16,
-      18
+      18,
+      24
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 600,
-    "estimated_tokens": 598,
+    "estimated_tokens": 596,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "I tried a new soup recipe before the rain started. The book club fixed the squeaky kitchen door last weekend. Everyone seemed to enjoy it."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "My cousin practiced a few songs on the guitar late last night. It was more fun than expected. My coworker watched a documentary about whales this morning. Everyone seemed to enjoy it. My brother tried a new soup recipe before the rain started. I might do it again soon."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "I read another chapter of a mystery novel on the way home. It was more fun than expected. I baked bread that came out a little flat late last night. The weather made it a bit tricky."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My coworker practiced a few songs on the guitar before the rain started. It was more fun than expected."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class repotted the basil on the balcony late last night. I might do it again soon."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "The book club worked on an old jigsaw puzzle on the way home. Our neighbor watched a documentary about whales yesterday afternoon. Nothing special, but it was nice. Our neighbor practiced a few songs on the guitar last weekend."
+      "content": "My coworker repotted the basil on the balcony on the way home."
     },
     {
       "role": "assistant",
@@ -82,7 +55,23 @@
     },
     {
       "role": "user",
-      "content": "My brother read another chapter of a mystery novel yesterday afternoon."
+      "content": "Just so you know, Fepane Gosalu is the lead on the Kanemi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales last weekend. Nothing special, but it was nice. The book club worked on an old jigsaw puzzle late last night. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor repotted the basil on the balcony last weekend."
     },
     {
       "role": "assistant",
@@ -90,7 +79,39 @@
     },
     {
       "role": "user",
-      "content": "I baked bread that came out a little flat after dinner."
+      "content": "My cousin tried a new soup recipe on the way home. Everyone seemed to enjoy it. A friend from class repotted the basil on the balcony last weekend. It was more fun than expected. A friend from class repotted the basil on the balcony late last night. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Hatezu Tomomo is the lead on the Fedaka project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door before the rain started."
     },
     {
       "role": "assistant",
@@ -106,6 +127,22 @@
     },
     {
       "role": "user",
+      "content": "A friend from class cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
       "content": "Just so you know, Dakaha Zumimo's badge number is RV-1885."
     },
     {
@@ -114,39 +151,7 @@
     },
     {
       "role": "user",
-      "content": "My brother practiced a few songs on the guitar yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My brother took a long walk by the river on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "The book club took a long walk by the river last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My brother fixed the squeaky kitchen door late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My cousin fixed the squeaky kitchen door late last night."
+      "content": "Our neighbor repotted the basil on the balcony yesterday afternoon."
     },
     {
       "role": "assistant",
@@ -154,23 +159,15 @@
     },
     {
       "role": "user",
-      "content": "A friend from class repotted the basil on the balcony before the rain started."
+      "content": "Just so you know, Nolulu Tokada is the lead on the Moteri project."
     },
     {
       "role": "assistant",
-      "content": "Glad it went well."
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
-      "content": "My cousin repotted the basil on the balcony yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "My coworker watched a documentary about whales after dinner."
+      "content": "My brother watched a documentary about whales yesterday afternoon."
     },
     {
       "role": "assistant",
@@ -178,11 +175,43 @@
     },
     {
       "role": "user",
-      "content": "My brother tried a new soup recipe late last night."
+      "content": "Just so you know, Nolulu Tokada's badge number is TL-9856."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Fepane Gosalu's badge number is ZG-1268."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker worked on an old jigsaw puzzle before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture yesterday afternoon."
     },
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Hatezu Tomomo's badge number is VL-6348."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     }
   ],
   "memories": []

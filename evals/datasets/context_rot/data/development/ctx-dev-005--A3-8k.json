@@ -77,9 +77,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.496,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      232
+      234
     ]
   },
   "size": {
@@ -1020,19 +1027,19 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: the invoice number for Vegoto Annex is TF-7859."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "A friend from class fixed the squeaky kitchen door on the way home. Our neighbor repotted the basil on the balcony on the way home. A friend from class worked on an old jigsaw puzzle last weekend."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Vegoto Annex is TF-7859."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",

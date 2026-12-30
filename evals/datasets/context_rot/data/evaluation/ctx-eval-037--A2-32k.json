@@ -20,7 +20,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]
@@ -2867,19 +2874,19 @@
     },
     {
       "role": "user",
-      "content": "My coworker baked bread that came out a little flat after dinner. It was more fun than expected. The book club baked bread that came out a little flat late last night. The weather made it a bit tricky."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
       "content": "Quick note for later: the shuttle pass for Lumizu Yard is LT-4992."
     },
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat after dinner. It was more fun than expected. The book club baked bread that came out a little flat late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
     },
     {
       "role": "user",

@@ -449,9 +449,16 @@
   ],
   "evidence": {
     "position": "middle",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "memory_ids": [
-      "m1249"
+      "m1250"
     ],
     "duplicate_memory_ids": []
   },
@@ -5462,11 +5469,11 @@
     },
     {
       "memory_id": "m1249",
-      "text": "The door code for Pagogo Studio is CQ-3987."
+      "text": "The door code for Bibibi Gallery is CQ-3687."
     },
     {
       "memory_id": "m1250",
-      "text": "The door code for Bibibi Gallery is CQ-3687."
+      "text": "The door code for Pagogo Studio is CQ-3987."
     },
     {
       "memory_id": "m1251",

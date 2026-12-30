@@ -105,7 +105,7 @@
         "evidence_positions": { "beginning": 16, "middle": 16, "end": 16 },
         "a4_candidate_memory_tokens": 32000,
         "token_estimate_method": "ceil(characters / 4), offline",
-        "supplementary": { "S2": "6 duplicate-memory A4 items (ctx-s2-*)", "S6": "6 capacity A4 items (ctx-s6-*), 64,000-token memory sets" }
+        "supplementary": { "S2": "6 duplicate-memory A4 items (ctx-s2-*)", "S6": "6 capacity A4 items (ctx-s6-*), 120 to 200 memories each with pinned and created_at fields" }
       },
       "conditions": [
         { "id": "A1", "variant_id": "A1-600", "description": "short context", "context_tokens": 600, "input_tokens_per_call": 600, "calls": 48, "estimated_tokens": 52800, "atlas_queries": 0 },

@@ -54,10 +54,19 @@
     },
     "A4-cap": {
       "condition": "A4",
-      "target_tokens": 64000,
+      "target_tokens": null,
       "unit": "memories",
-      "filler": "similar"
+      "filler": "similar",
+      "memory_count_range": [
+        120,
+        200
+      ]
     }
+  },
+  "multi_hop": {
+    "unrelated_pairs_per_case": 3,
+    "min_items_between_evidence": 2,
+    "evidence_gap_fraction": 0.1
   },
   "helium_spot_check": {
     "base_task_ids": [

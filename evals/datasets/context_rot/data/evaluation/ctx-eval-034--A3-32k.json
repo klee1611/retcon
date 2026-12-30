@@ -207,7 +207,14 @@
   ],
   "evidence": {
     "position": "beginning",
+    "pieces": [
+      "fact"
+    ],
     "relative_depth": 0.0,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.0
+    ],
     "turn_indices": [
       0
     ]
@@ -4022,19 +4029,19 @@
     },
     {
       "role": "user",
-      "content": "The book club practiced a few songs on the guitar last weekend. The weather made it a bit tricky."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: the shuttle pass for Dabimo Hall is PR-8008."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar last weekend. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
     },
     {
       "role": "user",

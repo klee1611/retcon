@@ -15,26 +15,39 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "KJ-1093",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "NP-7706",
+    "RQ-1725",
+    "VL-7428"
+  ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.941,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.857,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.857,
+      1.0
+    ],
     "turn_indices": [
-      32,
-      34
+      36,
+      42
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 600,
-    "estimated_tokens": 595,
+    "estimated_tokens": 588,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "Our neighbor baked bread that came out a little flat after dinner. A friend from class tried a new soup recipe on the way home. Everyone seemed to enjoy it. Our neighbor sorted a box of old photographs yesterday afternoon."
+      "content": "My cousin took a long walk by the river last weekend. It was more fun than expected."
     },
     {
       "role": "assistant",
@@ -42,31 +55,7 @@
     },
     {
       "role": "user",
-      "content": "I read another chapter of a mystery novel on the way home. My cousin took a long walk by the river this morning. It took longer than planned."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "My coworker read another chapter of a mystery novel last weekend. It was more fun than expected. A friend from class rearranged the living room furniture on the way home. Everyone seemed to enjoy it."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My cousin practiced a few songs on the guitar this morning. It took longer than planned."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "The book club rearranged the living room furniture last weekend. My brother cleaned out the garden shed on the way home."
+      "content": "Our neighbor repotted the basil on the balcony last weekend. The weather made it a bit tricky. My coworker worked on an old jigsaw puzzle this morning. A friend from class watched a documentary about whales this morning. I might do it again soon."
     },
     {
       "role": "assistant",
@@ -74,7 +63,15 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor tried a new soup recipe last weekend. I might do it again soon."
+      "content": "My cousin worked on an old jigsaw puzzle on the way home. The weather made it a bit tricky. I rearranged the living room furniture before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river after dinner."
     },
     {
       "role": "assistant",
@@ -82,7 +79,15 @@
     },
     {
       "role": "user",
-      "content": "The book club practiced a few songs on the guitar on the way home. The book club tried a new soup recipe last weekend. Our neighbor watched a documentary about whales yesterday afternoon. I might do it again soon."
+      "content": "Writing this down here: Ludaha Vebida is the lead on the Nolulu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river before the rain started."
     },
     {
       "role": "assistant",
@@ -90,11 +95,59 @@
     },
     {
       "role": "user",
-      "content": "The book club cleaned out the garden shed late last night."
+      "content": "My brother cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Ludaha Vebida's badge number is VL-7428."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture last weekend."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Temote Papada is the lead on the Kaferi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -114,11 +167,35 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Temote Papada's badge number is RQ-1725."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "I baked bread that came out a little flat yesterday afternoon."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tosane Hapave is the lead on the Nosazu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Dagopa Lizusa is the lead on the Daroka project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -130,39 +207,7 @@
     },
     {
       "role": "user",
-      "content": "My coworker took a long walk by the river before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class baked bread that came out a little flat after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "The book club watched a documentary about whales this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My coworker practiced a few songs on the guitar yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Dagopa Lizusa is the lead on the Daroka project."
+      "content": "Quick note for later: Tosane Hapave's badge number is NP-7706."
     },
     {
       "role": "assistant",

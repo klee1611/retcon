@@ -207,9 +207,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      970
+      972
     ]
   },
   "size": {
@@ -4102,7 +4109,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: the booking reference for Tezuka Depot is BX-4993."
+      "content": "Just so you know, the booking reference for Teveno Depot is BX-9493."
     },
     {
       "role": "assistant",
@@ -4110,7 +4117,7 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, the booking reference for Teveno Depot is BX-9493."
+      "content": "Writing this down here: the booking reference for Tezuka Depot is BX-4993."
     },
     {
       "role": "assistant",

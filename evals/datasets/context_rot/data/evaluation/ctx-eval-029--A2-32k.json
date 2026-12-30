@@ -15,42 +15,39 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "TM-4936",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "ET-2851",
+    "GB-7524",
+    "TW-4429"
+  ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.499,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.449,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.449,
+      0.55
+    ],
     "turn_indices": [
-      724,
-      726
+      654,
+      802
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 32000,
-    "estimated_tokens": 31998,
+    "estimated_tokens": 31994,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "I tried a new soup recipe on the way home. My cousin worked on an old jigsaw puzzle late last night. The weather made it a bit tricky."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "I baked bread that came out a little flat last weekend. A friend from class fixed the squeaky kitchen door after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "My cousin sorted a box of old photographs before the rain started. It was more fun than expected. A friend from class tried a new soup recipe before the rain started. Our neighbor sorted a box of old photographs late last night. Everyone seemed to enjoy it."
+      "content": "A friend from class practiced a few songs on the guitar yesterday afternoon. I might do it again soon. Our neighbor tried a new soup recipe late last night. The book club sorted a box of old photographs after dinner."
     },
     {
       "role": "assistant",
@@ -58,7 +55,7 @@
     },
     {
       "role": "user",
-      "content": "My brother sorted a box of old photographs before the rain started. Our neighbor took a long walk by the river late last night."
+      "content": "Our neighbor fixed the squeaky kitchen door yesterday afternoon. My coworker baked bread that came out a little flat after dinner. I might do it again soon."
     },
     {
       "role": "assistant",
@@ -1994,6 +1991,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Gofefe Padamo is the lead on the Telulu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin cleaned out the garden shed late last night. My cousin baked bread that came out a little flat this morning."
     },
     {
@@ -2338,6 +2343,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Nemoro Lumoro is the lead on the Fetozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin took a long walk by the river this morning."
     },
     {
@@ -2650,6 +2663,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Likave Datopa is the lead on the Teliri project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "I repotted the basil on the balcony after dinner. Our neighbor baked bread that came out a little flat on the way home. It was more fun than expected. A friend from class tried a new soup recipe yesterday afternoon."
     },
     {
@@ -2927,22 +2948,6 @@
     {
       "role": "assistant",
       "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Likave Datopa is the lead on the Teliri project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Likave Datopa's visitor pass is TM-4936."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -3247,6 +3252,14 @@
     {
       "role": "assistant",
       "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Likave Datopa's visitor pass is TM-4936."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -4490,6 +4503,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Nemoro Lumoro's visitor pass is ET-2851."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "A friend from class watched a documentary about whales before the rain started. My cousin watched a documentary about whales on the way home."
     },
     {
@@ -4938,6 +4959,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Lumopa Nesami is the lead on the Riromi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "The book club sorted a box of old photographs this morning. My coworker fixed the squeaky kitchen door last weekend."
     },
     {
@@ -5207,6 +5236,14 @@
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Gofefe Padamo's visitor pass is GB-7524."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -5754,15 +5791,31 @@
     },
     {
       "role": "user",
-      "content": "I rearranged the living room furniture after dinner. I took a long walk by the river after dinner."
+      "content": "Our neighbor repotted the basil on the balcony yesterday afternoon."
     },
     {
       "role": "assistant",
-      "content": "Thanks for sharing that."
+      "content": "Nice, how did it turn out?"
     },
     {
       "role": "user",
-      "content": "My coworker fixed the squeaky kitchen door on the way home."
+      "content": "I took a long walk by the river after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture after dinner."
     },
     {
       "role": "assistant",
@@ -5770,7 +5823,31 @@
     },
     {
       "role": "user",
-      "content": "I fixed the squeaky kitchen door after dinner. Nothing special, but it was nice. Our neighbor sorted a box of old photographs on the way home. The book club repotted the basil on the balcony after dinner. The weather made it a bit tricky."
+      "content": "My brother repotted the basil on the balcony after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor repotted the basil on the balcony before the rain started."
     },
     {
       "role": "assistant",
@@ -5782,71 +5859,31 @@
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
+      "content": "Glad it went well."
     },
     {
       "role": "user",
-      "content": "I sorted a box of old photographs yesterday afternoon."
+      "content": "Just so you know, Lumopa Nesami's visitor pass is TW-4429."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
-      "content": "I baked bread that came out a little flat yesterday afternoon."
+      "content": "Our neighbor tried a new soup recipe on the way home."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
+      "content": "Glad it went well."
     },
     {
       "role": "user",
-      "content": "My coworker fixed the squeaky kitchen door before the rain started."
+      "content": "I repotted the basil on the balcony on the way home."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class watched a documentary about whales last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor cleaned out the garden shed yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "I took a long walk by the river after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "I read another chapter of a mystery novel yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "I took a long walk by the river yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
+      "content": "Glad it went well."
     }
   ],
   "memories": []

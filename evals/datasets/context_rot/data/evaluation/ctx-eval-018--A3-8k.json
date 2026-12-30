@@ -17,20 +17,18 @@
   "expected_action": null,
   "distractors": [
     "AE-4386",
-    "AR-6622",
     "CX-5001",
     "DG-0373",
-    "FG-2513",
     "FK-0876",
     "GL-1467",
     "GU-8569",
     "GX-8122",
-    "JK-6480",
-    "JN-1120",
-    "KX-0041",
+    "KN-2890",
     "KX-0541",
+    "KX-1041",
     "KX-2041",
     "KX-3041",
+    "KX-4041",
     "KX-5011",
     "KX-5014",
     "KX-5021",
@@ -41,10 +39,8 @@
     "KX-5044",
     "KX-5045",
     "KX-5046",
-    "KX-5047",
     "KX-5049",
     "KX-5051",
-    "KX-5061",
     "KX-5081",
     "KX-5141",
     "KX-5341",
@@ -52,77 +48,52 @@
     "KX-5441",
     "KX-5541",
     "KX-5641",
-    "KX-5741",
     "KX-5841",
     "KX-6041",
     "KX-7041",
-    "KX-8041",
     "KX-9041",
-    "LY-8494",
-    "MU-0962",
+    "LD-7568",
+    "LJ-7464",
     "MZ-2955",
     "QP-8809",
-    "RY-1532",
+    "RV-2795",
+    "SN-6977",
     "TE-5815",
     "TN-0063",
-    "UB-8943",
     "UN-8980",
     "XD-7749",
     "XW-0596",
     "YF-3050",
-    "ZJ-0967"
+    "ZN-6227"
   ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.996,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.898,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.898,
+      1.0
+    ],
     "turn_indices": [
-      496,
-      498
+      438,
+      488
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 8000,
-    "estimated_tokens": 8000,
+    "estimated_tokens": 7988,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "Writing this down here: Feveri Ridafe's desk extension is KX-5014."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Feveri Ridave's badge number is KX-0041."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Feveri Ridafe's desk extension is KX-0541."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Feveri Ridafe's desk extension is RY-1532."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "I rearranged the living room furniture before the rain started. Nothing special, but it was nice. I repotted the basil on the balcony late last night."
+      "content": "My cousin took a long walk by the river before the rain started. I repotted the basil on the balcony on the way home."
     },
     {
       "role": "assistant",
@@ -130,71 +101,31 @@
     },
     {
       "role": "user",
-      "content": "My brother tried a new soup recipe after dinner. I might do it again soon. The book club rearranged the living room furniture late last night."
+      "content": "The book club practiced a few songs on the guitar last weekend. It was more fun than expected. My coworker worked on an old jigsaw puzzle on the way home. Nothing special, but it was nice. Our neighbor worked on an old jigsaw puzzle yesterday afternoon. The weather made it a bit tricky."
     },
     {
       "role": "assistant",
-      "content": "Good to hear."
+      "content": "Glad it went well."
     },
     {
       "role": "user",
-      "content": "Just so you know, Feveri Ridafe's visitor pass is KX-8041."
+      "content": "I worked on an old jigsaw puzzle on the way home. My cousin worked on an old jigsaw puzzle this morning. It took longer than planned. A friend from class cleaned out the garden shed last weekend. It took longer than planned."
     },
     {
       "role": "assistant",
-      "content": "Noted."
+      "content": "Glad it went well."
     },
     {
       "role": "user",
-      "content": "My brother rearranged the living room furniture on the way home. The weather made it a bit tricky."
+      "content": "I sorted a box of old photographs on the way home. It was more fun than expected. The book club tried a new soup recipe before the rain started. It took longer than planned. My coworker sorted a box of old photographs after dinner. The weather made it a bit tricky."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
+      "content": "Nice, how did it turn out?"
     },
     {
       "role": "user",
-      "content": "Quick note for later: Feveri Ridafe's desk extension is FG-2513."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Likazu Bidasa is the lead on the Pakaha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Likazu Bidasa's badge number is UB-8943."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor read another chapter of a mystery novel before the rain started. Everyone seemed to enjoy it. I worked on an old jigsaw puzzle yesterday afternoon. I might do it again soon. I practiced a few songs on the guitar this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "I read another chapter of a mystery novel yesterday afternoon. Nothing special, but it was nice."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "I practiced a few songs on the guitar before the rain started."
+      "content": "Our neighbor sorted a box of old photographs last weekend."
     },
     {
       "role": "assistant",
@@ -202,7 +133,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Feveri Ridami's badge number is KX-5061."
+      "content": "Quick note for later: Tekave Saromo is the lead on the Pakato project."
     },
     {
       "role": "assistant",
@@ -210,7 +141,31 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Feveri Ridano's badge number is AR-6622."
+      "content": "Just so you know, Feveri Ridafe's desk extension is ZN-6227."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe yesterday afternoon. A friend from class worked on an old jigsaw puzzle on the way home. I might do it again soon. My coworker repotted the basil on the balcony after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Feveri Ridali's badge number is KX-5044."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Feveri Ridari's badge number is KX-5045."
     },
     {
       "role": "assistant",
@@ -218,39 +173,23 @@
     },
     {
       "role": "user",
-      "content": "My brother watched a documentary about whales last weekend. The weather made it a bit tricky. My cousin worked on an old jigsaw puzzle on the way home. I might do it again soon."
+      "content": "Our neighbor sorted a box of old photographs last weekend. Nothing special, but it was nice. Our neighbor cleaned out the garden shed last weekend. It took longer than planned."
     },
     {
       "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
+      "content": "That sounds relaxing."
     },
     {
       "role": "user",
-      "content": "Please remember that Feveri Ridafe's desk extension is JK-6480."
+      "content": "Our neighbor took a long walk by the river after dinner. Everyone seemed to enjoy it. The book club cleaned out the garden shed this morning. I might do it again soon. The book club read another chapter of a mystery novel this morning. I might do it again soon."
     },
     {
       "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",
-      "content": "A friend from class repotted the basil on the balcony this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Dazuka Tobimi is the lead on the Pakali project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Dazuka Tobimi's badge number is KX-5741."
+      "content": "Writing this down here: Rigoto Tolite is the lead on the Pakaha project."
     },
     {
       "role": "assistant",
@@ -258,7 +197,7 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Feveri Ridazu's badge number is MU-0962."
+      "content": "Just so you know, Romimo Mopane is the lead on the Pakabi project."
     },
     {
       "role": "assistant",
@@ -266,43 +205,43 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Feveri Ridabi's badge number is JN-1120."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Zunobi Luluzu is the lead on the Pakasa project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Zunobi Luluzu's badge number is KX-5045."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Feveri Ridafe's desk extension is LY-8494."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Feveri Ridamo's badge number is KX-5047."
+      "content": "Just so you know, Noneve Nehato is the lead on the Pakalu project."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club took a long walk by the river after dinner. It was more fun than expected. Our neighbor rearranged the living room furniture on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tonone Tetopa is the lead on the Pakafe project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar on the way home. I practiced a few songs on the guitar on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",
@@ -311,22 +250,6 @@
     {
       "role": "assistant",
       "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Velida Tosalu is the lead on the Pakaha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Velida Tosalu's badge number is KX-5014."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -354,15 +277,7 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Ropave Nedago is the lead on the Pakano project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Ropave Nedago's badge number is KX-5014."
+      "content": "Just so you know, Noneve Nehato's badge number is KX-0541."
     },
     {
       "role": "assistant",
@@ -474,22 +389,6 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Telubi Habibi is the lead on the Pakalu project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Telubi Habibi's badge number is KX-5042."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "My coworker fixed the squeaky kitchen door on the way home. My coworker watched a documentary about whales yesterday afternoon. It was more fun than expected."
     },
     {
@@ -570,6 +469,22 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Ropave Nedago is the lead on the Pakano project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Velida Tosalu is the lead on the Pakaha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin practiced a few songs on the guitar late last night. My cousin fixed the squeaky kitchen door last weekend. Nothing special, but it was nice."
     },
     {
@@ -594,22 +509,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Rovero Tokaka is the lead on the Pakaro project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Rovero Tokaka's badge number is KX-5043."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "I baked bread that came out a little flat yesterday afternoon. My coworker tried a new soup recipe before the rain started. I might do it again soon."
     },
     {
@@ -618,43 +517,11 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Zusaro Tonosa is the lead on the Pakano project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Zusaro Tonosa's badge number is XW-0596."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "Our neighbor watched a documentary about whales after dinner. My brother cleaned out the garden shed after dinner. Nothing special, but it was nice."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Lupapa Sarino is the lead on the Pakamo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Lupapa Sarino's badge number is KX-5045."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -674,43 +541,11 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Nezuro Morimi is the lead on the Pakada project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Nezuro Morimi's badge number is KX-5042."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "Our neighbor repotted the basil on the balcony this morning. It took longer than planned. My cousin sorted a box of old photographs on the way home."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Parine Binemo is the lead on the Pakamo project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Parine Binemo's badge number is GX-8122."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -746,6 +581,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Temomo Birizu is the lead on the Pakari project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor rearranged the living room furniture yesterday afternoon."
     },
     {
@@ -770,22 +613,6 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Milute Noluda is the lead on the Pakato project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Milute Noluda's badge number is KX-5031."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "The book club sorted a box of old photographs after dinner. My brother rearranged the living room furniture last weekend."
     },
     {
@@ -799,38 +626,6 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Romiha Nerife is the lead on the Pakaha project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Romiha Nerife's badge number is KX-5401."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Tonone Tetopa is the lead on the Pakafe project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Tonone Tetopa's badge number is KX-5014."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -863,6 +658,14 @@
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekave Saromo's badge number is KX-1041."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -906,6 +709,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Temomo Birizu's badge number is KX-6041."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "My coworker cleaned out the garden shed late last night. A friend from class practiced a few songs on the guitar this morning. I might do it again soon. The book club practiced a few songs on the guitar yesterday afternoon. Everyone seemed to enjoy it."
     },
     {
@@ -938,38 +749,6 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Tosasa Tolimi is the lead on the Pakate project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Tosasa Tolimi's badge number is KX-5401."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Veluve Zubito is the lead on the Pakada project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Veluve Zubito's badge number is KX-5046."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "A friend from class read another chapter of a mystery novel yesterday afternoon."
     },
     {
@@ -986,19 +765,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Rigoto Tolite is the lead on the Pakaha project."
+      "content": "Just so you know, Zusaro Tonosa is the lead on the Pakano project."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Rigoto Tolite's badge number is MZ-2955."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1034,6 +805,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Velida Tosalu's badge number is KX-5014."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "The book club practiced a few songs on the guitar this morning. Nothing special, but it was nice. My brother took a long walk by the river after dinner. I might do it again soon."
     },
     {
@@ -1066,11 +845,27 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Rilimo Teroro is the lead on the Miveka project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "I read another chapter of a mystery novel after dinner."
     },
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Lululi Momino is the lead on the Pakago project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1138,6 +933,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Feluro Zubika is the lead on the Pakapa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Please remember that Feveri Ridato's badge number is KX-6041."
     },
     {
@@ -1154,27 +957,19 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Vekasa Zuparo is the lead on the Pakate project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Vekasa Zuparo's badge number is KX-5011."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "Please remember that Feveri Ridate's badge number is KX-0541."
     },
     {
       "role": "assistant",
       "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Kamito Lifeno is the lead on the Pakano project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1199,6 +994,14 @@
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tetosa Nevebi is the lead on the Zurozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1234,22 +1037,6 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Mivefe Todaka is the lead on the Pakafe project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Mivefe Todaka's badge number is KX-5011."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
       "content": "My cousin rearranged the living room furniture last weekend. Nothing special, but it was nice."
     },
     {
@@ -1274,27 +1061,27 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Habive Fehabi is the lead on the Pakari project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Habive Fehabi's badge number is KX-5541."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "My cousin cleaned out the garden shed this morning. My cousin took a long walk by the river before the rain started. I might do it again soon."
     },
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Rigoto Tolite's badge number is MZ-2955."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tonone Tetopa's badge number is KX-5014."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1314,11 +1101,27 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Vekasa Zuparo is the lead on the Pakate project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "My cousin repotted the basil on the balcony on the way home. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Veluve Zubito is the lead on the Pakada project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1338,11 +1141,27 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Telubi Habibi is the lead on the Pakalu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor fixed the squeaky kitchen door last weekend. I might do it again soon. My coworker baked bread that came out a little flat late last night. It took longer than planned."
     },
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Kamito Lifeno's badge number is KX-9041."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1354,19 +1173,11 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Feluro Zubika is the lead on the Pakapa project."
+      "content": "Quick note for later: Mivefe Todaka is the lead on the Pakafe project."
     },
     {
       "role": "assistant",
       "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Please remember that Feluro Zubika's badge number is KX-5441."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",
@@ -1426,6 +1237,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Romiha Nerife is the lead on the Pakaha project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "The book club cleaned out the garden shed last weekend. I cleaned out the garden shed on the way home. My brother tried a new soup recipe yesterday afternoon. Everyone seemed to enjoy it."
     },
     {
@@ -1442,15 +1261,7 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Kamito Lifeno is the lead on the Pakano project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Kamito Lifeno's badge number is KX-9041."
+      "content": "Quick note for later: Zuvezu Tofemi is the lead on the Hasate project."
     },
     {
       "role": "assistant",
@@ -1475,6 +1286,14 @@
     {
       "role": "user",
       "content": "Writing this down here: Feveri Ridafe's visitor pass is KX-0541."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Habive Fehabi is the lead on the Pakari project."
     },
     {
       "role": "assistant",
@@ -1530,11 +1349,27 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Zusaro Tonosa's badge number is XW-0596."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "I read another chapter of a mystery novel this morning. Nothing special, but it was nice. I rearranged the living room furniture before the rain started. My brother repotted the basil on the balcony after dinner. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Lupapa Sarino is the lead on the Pakamo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1546,22 +1381,6 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Mozuro Linomo is the lead on the Pakami project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Mozuro Linomo's badge number is YF-3050."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
       "content": "Our neighbor worked on an old jigsaw puzzle last weekend. Everyone seemed to enjoy it. The book club took a long walk by the river late last night. Nothing special, but it was nice."
     },
     {
@@ -1570,23 +1389,7 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, Lululi Momino is the lead on the Pakago project."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Lululi Momino's badge number is KX-5045."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Romimo Mopane is the lead on the Pakabi project."
+      "content": "Writing this down here: Feveri Ridafe's visitor pass is KX-5011."
     },
     {
       "role": "assistant",
@@ -1594,7 +1397,7 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Romimo Mopane's badge number is KX-5014."
+      "content": "Quick note for later: Mozuro Linomo is the lead on the Pakami project."
     },
     {
       "role": "assistant",
@@ -1602,7 +1405,7 @@
     },
     {
       "role": "user",
-      "content": "Writing this down here: Feveri Ridafe's visitor pass is KX-5011."
+      "content": "Quick note for later: Tozuli Mopasa is the lead on the Pakate project."
     },
     {
       "role": "assistant",
@@ -1642,19 +1445,27 @@
     },
     {
       "role": "user",
-      "content": "Please remember that Zutone Palite is the lead on the Pakapa project."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Zutone Palite's badge number is KX-5401."
+      "content": "Please remember that Feluro Zubika's badge number is KX-5441."
     },
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Rilimo Teroro's badge number is SN-6977."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Ropave Nedago's badge number is KX-5014."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1671,6 +1482,14 @@
     {
       "role": "assistant",
       "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Parine Binemo is the lead on the Pakamo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -1714,6 +1533,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Romimo Mopane's badge number is KX-5014."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "Our neighbor cleaned out the garden shed yesterday afternoon. My cousin baked bread that came out a little flat before the rain started. It took longer than planned."
     },
     {
@@ -1738,6 +1565,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Lupapa Sarino's badge number is KX-5045."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My brother repotted the basil on the balcony after dinner."
     },
     {
@@ -1746,11 +1581,27 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Tetosa Nevebi's badge number is KN-2890."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "I tried a new soup recipe before the rain started. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Mivefe Todaka's badge number is KX-5011."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1770,11 +1621,51 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Veluve Zubito's badge number is KX-5046."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Vekasa Zuparo's badge number is KX-5011."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Lululi Momino's badge number is KX-5045."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Habive Fehabi's badge number is KX-5541."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "I cleaned out the garden shed on the way home."
     },
     {
       "role": "assistant",
       "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Milute Noluda is the lead on the Pakato project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1802,11 +1693,27 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Vedali Samito is the lead on the Pakami project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "My cousin read another chapter of a mystery novel late last night. My cousin sorted a box of old photographs this morning. A friend from class read another chapter of a mystery novel late last night. I might do it again soon."
     },
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Mozuro Linomo's badge number is YF-3050."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1818,11 +1725,27 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Parine Binemo's badge number is GX-8122."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "The book club watched a documentary about whales this morning. It took longer than planned."
     },
     {
       "role": "assistant",
       "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Nezuro Morimi is the lead on the Pakada project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",
@@ -1842,11 +1765,35 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Tozuli Mopasa's badge number is LJ-7464."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tosasa Tolimi is the lead on the Pakate project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "My brother practiced a few songs on the guitar last weekend. It took longer than planned. A friend from class repotted the basil on the balcony yesterday afternoon. It was more fun than expected. The book club took a long walk by the river this morning. Everyone seemed to enjoy it."
     },
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Milute Noluda's badge number is KX-5031."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1866,7 +1813,55 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Femida Vezumi is the lead on the Pakami project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tosasa Tolimi's badge number is KX-5401."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Zuvezu Tofemi's badge number is LD-7568."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Nezuro Morimi's badge number is KX-5042."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Feveri Ridafe is the lead on the Pakazu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Writing this down here: Feveri Ridago's badge number is KX-5014."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Femida Vezumi's badge number is KX-5641."
     },
     {
       "role": "assistant",
@@ -1890,22 +1885,6 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Vedali Samito is the lead on the Pakami project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Vedali Samito's badge number is AE-4386."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
       "content": "My coworker practiced a few songs on the guitar last weekend. Everyone seemed to enjoy it."
     },
     {
@@ -1922,11 +1901,19 @@
     },
     {
       "role": "user",
-      "content": "The book club watched a documentary about whales before the rain started. Everyone seemed to enjoy it. I rearranged the living room furniture last weekend. Our neighbor baked bread that came out a little flat late last night. I might do it again soon."
+      "content": "My coworker practiced a few songs on the guitar yesterday afternoon."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Feveri Ridazu's badge number is KX-4041."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
     },
     {
       "role": "user",
@@ -1938,6 +1925,54 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Rovero Tokaka is the lead on the Pakaro project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Romiha Nerife's badge number is KX-5401."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Zutone Palite is the lead on the Pakapa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Telubi Habibi's badge number is KX-5042."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Vedali Samito's badge number is AE-4386."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Zutone Palite's badge number is KX-5401."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "Quick note for later: Feveri Ridafe's desk extension is UN-8980."
     },
     {
@@ -1946,15 +1981,23 @@
     },
     {
       "role": "user",
-      "content": "My brother rearranged the living room furniture this morning. My cousin sorted a box of old photographs yesterday afternoon."
+      "content": "Our neighbor watched a documentary about whales yesterday afternoon."
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
+      "content": "Thanks for sharing that."
     },
     {
       "role": "user",
-      "content": "Just so you know, Feveri Ridami's badge number is KX-5043."
+      "content": "My cousin sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Feveri Ridato's badge number is RV-2795."
     },
     {
       "role": "assistant",
@@ -1978,6 +2021,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Rovero Tokaka's badge number is KX-5043."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "Please remember that Feveri Ridafe's visitor pass is KX-0541."
     },
     {
@@ -1986,99 +2037,11 @@
     },
     {
       "role": "user",
-      "content": "A friend from class watched a documentary about whales before the rain started. I practiced a few songs on the guitar late last night. The book club rearranged the living room furniture yesterday afternoon. Everyone seemed to enjoy it."
+      "content": "My brother watched a documentary about whales before the rain started."
     },
     {
       "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class read another chapter of a mystery novel late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My brother practiced a few songs on the guitar before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "My coworker fixed the squeaky kitchen door late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Feveri Ridafe's visitor pass is KX-5141."
-    },
-    {
-      "role": "assistant",
-      "content": "Got it, I will keep that in mind."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class fixed the squeaky kitchen door late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "My cousin rearranged the living room furniture before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "Quick note for later: Feveri Ridafe's desk extension is KX-5401."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Feveri Ridazu's badge number is ZJ-0967."
-    },
-    {
-      "role": "assistant",
-      "content": "Okay, I have written that down."
-    },
-    {
-      "role": "user",
-      "content": "The book club read another chapter of a mystery novel before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "I worked on an old jigsaw puzzle last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Just so you know, Feveri Ridafe is the lead on the Pakazu project."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks, noted for later."
+      "content": "That sounds relaxing."
     },
     {
       "role": "user",

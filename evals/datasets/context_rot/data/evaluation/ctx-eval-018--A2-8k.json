@@ -15,39 +15,36 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "KX-5041",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "KN-2890",
+    "LD-7568",
+    "SN-6977"
+  ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.995,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.893,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.893,
+      1.0
+    ],
     "turn_indices": [
-      364,
-      366
+      334,
+      374
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 8000,
-    "estimated_tokens": 8000,
+    "estimated_tokens": 7996,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
-    {
-      "role": "user",
-      "content": "My coworker tried a new soup recipe yesterday afternoon. My coworker fixed the squeaky kitchen door this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor rearranged the living room furniture yesterday afternoon. My coworker rearranged the living room furniture after dinner. The weather made it a bit tricky. My coworker fixed the squeaky kitchen door late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
     {
       "role": "user",
       "content": "My coworker tried a new soup recipe on the way home. It took longer than planned."
@@ -207,6 +204,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tetosa Nevebi is the lead on the Zurozu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -602,6 +607,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Zuvezu Tofemi is the lead on the Hasate project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My coworker fixed the squeaky kitchen door after dinner."
     },
     {
@@ -666,6 +679,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Tetosa Nevebi's badge number is KN-2890."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "A friend from class took a long walk by the river yesterday afternoon. The weather made it a bit tricky. Our neighbor sorted a box of old photographs before the rain started. Everyone seemed to enjoy it."
     },
     {
@@ -719,6 +740,14 @@
     {
       "role": "assistant",
       "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rilimo Teroro is the lead on the Miveka project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -799,6 +828,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Zuvezu Tofemi's badge number is LD-7568."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -887,6 +924,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Rilimo Teroro's badge number is SN-6977."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
     },
     {
       "role": "user",
@@ -1338,6 +1383,14 @@
     },
     {
       "role": "user",
+      "content": "Writing this down here: Feveri Ridafe is the lead on the Pakazu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "My coworker cleaned out the garden shed late last night. A friend from class fixed the squeaky kitchen door yesterday afternoon."
     },
     {
@@ -1402,7 +1455,7 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor watched a documentary about whales on the way home."
+      "content": "I read another chapter of a mystery novel yesterday afternoon."
     },
     {
       "role": "assistant",
@@ -1410,7 +1463,39 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor fixed the squeaky kitchen door this morning. My cousin baked bread that came out a little flat before the rain started. I might do it again soon. My brother tried a new soup recipe last weekend."
+      "content": "My brother sorted a box of old photographs on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club read another chapter of a mystery novel before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony on the way home."
     },
     {
       "role": "assistant",
@@ -1455,46 +1540,6 @@
     {
       "role": "assistant",
       "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "My coworker worked on an old jigsaw puzzle this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class fixed the squeaky kitchen door on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor tried a new soup recipe before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My coworker baked bread that came out a little flat yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "Writing this down here: Feveri Ridafe is the lead on the Pakazu project."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
     },
     {
       "role": "user",

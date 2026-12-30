@@ -85,9 +85,16 @@
   ],
   "evidence": {
     "position": "middle",
-    "relative_depth": 0.496,
+    "pieces": [
+      "fact"
+    ],
+    "relative_depth": 0.5,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.5
+    ],
     "turn_indices": [
-      224
+      226
     ]
   },
   "size": {
@@ -996,19 +1003,19 @@
     },
     {
       "role": "user",
-      "content": "Just so you know, the booking reference for Mosave Annex is TR-1121."
-    },
-    {
-      "role": "assistant",
-      "content": "Noted."
-    },
-    {
-      "role": "user",
       "content": "Writing this down here: the storage unit code for Mosave Annex is TR-1161."
     },
     {
       "role": "assistant",
       "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mosave Annex is TR-1121."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
     },
     {
       "role": "user",

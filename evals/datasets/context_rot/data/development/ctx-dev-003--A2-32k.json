@@ -15,50 +15,47 @@
   "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
   "gold_answer": "PK-9075",
   "expected_action": null,
-  "distractors": [],
+  "distractors": [
+    "CW-3457",
+    "MH-6048",
+    "VU-0172"
+  ],
   "evidence": {
     "position": "end",
-    "relative_depth": 0.999,
+    "pieces": [
+      "lead",
+      "attribute"
+    ],
+    "relative_depth": 0.899,
+    "relative_depth_of": "first evidence piece",
+    "relative_depths": [
+      0.899,
+      1.0
+    ],
     "turn_indices": [
-      1430,
-      1432
+      1296,
+      1442
     ]
   },
   "size": {
     "unit": "turns",
     "target_tokens": 32000,
-    "estimated_tokens": 32000,
+    "estimated_tokens": 31987,
     "tolerance_tokens": 64,
     "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
   },
   "turns": [
     {
       "role": "user",
-      "content": "I baked bread that came out a little flat late last night. Our neighbor tried a new soup recipe yesterday afternoon. Nothing special, but it was nice."
+      "content": "My coworker watched a documentary about whales this morning. Nothing special, but it was nice. I took a long walk by the river before the rain started. I might do it again soon. My cousin tried a new soup recipe after dinner."
     },
     {
       "role": "assistant",
-      "content": "Nice, how did it turn out?"
+      "content": "That sounds like a good way to spend the time."
     },
     {
       "role": "user",
-      "content": "My brother read another chapter of a mystery novel this morning. Our neighbor repotted the basil on the balcony before the rain started. My coworker watched a documentary about whales this morning. Nothing special, but it was nice."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "The book club fixed the squeaky kitchen door before the rain started. It was more fun than expected."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor sorted a box of old photographs late last night. It took longer than planned. Our neighbor practiced a few songs on the guitar on the way home. It was more fun than expected. My brother baked bread that came out a little flat yesterday afternoon. It was more fun than expected."
+      "content": "My cousin took a long walk by the river after dinner. I might do it again soon. A friend from class tried a new soup recipe yesterday afternoon."
     },
     {
       "role": "assistant",
@@ -66,15 +63,7 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor worked on an old jigsaw puzzle this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor tried a new soup recipe before the rain started. Nothing special, but it was nice. Our neighbor baked bread that came out a little flat yesterday afternoon. Nothing special, but it was nice."
+      "content": "A friend from class tried a new soup recipe before the rain started. It took longer than planned. My cousin rearranged the living room furniture yesterday afternoon. I might do it again soon. Our neighbor tried a new soup recipe before the rain started. Nothing special, but it was nice."
     },
     {
       "role": "assistant",
@@ -82,15 +71,7 @@
     },
     {
       "role": "user",
-      "content": "Our neighbor watched a documentary about whales on the way home. My cousin practiced a few songs on the guitar on the way home. I might do it again soon. My coworker repotted the basil on the balcony on the way home."
-    },
-    {
-      "role": "assistant",
-      "content": "Good to hear."
-    },
-    {
-      "role": "user",
-      "content": "My brother repotted the basil on the balcony before the rain started. The book club sorted a box of old photographs last weekend. My coworker fixed the squeaky kitchen door this morning."
+      "content": "My brother repotted the basil on the balcony yesterday afternoon. My brother read another chapter of a mystery novel yesterday afternoon. The book club worked on an old jigsaw puzzle before the rain started."
     },
     {
       "role": "assistant",
@@ -98,7 +79,7 @@
     },
     {
       "role": "user",
-      "content": "I sorted a box of old photographs last weekend. It was more fun than expected. My cousin sorted a box of old photographs yesterday afternoon. Our neighbor rearranged the living room furniture yesterday afternoon. It was more fun than expected."
+      "content": "My coworker repotted the basil on the balcony on the way home. The book club watched a documentary about whales yesterday afternoon. It took longer than planned."
     },
     {
       "role": "assistant",
@@ -106,7 +87,47 @@
     },
     {
       "role": "user",
-      "content": "A friend from class rearranged the living room furniture on the way home. The book club rearranged the living room furniture before the rain started. Everyone seemed to enjoy it. My coworker baked bread that came out a little flat late last night. It took longer than planned."
+      "content": "I sorted a box of old photographs this morning. My cousin baked bread that came out a little flat after dinner. It was more fun than expected. My coworker tried a new soup recipe after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel yesterday afternoon. My cousin repotted the basil on the balcony before the rain started. My brother baked bread that came out a little flat on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class practiced a few songs on the guitar before the rain started. The weather made it a bit tricky. I read another chapter of a mystery novel before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture late last night. A friend from class worked on an old jigsaw puzzle late last night. I sorted a box of old photographs on the way home."
     },
     {
       "role": "assistant",
@@ -114,23 +135,15 @@
     },
     {
       "role": "user",
-      "content": "My cousin tried a new soup recipe last weekend. Our neighbor practiced a few songs on the guitar before the rain started. The weather made it a bit tricky."
+      "content": "My brother sorted a box of old photographs last weekend."
     },
     {
       "role": "assistant",
-      "content": "That sounds relaxing."
+      "content": "Nice, how did it turn out?"
     },
     {
       "role": "user",
-      "content": "The book club worked on an old jigsaw puzzle before the rain started. My brother rearranged the living room furniture late last night."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds relaxing."
-    },
-    {
-      "role": "user",
-      "content": "My coworker sorted a box of old photographs late last night. My brother sorted a box of old photographs last weekend. Our neighbor took a long walk by the river late last night. The weather made it a bit tricky."
+      "content": "A friend from class read another chapter of a mystery novel before the rain started."
     },
     {
       "role": "assistant",
@@ -530,6 +543,14 @@
     },
     {
       "role": "user",
+      "content": "Please remember that Bibipa Terobi is the lead on the Nomono project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "I fixed the squeaky kitchen door after dinner. The book club baked bread that came out a little flat this morning. My brother sorted a box of old photographs on the way home. It was more fun than expected."
     },
     {
@@ -615,6 +636,14 @@
     {
       "role": "assistant",
       "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Feneka Rokazu is the lead on the Zugobi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
     },
     {
       "role": "user",
@@ -4418,6 +4447,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Zuzute Rilufe is the lead on the Sabine project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
       "content": "I repotted the basil on the balcony after dinner. Everyone seemed to enjoy it. My coworker rearranged the living room furniture late last night. It took longer than planned. I repotted the basil on the balcony last weekend."
     },
     {
@@ -5194,6 +5231,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Bitofe Pakalu is the lead on the Lihave project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
       "content": "The book club practiced a few songs on the guitar before the rain started. The weather made it a bit tricky. My cousin sorted a box of old photographs yesterday afternoon. Everyone seemed to enjoy it."
     },
     {
@@ -5418,6 +5463,14 @@
     },
     {
       "role": "user",
+      "content": "Quick note for later: Bibipa Terobi's desk extension is VU-0172."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
       "content": "I worked on an old jigsaw puzzle before the rain started."
     },
     {
@@ -5618,6 +5671,14 @@
     },
     {
       "role": "user",
+      "content": "Just so you know, Feneka Rokazu's desk extension is MH-6048."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
       "content": "My brother baked bread that came out a little flat on the way home."
     },
     {
@@ -5666,79 +5727,7 @@
     },
     {
       "role": "user",
-      "content": "My coworker practiced a few songs on the guitar before the rain started. I might do it again soon. A friend from class practiced a few songs on the guitar this morning."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "I fixed the squeaky kitchen door yesterday afternoon. The weather made it a bit tricky. I baked bread that came out a little flat on the way home. The weather made it a bit tricky."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "My coworker practiced a few songs on the guitar after dinner."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "My brother watched a documentary about whales before the rain started."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "The book club fixed the squeaky kitchen door last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "Glad it went well."
-    },
-    {
-      "role": "user",
-      "content": "Our neighbor baked bread that came out a little flat yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My brother worked on an old jigsaw puzzle last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "Thanks for sharing that."
-    },
-    {
-      "role": "user",
-      "content": "My coworker took a long walk by the river yesterday afternoon."
-    },
-    {
-      "role": "assistant",
-      "content": "Nice, how did it turn out?"
-    },
-    {
-      "role": "user",
-      "content": "The book club watched a documentary about whales last weekend."
-    },
-    {
-      "role": "assistant",
-      "content": "That sounds like a good way to spend the time."
-    },
-    {
-      "role": "user",
-      "content": "A friend from class read another chapter of a mystery novel last weekend."
+      "content": "The book club baked bread that came out a little flat before the rain started."
     },
     {
       "role": "assistant",
@@ -5746,7 +5735,39 @@
     },
     {
       "role": "user",
-      "content": "I watched a documentary about whales after dinner."
+      "content": "My cousin practiced a few songs on the guitar late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Zuzute Rilufe's desk extension is CW-3457."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin rearranged the living room furniture on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club watched a documentary about whales yesterday afternoon."
     },
     {
       "role": "assistant",
@@ -5754,11 +5775,43 @@
     },
     {
       "role": "user",
-      "content": "Quick note for later: Bitofe Pakalu is the lead on the Lihave project."
+      "content": "My coworker baked bread that came out a little flat before the rain started."
     },
     {
       "role": "assistant",
-      "content": "Noted."
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
     },
     {
       "role": "user",
