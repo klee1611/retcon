@@ -1,0 +1,189 @@
+{
+  "case_id": "ctx-eval-018--A1-600",
+  "base_task_id": "ctx-eval-018",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 2079121777,
+  "base_seed": 1515032114,
+  "condition": "A1",
+  "variant": "A1-600",
+  "question_kind": "multi_hop",
+  "final_question": "What is the badge number of the lead on the Pakazu project?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "KX-5041",
+  "expected_action": null,
+  "distractors": [],
+  "evidence": {
+    "position": "end",
+    "relative_depth": 0.944,
+    "turn_indices": [
+      34,
+      36
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 600,
+    "estimated_tokens": 591,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "The book club read another chapter of a mystery novel this morning. My cousin watched a documentary about whales before the rain started. The weather made it a bit tricky. I sorted a box of old photographs on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel after dinner. It took longer than planned. My brother watched a documentary about whales on the way home. The weather made it a bit tricky. My coworker read another chapter of a mystery novel after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin rearranged the living room furniture last weekend. Everyone seemed to enjoy it. My cousin tried a new soup recipe this morning. The book club repotted the basil on the balcony before the rain started. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs last weekend. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker repotted the basil on the balcony before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Feveri Ridafe is the lead on the Pakazu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Feveri Ridafe's badge number is KX-5041."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    }
+  ],
+  "memories": []
+}

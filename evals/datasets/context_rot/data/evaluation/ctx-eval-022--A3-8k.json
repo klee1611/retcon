@@ -1,0 +1,2119 @@
+{
+  "case_id": "ctx-eval-022--A3-8k",
+  "base_task_id": "ctx-eval-022",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 3299245758,
+  "base_seed": 2543313184,
+  "condition": "A3",
+  "variant": "A3-8k",
+  "question_kind": "multi_hop",
+  "final_question": "What is the desk extension of the lead on the Kamimo project?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "ZD-4270",
+  "expected_action": null,
+  "distractors": [
+    "AC-6954",
+    "AF-6406",
+    "AL-4880",
+    "AT-1095",
+    "BL-2643",
+    "BZ-1217",
+    "CQ-6591",
+    "CW-3217",
+    "DM-8131",
+    "EE-9071",
+    "EQ-0637",
+    "EV-2186",
+    "EW-0996",
+    "GN-3410",
+    "HZ-7664",
+    "JM-9683",
+    "JV-9434",
+    "LB-6232",
+    "LH-4850",
+    "LL-5829",
+    "LL-6407",
+    "NU-7973",
+    "PN-5152",
+    "RE-1757",
+    "RY-6677",
+    "RZ-7872",
+    "SN-4354",
+    "TR-7362",
+    "TV-4030",
+    "VD-4746",
+    "VD-4777",
+    "WG-4497",
+    "WP-0987",
+    "YF-3400",
+    "YR-5300",
+    "YT-7747",
+    "ZD-0270",
+    "ZD-2470",
+    "ZD-3270",
+    "ZD-4070",
+    "ZD-4200",
+    "ZD-4207",
+    "ZD-4210",
+    "ZD-4230",
+    "ZD-4260",
+    "ZD-4271",
+    "ZD-4272",
+    "ZD-4273",
+    "ZD-4274",
+    "ZD-4275",
+    "ZD-4276",
+    "ZD-4277",
+    "ZD-4278",
+    "ZD-4279",
+    "ZD-4280",
+    "ZD-4290",
+    "ZD-4370",
+    "ZD-4470",
+    "ZD-4570",
+    "ZD-4670",
+    "ZD-4720",
+    "ZD-4870",
+    "ZD-7270",
+    "ZJ-3119",
+    "ZQ-1098"
+  ],
+  "evidence": {
+    "position": "beginning",
+    "relative_depth": 0.0,
+    "turn_indices": [
+      0,
+      2
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 8000,
+    "estimated_tokens": 7998,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha is the lead on the Kamimo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's desk extension is ZD-4270."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's visitor pass is GN-3410."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother tried a new soup recipe last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-4271."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's visitor pass is ZD-4070."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class watched a documentary about whales late last night. I repotted the basil on the balcony before the rain started. A friend from class worked on an old jigsaw puzzle yesterday afternoon. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Rirobi Kanote is the lead on the Kamilu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Rirobi Kanote's desk extension is ZD-4275."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river on the way home. The weather made it a bit tricky. My brother read another chapter of a mystery novel after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipamo's desk extension is ZD-4370."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's badge number is ZD-4272."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Miparo's desk extension is ZD-4070."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipasa's desk extension is ZD-4870."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel last weekend. I might do it again soon. I sorted a box of old photographs late last night. It took longer than planned. My brother repotted the basil on the balcony before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Nelimi Zupano is the lead on the Kamilu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Nelimi Zupano's desk extension is JM-9683."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel last weekend. My coworker repotted the basil on the balcony this morning. It was more fun than expected. My cousin worked on an old jigsaw puzzle on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's visitor pass is YR-5300."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Feroha Rokago is the lead on the Kamibi project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Feroha Rokago's desk extension is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's visitor pass is ZD-4670."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club cleaned out the garden shed last weekend. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar after dinner. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel on the way home. It was more fun than expected. I baked bread that came out a little flat late last night. I might do it again soon. Our neighbor practiced a few songs on the guitar yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Govefe Lunoro is the lead on the Kamigo project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Govefe Lunoro's desk extension is ZD-4274."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs last weekend. It took longer than planned. My coworker baked bread that came out a little flat after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar before the rain started. A friend from class repotted the basil on the balcony before the rain started. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipami's desk extension is ZD-4070."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tedato Nezune is the lead on the Kamife project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tedato Nezune's desk extension is ZD-7270."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's visitor pass is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class took a long walk by the river last weekend. My coworker tried a new soup recipe yesterday afternoon. Everyone seemed to enjoy it. A friend from class watched a documentary about whales last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My cousin read another chapter of a mystery novel before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class baked bread that came out a little flat after dinner. The weather made it a bit tricky. My coworker fixed the squeaky kitchen door last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tenomo Hapaha is the lead on the Kamife project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tenomo Hapaha's desk extension is ZD-4210."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipasa's desk extension is ZD-4272."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipasa's desk extension is ZD-4280."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony this morning. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe this morning. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Movego Gogozu is the lead on the Kamive project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Movego Gogozu's desk extension is HZ-7664."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-4720."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipamo's desk extension is ZD-4272."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's visitor pass is AL-4880."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river yesterday afternoon. Everyone seemed to enjoy it. The book club repotted the basil on the balcony late last night. It was more fun than expected. A friend from class practiced a few songs on the guitar last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipalu's desk extension is ZD-4279."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar after dinner. Our neighbor took a long walk by the river after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel before the rain started. Our neighbor practiced a few songs on the guitar last weekend. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river last weekend. Nothing special, but it was nice. Our neighbor tried a new soup recipe this morning. It took longer than planned. My coworker practiced a few songs on the guitar after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor repotted the basil on the balcony before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipapa's desk extension is ZD-4272."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's badge number is ZD-7270."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Miliro Parofe is the lead on the Kamika project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Miliro Parofe's desk extension is VD-4746."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river late last night. The weather made it a bit tricky. The book club cleaned out the garden shed last weekend. It was more fun than expected. The book club took a long walk by the river on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipane's desk extension is ZD-4720."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipago's desk extension is YF-3400."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's visitor pass is ZD-4670."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Rotero Milive is the lead on the Kamika project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Rotero Milive's desk extension is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle yesterday afternoon. A friend from class took a long walk by the river yesterday afternoon. My cousin baked bread that came out a little flat late last night. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Pakaka Lifero is the lead on the Kamife project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Pakaka Lifero's desk extension is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel before the rain started. I baked bread that came out a little flat late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipave's desk extension is RY-6677."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle yesterday afternoon. The book club repotted the basil on the balcony last weekend. My cousin baked bread that came out a little flat this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-4720."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door on the way home. It was more fun than expected. My coworker baked bread that came out a little flat on the way home. My brother read another chapter of a mystery novel yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle last weekend. I practiced a few songs on the guitar this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture late last night. I might do it again soon. The book club read another chapter of a mystery novel before the rain started. My coworker baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed yesterday afternoon. It was more fun than expected. Our neighbor cleaned out the garden shed after dinner. I fixed the squeaky kitchen door on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipari's desk extension is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door late last night. Everyone seemed to enjoy it. My cousin rearranged the living room furniture yesterday afternoon. The weather made it a bit tricky. Our neighbor repotted the basil on the balcony last weekend. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-4278."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipapa's desk extension is ZD-7270."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-4207."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel on the way home. Nothing special, but it was nice. I tried a new soup recipe on the way home. My cousin worked on an old jigsaw puzzle this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe late last night. It took longer than planned. My cousin repotted the basil on the balcony before the rain started. A friend from class read another chapter of a mystery novel last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's badge number is ZD-4260."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony yesterday afternoon. The weather made it a bit tricky. I repotted the basil on the balcony before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Bifeda Sahabi is the lead on the Kamiro project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Bifeda Sahabi's desk extension is LL-6407."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel after dinner. I baked bread that came out a little flat this morning. The weather made it a bit tricky. My cousin took a long walk by the river on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door yesterday afternoon. Nothing special, but it was nice. My coworker cleaned out the garden shed on the way home. I might do it again soon. I took a long walk by the river yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-4230."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipano's desk extension is EE-9071."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture last weekend. It was more fun than expected. My cousin practiced a few songs on the guitar yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Rosari Gotori is the lead on the Kamiro project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Rosari Gotori's desk extension is DM-8131."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's visitor pass is ZD-4276."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales before the rain started. I watched a documentary about whales late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Haneve Sateto is the lead on the Kamida project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Haneve Sateto's desk extension is ZD-4470."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipazu's desk extension is ZD-4274."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's visitor pass is ZD-4720."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipari's desk extension is WG-4497."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's badge number is ZD-4278."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs on the way home. Our neighbor took a long walk by the river late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipami's desk extension is LH-4850."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's badge number is ZD-7270."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "The book club cleaned out the garden shed before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Kalibi Dahane is the lead on the Kamida project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Kalibi Dahane's desk extension is ZD-4207."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Luveto Paneve is the lead on the Kamizu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Luveto Paneve's desk extension is ZD-4278."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel late last night. A friend from class read another chapter of a mystery novel after dinner. The book club fixed the squeaky kitchen door late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker watched a documentary about whales before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales this morning. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat last weekend. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother tried a new soup recipe late last night. The book club fixed the squeaky kitchen door yesterday afternoon. It took longer than planned. I baked bread that came out a little flat yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture yesterday afternoon. My cousin baked bread that came out a little flat this morning. I might do it again soon. My coworker took a long walk by the river last weekend. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe before the rain started. Our neighbor fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's badge number is VD-4777."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs yesterday afternoon. Our neighbor worked on an old jigsaw puzzle this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipave's desk extension is ZD-4207."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipapa's desk extension is EQ-0637."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipalu's desk extension is ZD-4720."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture yesterday afternoon. Everyone seemed to enjoy it. The book club sorted a box of old photographs this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipave's desk extension is ZD-4277."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed late last night. I read another chapter of a mystery novel this morning. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle after dinner. A friend from class tried a new soup recipe yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipalu's desk extension is ZD-4277."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river before the rain started. My cousin practiced a few songs on the guitar this morning. I might do it again soon. My cousin cleaned out the garden shed yesterday afternoon. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipano's desk extension is AC-6954."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's badge number is AF-6406."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony before the rain started. Our neighbor worked on an old jigsaw puzzle this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's visitor pass is AT-1095."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Misaha Danozu is the lead on the Kamisa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Misaha Danozu's desk extension is ZD-4570."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipato's desk extension is EV-2186."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor repotted the basil on the balcony yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club read another chapter of a mystery novel last weekend. I cleaned out the garden shed late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door on the way home. I rearranged the living room furniture on the way home. A friend from class baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipazu's desk extension is ZD-7270."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaka's desk extension is ZD-4207."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class baked bread that came out a little flat after dinner. A friend from class rearranged the living room furniture this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipago's desk extension is ZD-4280."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipali's desk extension is ZD-4273."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's badge number is BZ-1217."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door late last night. My cousin watched a documentary about whales after dinner. My cousin repotted the basil on the balcony before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipari's desk extension is ZD-4720."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's badge number is TR-7362."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's visitor pass is ZD-4207."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class took a long walk by the river yesterday afternoon. It took longer than planned. A friend from class baked bread that came out a little flat on the way home. Our neighbor repotted the basil on the balcony this morning. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's badge number is ZD-0270."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river yesterday afternoon. Everyone seemed to enjoy it. I watched a documentary about whales late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river after dinner. Our neighbor worked on an old jigsaw puzzle yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Vemisa Hapate is the lead on the Kamili project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Vemisa Hapate's desk extension is CW-3217."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin fixed the squeaky kitchen door this morning. A friend from class repotted the basil on the balcony on the way home. My brother baked bread that came out a little flat before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Vebisa Saligo is the lead on the Kamive project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Vebisa Saligo's desk extension is ZD-4275."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe late last night. I might do it again soon. A friend from class cleaned out the garden shed last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipazu's desk extension is ZD-4271."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipami's desk extension is ZD-4720."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother tried a new soup recipe on the way home. It was more fun than expected. The book club read another chapter of a mystery novel before the rain started. Our neighbor read another chapter of a mystery novel last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipato's desk extension is ZD-4200."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony last weekend. The weather made it a bit tricky. My cousin worked on an old jigsaw puzzle last weekend. My brother tried a new soup recipe after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's visitor pass is LL-5829."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel yesterday afternoon. I might do it again soon. The book club tried a new soup recipe yesterday afternoon. It took longer than planned. My coworker took a long walk by the river yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's visitor pass is ZQ-1098."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-4870."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's badge number is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed last weekend. The weather made it a bit tricky. I read another chapter of a mystery novel late last night. I fixed the squeaky kitchen door late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's visitor pass is LB-6232."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat late last night. The book club took a long walk by the river before the rain started. It took longer than planned. The book club fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle late last night. My cousin fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar last weekend. Our neighbor baked bread that came out a little flat late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipada's desk extension is RE-1757."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe last weekend. Nothing special, but it was nice. Our neighbor sorted a box of old photographs yesterday afternoon. My coworker worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Ripago Limibi is the lead on the Kamida project."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Ripago Limibi's desk extension is BL-2643."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is ZD-4272."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel late last night. A friend from class tried a new soup recipe on the way home. My cousin worked on an old jigsaw puzzle after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class tried a new soup recipe on the way home. I rearranged the living room furniture on the way home. My brother tried a new soup recipe on the way home. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipali's desk extension is RZ-7872."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's badge number is JV-9434."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed yesterday afternoon. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony on the way home. The weather made it a bit tricky. Our neighbor baked bread that came out a little flat last weekend. The weather made it a bit tricky. The book club baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe last weekend. Everyone seemed to enjoy it. Our neighbor watched a documentary about whales yesterday afternoon. Everyone seemed to enjoy it. A friend from class read another chapter of a mystery novel before the rain started. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's badge number is EW-0996."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Datoli Verive is the lead on the Kamili project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Datoli Verive's desk extension is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs after dinner. It was more fun than expected. I watched a documentary about whales after dinner. I repotted the basil on the balcony after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door this morning. It took longer than planned. My cousin practiced a few songs on the guitar after dinner. The book club tried a new soup recipe yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipalu's desk extension is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs this morning. Everyone seemed to enjoy it. I took a long walk by the river before the rain started. The weather made it a bit tricky. Our neighbor sorted a box of old photographs on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's visitor pass is ZD-4275."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's badge number is ZD-4278."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's visitor pass is ZJ-3119."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's visitor pass is NU-7973."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother worked on an old jigsaw puzzle last weekend. It took longer than planned. Our neighbor sorted a box of old photographs on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipate's desk extension is ZD-4200."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel on the way home. It took longer than planned. I read another chapter of a mystery novel late last night. The book club watched a documentary about whales after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class rearranged the living room furniture yesterday afternoon. A friend from class read another chapter of a mystery novel before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipami's desk extension is SN-4354."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales after dinner. My brother baked bread that came out a little flat late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Zupari Ferino is the lead on the Kamite project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Zupari Ferino's desk extension is ZD-3270."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's visitor pass is ZD-4271."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipamo's desk extension is YT-7747."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Goveha Dabive is the lead on the Kamiro project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Goveha Dabive's desk extension is ZD-4278."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar last weekend. It took longer than planned. A friend from class baked bread that came out a little flat on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Tekari Mipaha's badge number is ZD-4275."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Fetone Tozufe is the lead on the Kamisa project."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Fetone Tozufe's desk extension is TV-4030."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs on the way home. I might do it again soon. The book club fixed the squeaky kitchen door late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipazu's desk extension is ZD-2470."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class watched a documentary about whales after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle late last night. It was more fun than expected. My coworker cleaned out the garden shed this morning. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaka's desk extension is ZD-0270."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipada's desk extension is WP-0987."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaka's desk extension is ZD-4274."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Tekari Mipaha's visitor pass is ZD-4290."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's visitor pass is ZD-4275."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tekari Mipaha's badge number is ZD-4720."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Palute Fesago is the lead on the Kamika project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, Palute Fesago's desk extension is ZD-4274."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Daromi Rinozu is the lead on the Kamilu project."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that Daromi Rinozu's desk extension is CQ-6591."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tekari Mipaha's badge number is PN-5152."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    }
+  ],
+  "memories": []
+}

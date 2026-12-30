@@ -62,6 +62,19 @@
   "tracks": {
     "A": {
       "distinct_items": 48,
+      "dataset": {
+        "path": "evals/datasets/context_rot/data",
+        "generator": "evals/datasets/context_rot/generate.py",
+        "dataset_version": "0.1.0-draft",
+        "status": "draft",
+        "frozen": false,
+        "hash_file": "evals/datasets/context_rot/dataset_hash.json",
+        "hash_status": "draft hash, not frozen; final hash recorded after the development pilot is reviewed",
+        "evidence_positions": { "beginning": 16, "middle": 16, "end": 16 },
+        "a4_candidate_memory_tokens": 32000,
+        "token_estimate_method": "ceil(characters / 4), offline",
+        "supplementary": { "S2": "6 duplicate-memory A4 items (ctx-s2-*)", "S6": "6 capacity A4 items (ctx-s6-*), 64,000-token memory sets" }
+      },
       "conditions": [
         { "id": "A1", "description": "short context", "context_tokens": 600, "input_tokens_per_call": 600, "calls": 48, "estimated_tokens": 52800, "atlas_queries": 0 },
         { "id": "A2", "description": "irrelevant filler", "context_tokens": 8000, "input_tokens_per_call": 8000, "calls": 48, "estimated_tokens": 408000, "atlas_queries": 0 },
@@ -117,9 +130,10 @@
     "counts_against_primary_budget": false,
     "items": 6,
     "item_selection": "pre-registered Track A items",
-    "item_ids": [],
-    "item_ids_status": "pending dataset",
-    "item_ids_note": "Item IDs are not assigned yet because the dataset is created later and is not frozen.",
+    "item_ids": ["ctx-eval-001", "ctx-eval-005", "ctx-eval-017", "ctx-eval-021", "ctx-eval-033", "ctx-eval-034"],
+    "case_variants": ["A1-600", "A3-32k"],
+    "item_ids_status": "pre-registered against draft dataset 0.1.0-draft (not frozen)",
+    "item_ids_note": "Two items per evidence position and two per question kind. IDs are fixed now; item content may still change until the dataset is frozen.",
     "conditions": [
       { "id": "A1", "context_tokens": 600, "calls": 6, "estimated_tokens": 6600 },
       { "id": "A3", "description": "similar distractors", "context_tokens": 32000, "calls": 6, "estimated_tokens": 195000 }

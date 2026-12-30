@@ -1,0 +1,173 @@
+{
+  "case_id": "ctx-eval-024--A1-600",
+  "base_task_id": "ctx-eval-024",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 2008306340,
+  "base_seed": 714565076,
+  "condition": "A1",
+  "variant": "A1-600",
+  "question_kind": "multi_hop",
+  "final_question": "What is the visitor pass of the lead on the Lulino project?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "ZE-8548",
+  "expected_action": null,
+  "distractors": [],
+  "evidence": {
+    "position": "end",
+    "relative_depth": 0.938,
+    "turn_indices": [
+      30,
+      32
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 600,
+    "estimated_tokens": 588,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "My cousin fixed the squeaky kitchen door after dinner. Our neighbor sorted a box of old photographs on the way home. Our neighbor tried a new soup recipe this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class tried a new soup recipe last weekend. My cousin rearranged the living room furniture this morning. Nothing special, but it was nice. A friend from class watched a documentary about whales after dinner. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door last weekend. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar late last night. I might do it again soon. My cousin fixed the squeaky kitchen door this morning. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs last weekend. Everyone seemed to enjoy it. My coworker read another chapter of a mystery novel after dinner. It took longer than planned. I tried a new soup recipe before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat last weekend. Our neighbor repotted the basil on the balcony on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class practiced a few songs on the guitar on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin cleaned out the garden shed after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: Tonoto Nonozu is the lead on the Lulino project."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: Tonoto Nonozu's visitor pass is ZE-8548."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    }
+  ],
+  "memories": []
+}

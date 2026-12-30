@@ -1,0 +1,190 @@
+{
+  "case_id": "ctx-eval-042--A1-600",
+  "base_task_id": "ctx-eval-042",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 2197651478,
+  "base_seed": 4093139935,
+  "condition": "A1",
+  "variant": "A1-600",
+  "question_kind": "similar_distractor",
+  "final_question": "What is the locker code for Zuneha Hall?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "FZ-9975",
+  "expected_action": null,
+  "distractors": [
+    "FZ-9795"
+  ],
+  "evidence": {
+    "position": "end",
+    "relative_depth": 1.0,
+    "turn_indices": [
+      36
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 600,
+    "estimated_tokens": 600,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "Please remember that the locker code for Zunete Hall is FZ-9795."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river last weekend. Our neighbor cleaned out the garden shed before the rain started. I rearranged the living room furniture this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat late last night. Nothing special, but it was nice. I fixed the squeaky kitchen door this morning. Nothing special, but it was nice. My cousin cleaned out the garden shed yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar this morning. The weather made it a bit tricky. I repotted the basil on the balcony this morning. My coworker cleaned out the garden shed late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river last weekend. A friend from class watched a documentary about whales yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club cleaned out the garden shed last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother tried a new soup recipe yesterday afternoon. I might do it again soon. My cousin sorted a box of old photographs yesterday afternoon. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My cousin cleaned out the garden shed this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother tried a new soup recipe last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Zuneha Hall is FZ-9975."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    }
+  ],
+  "memories": []
+}

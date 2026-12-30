@@ -140,8 +140,10 @@ and is not part of the threshold.
 - 6 pre-registered Track A items × {A1 600, A3 32,000 similar} = **12 calls**,
   an estimated **201,600 tokens**, run against the Helium quota (20 RPD,
   account observation). It does not count against the primary budget.
-- Item IDs are **not assigned yet**: the dataset is created later and is not
-  frozen. The manifest records `item_ids: []` with status `pending dataset`.
+- Item IDs are pre-registered against the draft track A dataset
+  (`evals/datasets/context_rot`, version `0.1.0-draft`, not frozen):
+  `ctx-eval-001`, `005`, `017`, `021`, `033`, `034`. That is two items per
+  evidence position and two per question kind.
 
 ### Later phases (P2–P6)
 
@@ -169,6 +171,7 @@ the phase totals minus the other components (S2 44,400; S3 48,000; S6 40,000).
 - [ ] Confirm whether a billing account is linked to the evaluation project.
 - [ ] Recheck the deprecations page for both Gemini models.
 - [ ] Calibrate the 500-token output estimate using the development pilot.
-- [ ] Assign Helium spot-check item IDs once the dataset exists.
+- [x] Assign Helium spot-check item IDs once the dataset exists (pre-registered on the draft dataset).
+- [ ] Review the development pilot, then freeze the track A dataset and record its final hash.
 - [ ] Check the remaining Automated Embedding token balance for the organization.
 - [ ] Set `status` to `frozen` in `evals/manifest.json` only after the above.

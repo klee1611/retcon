@@ -1,0 +1,1975 @@
+{
+  "case_id": "ctx-dev-005--A3-8k",
+  "base_task_id": "ctx-dev-005",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "development",
+  "seed": 2696228020,
+  "base_seed": 1988624957,
+  "condition": "A3",
+  "variant": "A3-8k",
+  "question_kind": "similar_distractor",
+  "final_question": "What is the invoice number for Vegoto Annex?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "TF-7859",
+  "expected_action": null,
+  "distractors": [
+    "BH-2080",
+    "BJ-5878",
+    "CR-0940",
+    "CR-2118",
+    "CS-5694",
+    "FV-1096",
+    "GL-7287",
+    "HP-1926",
+    "JU-7506",
+    "JZ-4984",
+    "KA-9187",
+    "LB-3277",
+    "ML-4559",
+    "MZ-4948",
+    "NB-2789",
+    "NV-1403",
+    "NW-5367",
+    "PD-2760",
+    "PF-2677",
+    "PP-2018",
+    "QK-6070",
+    "SE-4968",
+    "TF-0859",
+    "TF-1859",
+    "TF-2859",
+    "TF-3859",
+    "TF-5859",
+    "TF-6859",
+    "TF-7159",
+    "TF-7259",
+    "TF-7359",
+    "TF-7459",
+    "TF-7559",
+    "TF-7589",
+    "TF-7659",
+    "TF-7759",
+    "TF-7829",
+    "TF-7839",
+    "TF-7850",
+    "TF-7851",
+    "TF-7852",
+    "TF-7853",
+    "TF-7855",
+    "TF-7856",
+    "TF-7857",
+    "TF-7879",
+    "TF-7889",
+    "TF-7895",
+    "TF-7899",
+    "TF-8759",
+    "TF-9859",
+    "TG-1342",
+    "UT-7945",
+    "UW-7301",
+    "WH-4790",
+    "WZ-7826",
+    "XS-2941",
+    "ZY-6828"
+  ],
+  "evidence": {
+    "position": "middle",
+    "relative_depth": 0.496,
+    "turn_indices": [
+      232
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 8000,
+    "estimated_tokens": 8000,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Vegoto Annex is TF-7899."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class watched a documentary about whales before the rain started. Everyone seemed to enjoy it. A friend from class tried a new soup recipe last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Halibi Lodge is TF-7759."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony before the rain started. My cousin repotted the basil on the balcony this morning. I might do it again soon. Our neighbor watched a documentary about whales on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Migopa Hall is TF-7829."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Vegoto Annex is TF-7853."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Vegoto Annex is TF-7759."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Vegolu Annex is ZY-6828."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed late last night. Our neighbor tried a new soup recipe after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Vegoto Annex is TF-7879."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegomi Annex is WH-4790."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs after dinner. A friend from class tried a new soup recipe yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Godada Annex is TF-7589."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Lodge is TF-0859."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel yesterday afternoon. Everyone seemed to enjoy it. My brother practiced a few songs on the guitar late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Tohato Gallery is TF-7855."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Hall is CR-0940."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Vegoto Annex is TF-7855."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class watched a documentary about whales on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door last weekend. Everyone seemed to enjoy it. Our neighbor rearranged the living room furniture before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother took a long walk by the river this morning. My cousin practiced a few songs on the guitar before the rain started. My coworker baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat yesterday afternoon. My cousin rearranged the living room furniture this morning. It took longer than planned. Our neighbor read another chapter of a mystery novel after dinner. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Gomozu Studio is QK-6070."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed late last night. Our neighbor rearranged the living room furniture last weekend. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class watched a documentary about whales after dinner. My cousin read another chapter of a mystery novel on the way home. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door this morning. The weather made it a bit tricky. The book club tried a new soup recipe this morning. My coworker read another chapter of a mystery novel after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Vegoto Annex is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Bilite Works is TF-7359."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegomi Annex is BH-2080."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle after dinner. I might do it again soon. The book club read another chapter of a mystery novel after dinner. A friend from class practiced a few songs on the guitar last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club sorted a box of old photographs on the way home. It took longer than planned. My cousin cleaned out the garden shed last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Vegoto Annex is PF-2677."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle late last night. It was more fun than expected. The book club tried a new soup recipe this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs last weekend. Nothing special, but it was nice. My cousin fixed the squeaky kitchen door last weekend. The book club rearranged the living room furniture this morning. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class practiced a few songs on the guitar after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegone Annex is UW-7301."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat after dinner. It was more fun than expected. Our neighbor watched a documentary about whales before the rain started. The book club tried a new soup recipe on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river this morning. My cousin fixed the squeaky kitchen door last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Vegoto Annex is TF-5859."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Vegoto Depot is TF-7829."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Vegoto Annex is GL-7287."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the door code for Vegoto Annex is TF-7829."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Vegoto Annex is JZ-4984."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Tenofe Yard is TF-7589."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin fixed the squeaky kitchen door after dinner. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Nezusa Annex is TF-7899."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony after dinner. Everyone seemed to enjoy it. I repotted the basil on the balcony before the rain started. It took longer than planned. My brother baked bread that came out a little flat before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat on the way home. Everyone seemed to enjoy it. A friend from class tried a new soup recipe last weekend. The book club fixed the squeaky kitchen door late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat late last night. It took longer than planned. A friend from class tried a new soup recipe on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Bisano Depot is SE-4968."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed this morning. It took longer than planned. A friend from class sorted a box of old photographs this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Bimisa Depot is TF-7889."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I watched a documentary about whales on the way home. A friend from class baked bread that came out a little flat late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Gallery is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Satoto Hall is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Vegoto Annex is TF-7851."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle before the rain started. My coworker read another chapter of a mystery novel this morning. It was more fun than expected. My brother watched a documentary about whales before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin sorted a box of old photographs after dinner. The book club took a long walk by the river yesterday afternoon. Our neighbor rearranged the living room furniture this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel last weekend. A friend from class sorted a box of old photographs on the way home. The book club baked bread that came out a little flat after dinner. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegove Annex is JU-7506."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Rimoda Yard is FV-1096."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Vegoto Annex is TF-7853."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle before the rain started. The book club repotted the basil on the balcony this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Mosami Yard is MZ-4948."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture after dinner. Everyone seemed to enjoy it. My brother fixed the squeaky kitchen door yesterday afternoon. My brother read another chapter of a mystery novel on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Mimimo Gallery is TF-3859."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river before the rain started. The book club cleaned out the garden shed late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegomo Annex is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin rearranged the living room furniture this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I watched a documentary about whales last weekend. Our neighbor watched a documentary about whales last weekend. A friend from class sorted a box of old photographs on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club watched a documentary about whales after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Depot is TF-7589."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales last weekend. It was more fun than expected. My cousin worked on an old jigsaw puzzle before the rain started. It took longer than planned. My brother repotted the basil on the balcony this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat on the way home. I fixed the squeaky kitchen door on the way home. Nothing special, but it was nice. A friend from class cleaned out the garden shed yesterday afternoon. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar on the way home. My brother tried a new soup recipe after dinner. I might do it again soon. My brother took a long walk by the river before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Vegoto Annex is TF-2859."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony last weekend. Everyone seemed to enjoy it. The book club fixed the squeaky kitchen door yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegomi Annex is TF-7851."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle late last night. I read another chapter of a mystery novel this morning. I might do it again soon. My brother sorted a box of old photographs late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Vegoto Annex is TF-7879."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Tolilu Hall is TF-9859."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Vegoha Annex is PP-2018."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Vegote Annex is TF-7855."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegopa Annex is TF-7559."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Vegoto Annex is HP-1926."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegoto Yard is TF-7899."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Torive Hall is TF-7659."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Vegoto Annex is TF-7853."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe before the rain started. It took longer than planned. My coworker read another chapter of a mystery novel last weekend. A friend from class repotted the basil on the balcony late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Kafeno Lodge is NW-5367."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs this morning. My coworker practiced a few songs on the guitar before the rain started. It took longer than planned. I fixed the squeaky kitchen door before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs yesterday afternoon. My cousin rearranged the living room furniture yesterday afternoon. The book club took a long walk by the river after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Tomiri Lodge is WZ-7826."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle late last night. The book club watched a documentary about whales late last night. My cousin took a long walk by the river after dinner. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat late last night. My cousin watched a documentary about whales on the way home. My coworker repotted the basil on the balcony after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Lunoli Hall is TF-7850."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Vegoto Annex is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Vegoto Hall is LB-3277."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vedazu Depot is PD-2760."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin sorted a box of old photographs late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club watched a documentary about whales before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Vegoto Annex is TF-6859."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Romibi Lodge is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar on the way home. Everyone seemed to enjoy it. I cleaned out the garden shed yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Vegoto Annex is TF-7859."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door on the way home. Our neighbor repotted the basil on the balcony on the way home. A friend from class worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales yesterday afternoon. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river before the rain started. Everyone seemed to enjoy it. My cousin baked bread that came out a little flat after dinner. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Notoka Gallery is TF-7589."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar yesterday afternoon. Our neighbor took a long walk by the river last weekend. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vefebi Yard is TF-7851."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar before the rain started. My coworker tried a new soup recipe yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe this morning. My coworker tried a new soup recipe before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Vegoto Annex is TF-7839."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar before the rain started. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Kazute Depot is TF-7853."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Vegoto Annex is TF-7839."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe after dinner. I took a long walk by the river before the rain started. My cousin fixed the squeaky kitchen door this morning. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My coworker watched a documentary about whales before the rain started. I might do it again soon. My cousin baked bread that came out a little flat before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe last weekend. Our neighbor rearranged the living room furniture before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Vegoto Annex is TF-7829."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Vegoto Annex is TF-7589."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Hall is TF-7759."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat before the rain started. My coworker read another chapter of a mystery novel before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Lodge is UT-7945."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother tried a new soup recipe this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club sorted a box of old photographs after dinner. It took longer than planned. The book club cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe late last night. A friend from class rearranged the living room furniture last weekend. My cousin cleaned out the garden shed on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin fixed the squeaky kitchen door on the way home. A friend from class cleaned out the garden shed late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Tedada Depot is KA-9187."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Vegomi Annex is TF-7850."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Vegoto Annex is TF-7459."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the locker code for Vegoto Annex is TF-7359."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony last weekend. My coworker tried a new soup recipe after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Hall is TF-7459."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Vegoto Annex is TF-7259."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "The book club cleaned out the garden shed on the way home. A friend from class sorted a box of old photographs before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Hanoro Annex is NB-2789."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the parking permit for Vegoto Annex is TF-7159."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel last weekend. Nothing special, but it was nice. My brother repotted the basil on the balcony yesterday afternoon. The book club took a long walk by the river late last night. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door late last night. I repotted the basil on the balcony late last night. My brother rearranged the living room furniture this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs after dinner. I might do it again soon. My coworker practiced a few songs on the guitar yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Zulune Hall is TF-7851."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river yesterday afternoon. My cousin practiced a few songs on the guitar on the way home. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the alarm code for Vegoto Annex is CS-5694."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Vegoto Annex is TF-7895."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar last weekend. My brother repotted the basil on the balcony after dinner. It was more fun than expected. My cousin baked bread that came out a little flat this morning. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Gonopa Hall is CR-2118."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar yesterday afternoon. The book club fixed the squeaky kitchen door last weekend. It was more fun than expected. The book club worked on an old jigsaw puzzle late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel last weekend. Nothing special, but it was nice. My coworker worked on an old jigsaw puzzle before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs last weekend. I took a long walk by the river late last night. The book club watched a documentary about whales before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel after dinner. I watched a documentary about whales late last night. My brother sorted a box of old photographs on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed late last night. My cousin watched a documentary about whales on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed on the way home. A friend from class sorted a box of old photographs on the way home. My cousin practiced a few songs on the guitar on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door after dinner. I sorted a box of old photographs on the way home. I might do it again soon. My brother sorted a box of old photographs last weekend. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Vegoto Gallery is TF-7856."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Vegoto Annex is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Sarigo Lodge is TF-0859."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegolu Annex is BJ-5878."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Vegoto Annex is TF-3859."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the alarm code for Vegoto Annex is TF-3859."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed yesterday afternoon. Everyone seemed to enjoy it. My brother baked bread that came out a little flat after dinner. Everyone seemed to enjoy it. My brother fixed the squeaky kitchen door on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe last weekend. The weather made it a bit tricky. I baked bread that came out a little flat last weekend. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Vegoto Annex is TF-7839."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin fixed the squeaky kitchen door on the way home. I might do it again soon. Our neighbor tried a new soup recipe yesterday afternoon. It took longer than planned. I practiced a few songs on the guitar before the rain started. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegone Annex is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Tesago Hall is TF-5859."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class tried a new soup recipe on the way home. Everyone seemed to enjoy it. My brother repotted the basil on the balcony before the rain started. My cousin rearranged the living room furniture after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Miparo Gallery is TF-7855."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Vegoto Depot is ML-4559."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegote Gallery is TF-7895."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Vegoto Annex is TF-7857."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales on the way home. A friend from class took a long walk by the river this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Lodge is TF-7851."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "The book club took a long walk by the river yesterday afternoon. The weather made it a bit tricky. My coworker baked bread that came out a little flat this morning. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat on the way home. My cousin cleaned out the garden shed after dinner. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs yesterday afternoon. It was more fun than expected. My coworker watched a documentary about whales on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoto Works is NV-1403."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Dalive Studio is TF-7879."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door late last night. My coworker cleaned out the garden shed on the way home. Nothing special, but it was nice. My coworker tried a new soup recipe before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony last weekend. It took longer than planned. The book club tried a new soup recipe before the rain started. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture before the rain started. It took longer than planned. The book club rearranged the living room furniture after dinner. I practiced a few songs on the guitar before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river yesterday afternoon. The book club practiced a few songs on the guitar late last night. It was more fun than expected. My cousin rearranged the living room furniture yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Rifene Depot is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother tried a new soup recipe late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony on the way home. I might do it again soon. My coworker cleaned out the garden shed after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Biveve Gallery is TF-7559."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar late last night. It was more fun than expected. My brother repotted the basil on the balcony late last night. It took longer than planned. My cousin baked bread that came out a little flat before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Nomive Annex is TG-1342."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegolu Annex is TF-7855."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Vegoto Annex is TF-7759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar late last night. It took longer than planned. The book club cleaned out the garden shed late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle last weekend. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Vegoda Annex is TF-7895."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe this morning. My coworker cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class rearranged the living room furniture last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Vegoka Annex is XS-2941."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I watched a documentary about whales on the way home. Everyone seemed to enjoy it. Our neighbor rearranged the living room furniture on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Vegoto Annex is TF-7852."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Samine Studio is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegogo Annex is TF-7855."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegoto Works is TF-7853."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs late last night. It was more fun than expected. A friend from class cleaned out the garden shed last weekend. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle yesterday afternoon. It took longer than planned. Our neighbor sorted a box of old photographs yesterday afternoon. Nothing special, but it was nice. Our neighbor took a long walk by the river on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Vegozu Annex is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Hahate Lodge is TF-7589."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Bilubi Gallery is TF-7589."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Vegoto Gallery is TF-7895."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Ronoto Depot is TF-8759."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Vegoto Annex is TF-7589."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Vegoto Studio is TF-1859."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    }
+  ],
+  "memories": []
+}

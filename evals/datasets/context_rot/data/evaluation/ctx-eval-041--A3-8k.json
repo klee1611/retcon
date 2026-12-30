@@ -1,0 +1,2003 @@
+{
+  "case_id": "ctx-eval-041--A3-8k",
+  "base_task_id": "ctx-eval-041",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 2924558643,
+  "base_seed": 3322980238,
+  "condition": "A3",
+  "variant": "A3-8k",
+  "question_kind": "similar_distractor",
+  "final_question": "What is the booking reference for Tezuka Depot?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "BX-4993",
+  "expected_action": null,
+  "distractors": [
+    "AN-8085",
+    "BK-1632",
+    "BK-3261",
+    "BX-0993",
+    "BX-1993",
+    "BX-2993",
+    "BX-3993",
+    "BX-4093",
+    "BX-4193",
+    "BX-4393",
+    "BX-4493",
+    "BX-4593",
+    "BX-4793",
+    "BX-4913",
+    "BX-4939",
+    "BX-4943",
+    "BX-4953",
+    "BX-4963",
+    "BX-4990",
+    "BX-4991",
+    "BX-4992",
+    "BX-4994",
+    "BX-4995",
+    "BX-4996",
+    "BX-4997",
+    "BX-4998",
+    "BX-4999",
+    "BX-5993",
+    "BX-7993",
+    "BX-8993",
+    "BX-9493",
+    "BX-9993",
+    "DS-0458",
+    "EY-5899",
+    "FH-4574",
+    "FK-4881",
+    "GB-0371",
+    "HF-2985",
+    "KZ-6502",
+    "LH-0210",
+    "MG-9182",
+    "NA-9674",
+    "NM-7128",
+    "NU-1764",
+    "NU-2229",
+    "PK-5091",
+    "PK-7546",
+    "PS-4532",
+    "QG-2176",
+    "QG-6323",
+    "QL-8844",
+    "RQ-0687",
+    "RZ-3191",
+    "SC-6675",
+    "SE-1759",
+    "SW-9382",
+    "UL-8876",
+    "UM-6213",
+    "UQ-7417",
+    "VM-4913",
+    "VW-1055",
+    "VX-5289",
+    "WV-3875",
+    "XF-2540",
+    "XF-5312",
+    "YA-2075",
+    "YD-4161",
+    "YL-3954",
+    "YZ-7096",
+    "ZJ-7813"
+  ],
+  "evidence": {
+    "position": "middle",
+    "relative_depth": 0.496,
+    "turn_indices": [
+      234
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 8000,
+    "estimated_tokens": 8000,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat late last night. Our neighbor sorted a box of old photographs this morning. My coworker fixed the squeaky kitchen door last weekend. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezusa Depot is BX-9993."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed on the way home. Everyone seemed to enjoy it. The book club sorted a box of old photographs this morning. Everyone seemed to enjoy it. My coworker sorted a box of old photographs late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle yesterday afternoon. I might do it again soon. I took a long walk by the river after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel late last night. I practiced a few songs on the guitar this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Tezuka Depot is BX-4963."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the locker code for Tezuka Depot is BX-4994."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Bibite Lodge is BX-4996."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door on the way home. It took longer than planned. The book club watched a documentary about whales before the rain started. The weather made it a bit tricky. My coworker baked bread that came out a little flat late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the door code for Tezuka Depot is BX-4995."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Tezuka Depot is RQ-0687."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezupa Depot is BX-4953."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuka Lodge is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I watched a documentary about whales after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel yesterday afternoon. It took longer than planned. My coworker tried a new soup recipe this morning. The book club took a long walk by the river yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe yesterday afternoon. The weather made it a bit tricky. My brother tried a new soup recipe on the way home. It was more fun than expected. Our neighbor baked bread that came out a little flat before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin fixed the squeaky kitchen door on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezuka Lodge is BX-3993."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales after dinner. A friend from class read another chapter of a mystery novel this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Fegofe Lodge is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "The book club read another chapter of a mystery novel late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river on the way home. My cousin practiced a few songs on the guitar before the rain started. It took longer than planned. Our neighbor baked bread that came out a little flat before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club rearranged the living room furniture yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tolizu Lodge is BX-4991."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuli Depot is QG-6323."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs before the rain started. Nothing special, but it was nice. Our neighbor tried a new soup recipe yesterday afternoon. I might do it again soon. A friend from class tried a new soup recipe before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river this morning. My coworker baked bread that came out a little flat on the way home. It was more fun than expected. My brother repotted the basil on the balcony before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Lunofe Gallery is BX-4793."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezute Depot is EY-5899."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Tezuka Depot is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Toteto Hall is BX-1993."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mofepa Works is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuka Annex is KZ-6502."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Vedabi Hall is BX-4995."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Femono Lodge is VW-1055."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuka Gallery is BX-4193."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezuka Gallery is BX-4193."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel yesterday afternoon. I might do it again soon. A friend from class sorted a box of old photographs after dinner. The book club rearranged the living room furniture this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezusa Depot is BX-4998."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door before the rain started. I might do it again soon. Our neighbor practiced a few songs on the guitar after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door this morning. A friend from class fixed the squeaky kitchen door before the rain started. I repotted the basil on the balcony yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Gonosa Works is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuka Yard is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Tezuka Depot is BX-4998."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class tried a new soup recipe yesterday afternoon. I repotted the basil on the balcony yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezune Depot is QL-8844."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture before the rain started. My cousin took a long walk by the river this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Tezuka Depot is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mifeno Gallery is UL-8876."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezuka Lodge is BX-4793."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Tezuka Depot is NU-1764."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river yesterday afternoon. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat after dinner. Nothing special, but it was nice. I repotted the basil on the balcony after dinner. It took longer than planned. My coworker sorted a box of old photographs late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Negoli Depot is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Tezuka Depot is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezufe Depot is BX-5993."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Lutelu Depot is BX-4994."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Ribine Studio is BK-1632."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Rimimo Yard is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class watched a documentary about whales yesterday afternoon. Everyone seemed to enjoy it. Our neighbor read another chapter of a mystery novel last weekend. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Tezuka Depot is BX-4996."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the alarm code for Tezuka Depot is SE-1759."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezubi Depot is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Pamizu Gallery is PS-4532."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river after dinner. My brother rearranged the living room furniture last weekend. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle late last night. It took longer than planned. My brother tried a new soup recipe after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezuka Gallery is BX-4963."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture last weekend. The weather made it a bit tricky. I took a long walk by the river on the way home. It was more fun than expected. The book club baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony after dinner. It was more fun than expected. I baked bread that came out a little flat this morning. I tried a new soup recipe on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Salune Annex is RZ-3191."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Tezuka Depot is VM-4913."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe this morning. I might do it again soon. The book club sorted a box of old photographs on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the alarm code for Tezuka Depot is BX-4913."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuka Studio is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle last weekend. A friend from class cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Linoha Gallery is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed before the rain started. My cousin fixed the squeaky kitchen door late last night. My brother fixed the squeaky kitchen door late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door last weekend. Our neighbor worked on an old jigsaw puzzle late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Tezuka Depot is BX-4943."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture yesterday afternoon. It took longer than planned. The book club worked on an old jigsaw puzzle late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Tezuka Depot is BX-2993."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony yesterday afternoon. It took longer than planned. Our neighbor tried a new soup recipe on the way home. Our neighbor rearranged the living room furniture last weekend. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Tezuka Depot is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Tezuka Depot is PK-7546."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle this morning. It took longer than planned. Our neighbor baked bread that came out a little flat last weekend. It was more fun than expected. My coworker took a long walk by the river yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel before the rain started. Our neighbor baked bread that came out a little flat late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat yesterday afternoon. Nothing special, but it was nice. My brother watched a documentary about whales this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel this morning. The weather made it a bit tricky. A friend from class repotted the basil on the balcony after dinner. Everyone seemed to enjoy it. Our neighbor tried a new soup recipe yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle this morning. My coworker baked bread that came out a little flat last weekend. My coworker read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Dasago Studio is BX-4995."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Palino Depot is BX-4999."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tobiro Works is AN-8085."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuka Studio is BX-4493."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Hafeto Hall is BX-4493."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle on the way home. My cousin rearranged the living room furniture on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel on the way home. My coworker baked bread that came out a little flat before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle before the rain started. I repotted the basil on the balcony late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class tried a new soup recipe last weekend. Nothing special, but it was nice. The book club rearranged the living room furniture last weekend. I might do it again soon. Our neighbor practiced a few songs on the guitar before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe after dinner. My cousin took a long walk by the river before the rain started. It took longer than planned. A friend from class rearranged the living room furniture on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Tezuka Depot is BX-4999."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class practiced a few songs on the guitar on the way home. It took longer than planned. My coworker watched a documentary about whales this morning. Our neighbor rearranged the living room furniture after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezuka Lodge is YD-4161."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Harizu Hall is GB-0371."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar last weekend. My brother baked bread that came out a little flat yesterday afternoon. I might do it again soon. My cousin practiced a few songs on the guitar yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuka Depot is BX-4993."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Bihano Studio is BX-4943."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs before the rain started. My coworker baked bread that came out a little flat after dinner. It took longer than planned. My brother sorted a box of old photographs after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Nedalu Studio is UQ-7417."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the alarm code for Tezuka Depot is BX-4393."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Tezuka Depot is BX-3993."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe late last night. My coworker fixed the squeaky kitchen door last weekend. I worked on an old jigsaw puzzle this morning. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture late last night. It was more fun than expected. A friend from class tried a new soup recipe last weekend. Our neighbor cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuro Depot is SC-6675."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle before the rain started. I might do it again soon. A friend from class cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Tezuka Depot is BX-4593."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Topane Studio is UM-6213."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezugo Depot is BX-8993."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door last weekend. A friend from class worked on an old jigsaw puzzle after dinner. I fixed the squeaky kitchen door yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Tezuka Depot is YL-3954."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Nefete Depot is NM-7128."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Bihane Works is BX-4994."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle late last night. It took longer than planned. My brother watched a documentary about whales late last night. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mohasa Hall is BX-4593."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar on the way home. Everyone seemed to enjoy it. The book club tried a new soup recipe on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe yesterday afternoon. Our neighbor practiced a few songs on the guitar last weekend. A friend from class practiced a few songs on the guitar this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Ronezu Yard is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door before the rain started. I might do it again soon. I worked on an old jigsaw puzzle late last night. My brother worked on an old jigsaw puzzle on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Kakamo Depot is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Tezuka Depot is XF-5312."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin fixed the squeaky kitchen door after dinner. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed last weekend. I might do it again soon. Our neighbor fixed the squeaky kitchen door on the way home. I might do it again soon. Our neighbor tried a new soup recipe after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Tezuka Depot is BX-4992."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the door code for Tezuka Depot is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river this morning. It took longer than planned. My brother fixed the squeaky kitchen door on the way home. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Nebipa Yard is BX-4193."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker repotted the basil on the balcony last weekend. A friend from class sorted a box of old photographs before the rain started. Everyone seemed to enjoy it. Our neighbor practiced a few songs on the guitar after dinner. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door on the way home. My brother cleaned out the garden shed last weekend. The weather made it a bit tricky. Our neighbor read another chapter of a mystery novel after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezuka Hall is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezusa Depot is FK-4881."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Golune Gallery is BX-1993."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle this morning. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Tezuka Depot is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Fegove Hall is BX-4998."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tezuka Annex is XF-2540."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tebipa Annex is BX-8993."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Tezuka Depot is YA-2075."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezuka Lodge is BX-4990."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuzu Depot is BX-0993."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat late last night. It was more fun than expected. My cousin fixed the squeaky kitchen door after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Zubilu Hall is FH-4574."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe late last night. I watched a documentary about whales this morning. I might do it again soon. My coworker tried a new soup recipe before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat late last night. Everyone seemed to enjoy it. My cousin repotted the basil on the balcony before the rain started. Everyone seemed to enjoy it. The book club watched a documentary about whales on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs after dinner. It took longer than planned. The book club rearranged the living room furniture on the way home. A friend from class repotted the basil on the balcony last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Tezuka Depot is BX-4994."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Kanori Lodge is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuka Hall is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Tezuka Depot is ZJ-7813."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs this morning. I watched a documentary about whales this morning. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My coworker worked on an old jigsaw puzzle yesterday afternoon. I might do it again soon. I worked on an old jigsaw puzzle last weekend. Our neighbor rearranged the living room furniture yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezuka Hall is NA-9674."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Tezuka Depot is BX-4994."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "The book club cleaned out the garden shed yesterday afternoon. I cleaned out the garden shed last weekend. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed yesterday afternoon. Nothing special, but it was nice. A friend from class worked on an old jigsaw puzzle after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My cousin rearranged the living room furniture this morning. My coworker repotted the basil on the balcony last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Tezuka Depot is MG-9182."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "The book club sorted a box of old photographs this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club took a long walk by the river late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezuka Studio is YZ-7096."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezulu Depot is BX-4093."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Kanofe Works is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture late last night. My coworker tried a new soup recipe on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Venemi Annex is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Samiri Annex is BX-4913."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuzu Depot is DS-0458."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony after dinner. The book club cleaned out the garden shed yesterday afternoon. I cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club watched a documentary about whales late last night. It was more fun than expected. My brother worked on an old jigsaw puzzle yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuka Works is BX-4193."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle last weekend. Nothing special, but it was nice. My coworker baked bread that came out a little flat before the rain started. My coworker practiced a few songs on the guitar before the rain started. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed before the rain started. Our neighbor baked bread that came out a little flat after dinner. Nothing special, but it was nice. My brother watched a documentary about whales after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Tezuka Depot is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river last weekend. I practiced a few songs on the guitar last weekend. I sorted a box of old photographs this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar this morning. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Vemino Studio is BX-9493."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door yesterday afternoon. Everyone seemed to enjoy it. My cousin tried a new soup recipe this morning. My brother read another chapter of a mystery novel this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother worked on an old jigsaw puzzle on the way home. The weather made it a bit tricky. A friend from class worked on an old jigsaw puzzle before the rain started. My brother sorted a box of old photographs late last night. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Tezuka Depot is HF-2985."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tefesa Depot is BK-3261."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Tezuka Depot is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuno Depot is BX-5993."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezuka Hall is SW-9382."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuli Depot is BX-0993."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the parking permit for Tezuka Depot is WV-3875."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Tezuka Depot is VX-5289."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezune Depot is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker worked on an old jigsaw puzzle after dinner. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat before the rain started. I might do it again soon. A friend from class read another chapter of a mystery novel this morning. Our neighbor cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Tezuka Depot is BX-4997."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Tezuka Depot is LH-0210."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Tezusa Depot is BX-4991."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat this morning. Nothing special, but it was nice. Our neighbor took a long walk by the river last weekend. My coworker read another chapter of a mystery novel before the rain started. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony last weekend. The weather made it a bit tricky. My coworker worked on an old jigsaw puzzle this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Tezuka Depot is NU-2229."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Tezuka Depot is BX-4992."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Likano Depot is BX-7993."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Tezupa Depot is QG-2176."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Tezuka Depot is PK-5091."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Tezuri Depot is BX-4939."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    }
+  ],
+  "memories": []
+}

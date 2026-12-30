@@ -1,0 +1,190 @@
+{
+  "case_id": "ctx-eval-046--A1-600",
+  "base_task_id": "ctx-eval-046",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 600388065,
+  "base_seed": 2752026055,
+  "condition": "A1",
+  "variant": "A1-600",
+  "question_kind": "similar_distractor",
+  "final_question": "What is the shuttle pass for Fenesa Depot?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "QM-7108",
+  "expected_action": null,
+  "distractors": [
+    "QM-7138"
+  ],
+  "evidence": {
+    "position": "beginning",
+    "relative_depth": 0.0,
+    "turn_indices": [
+      0
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 600,
+    "estimated_tokens": 586,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Depot is QM-7108."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs late last night. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat after dinner. My brother rearranged the living room furniture before the rain started. Everyone seemed to enjoy it. A friend from class rearranged the living room furniture before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door yesterday afternoon. Everyone seemed to enjoy it. The book club cleaned out the garden shed yesterday afternoon. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club took a long walk by the river on the way home. Our neighbor tried a new soup recipe this morning. Everyone seemed to enjoy it. My cousin worked on an old jigsaw puzzle on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenesa Lodge is QM-7138."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    }
+  ],
+  "memories": []
+}

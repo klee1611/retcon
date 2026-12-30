@@ -1,0 +1,2072 @@
+{
+  "case_id": "ctx-eval-046--A3-8k",
+  "base_task_id": "ctx-eval-046",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 3994075065,
+  "base_seed": 2752026055,
+  "condition": "A3",
+  "variant": "A3-8k",
+  "question_kind": "similar_distractor",
+  "final_question": "What is the shuttle pass for Fenesa Depot?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "QM-7108",
+  "expected_action": null,
+  "distractors": [
+    "AU-9130",
+    "AW-2689",
+    "AW-8594",
+    "AZ-5505",
+    "CT-3773",
+    "EB-1445",
+    "FH-6427",
+    "GU-2589",
+    "HQ-1848",
+    "KP-1639",
+    "LH-1641",
+    "MN-8397",
+    "MT-4133",
+    "NF-3243",
+    "NF-3748",
+    "QM-0108",
+    "QM-1708",
+    "QM-3108",
+    "QM-4108",
+    "QM-6108",
+    "QM-7008",
+    "QM-7018",
+    "QM-7100",
+    "QM-7102",
+    "QM-7103",
+    "QM-7104",
+    "QM-7105",
+    "QM-7106",
+    "QM-7107",
+    "QM-7109",
+    "QM-7118",
+    "QM-7128",
+    "QM-7138",
+    "QM-7148",
+    "QM-7158",
+    "QM-7168",
+    "QM-7178",
+    "QM-7180",
+    "QM-7188",
+    "QM-7208",
+    "QM-7308",
+    "QM-7408",
+    "QM-7508",
+    "QM-7608",
+    "QM-7808",
+    "QM-7908",
+    "QM-9108",
+    "QS-8990",
+    "UQ-5638",
+    "UZ-0608",
+    "VA-1492",
+    "VA-4099",
+    "WL-3637",
+    "XE-3710",
+    "XH-0034",
+    "XW-2816",
+    "YJ-7803",
+    "YR-6519",
+    "ZR-4549"
+  ],
+  "evidence": {
+    "position": "beginning",
+    "relative_depth": 0.0,
+    "turn_indices": [
+      0
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 8000,
+    "estimated_tokens": 8000,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Depot is QM-7108."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel on the way home. My cousin worked on an old jigsaw puzzle yesterday afternoon. A friend from class rearranged the living room furniture after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Feneri Depot is QM-7107."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat on the way home. It took longer than planned. The book club watched a documentary about whales last weekend. A friend from class tried a new soup recipe on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed yesterday afternoon. A friend from class rearranged the living room furniture on the way home. Everyone seemed to enjoy it. A friend from class watched a documentary about whales before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Fenesa Depot is QM-7208."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class tried a new soup recipe late last night. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club sorted a box of old photographs after dinner. My coworker tried a new soup recipe late last night. Our neighbor read another chapter of a mystery novel yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Fenesa Depot is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door yesterday afternoon. My brother took a long walk by the river last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales on the way home. My cousin took a long walk by the river yesterday afternoon. I might do it again soon. A friend from class fixed the squeaky kitchen door on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club watched a documentary about whales this morning. My brother rearranged the living room furniture after dinner. Nothing special, but it was nice. I practiced a few songs on the guitar on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenezu Depot is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Fenesa Depot is QM-3108."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Works is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenelu Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Feneno Depot is QM-7308."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Fenesa Depot is ZR-4549."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Fenesa Depot is QM-7105."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Feneha Depot is QM-7103."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Fenesa Depot is QM-7107."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Fenesa Studio is NF-3748."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother took a long walk by the river after dinner. The book club cleaned out the garden shed last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the alarm code for Fenesa Depot is MN-8397."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenesa Hall is QM-0108."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel yesterday afternoon. I might do it again soon. My brother practiced a few songs on the guitar after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenebi Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class baked bread that came out a little flat yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the parking permit for Fenesa Depot is QM-0108."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Fenesa Works is QM-7106."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the locker code for Fenesa Depot is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Tenoka Depot is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Fenesa Depot is QM-7008."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river after dinner. It took longer than planned. My brother fixed the squeaky kitchen door before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the door code for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs late last night. It took longer than planned. My cousin practiced a few songs on the guitar on the way home. The weather made it a bit tricky. My coworker worked on an old jigsaw puzzle after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Fenesa Yard is QM-7148."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Kasaro Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Fenesa Lodge is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Hanebi Works is QM-7100."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle on the way home. My coworker took a long walk by the river last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class tried a new soup recipe on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture on the way home. Nothing special, but it was nice. My cousin fixed the squeaky kitchen door on the way home. A friend from class took a long walk by the river last weekend. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Vesazu Gallery is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenepa Depot is QM-7158."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Dakada Gallery is QM-7102."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Fenesa Depot is QM-7168."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin sorted a box of old photographs this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Fenesa Depot is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Zubite Hall is QM-7102."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe this morning. My brother sorted a box of old photographs this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Yard is QM-7188."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Fenesa Depot is KP-1639."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Fenesa Depot is QM-7105."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Fenesa Depot is QS-8990."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Fenesa Depot is QM-3108."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony last weekend. It took longer than planned. My coworker sorted a box of old photographs late last night. It was more fun than expected. My brother took a long walk by the river this morning. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor repotted the basil on the balcony on the way home. It took longer than planned. I cleaned out the garden shed after dinner. It was more fun than expected. My coworker sorted a box of old photographs this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenemi Depot is CT-3773."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "The book club rearranged the living room furniture before the rain started. Our neighbor practiced a few songs on the guitar before the rain started. Nothing special, but it was nice. The book club baked bread that came out a little flat yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Fenesa Depot is QM-7118."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenesa Studio is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenesa Gallery is QM-7107."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Lisabi Depot is QM-7208."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales on the way home. Nothing special, but it was nice. My brother fixed the squeaky kitchen door yesterday afternoon. My cousin worked on an old jigsaw puzzle this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar after dinner. Our neighbor baked bread that came out a little flat last weekend. It was more fun than expected. Our neighbor sorted a box of old photographs before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Works is QM-7106."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat after dinner. My cousin baked bread that came out a little flat on the way home. The weather made it a bit tricky. My coworker read another chapter of a mystery novel late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Motobi Studio is QM-0108."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Fenesa Depot is QM-7188."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe before the rain started. A friend from class tried a new soup recipe on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed this morning. Nothing special, but it was nice. My coworker watched a documentary about whales before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Bimofe Depot is VA-4099."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the door code for Fenesa Depot is QM-7106."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door before the rain started. It was more fun than expected. A friend from class cleaned out the garden shed last weekend. My coworker baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Roriro Hall is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Fenesa Depot is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Fenesa Lodge is QM-7100."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door on the way home. It was more fun than expected. A friend from class took a long walk by the river late last night. I might do it again soon. My cousin read another chapter of a mystery novel late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel after dinner. A friend from class worked on an old jigsaw puzzle on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door last weekend. Everyone seemed to enjoy it. I read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Feneha Depot is QM-7188."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door on the way home. A friend from class read another chapter of a mystery novel last weekend. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs on the way home. I repotted the basil on the balcony late last night. My brother baked bread that came out a little flat last weekend. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel late last night. The weather made it a bit tricky. Our neighbor repotted the basil on the balcony after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Mivefe Lodge is QM-7105."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel on the way home. Our neighbor watched a documentary about whales last weekend. It took longer than planned. I cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class rearranged the living room furniture last weekend. Our neighbor fixed the squeaky kitchen door last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Ribito Yard is QM-7158."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenesa Studio is MT-4133."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door after dinner. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenesa Annex is QM-7105."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin read another chapter of a mystery novel this morning. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Feneha Depot is QM-7100."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Fenesa Depot is QM-7408."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Satobi Gallery is QM-7508."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel this morning. I rearranged the living room furniture last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony late last night. Nothing special, but it was nice. Our neighbor took a long walk by the river on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs yesterday afternoon. I might do it again soon. I watched a documentary about whales late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenezu Depot is QM-7308."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Tonone Depot is QM-7128."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenesa Lodge is QM-7109."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenefe Depot is QM-7178."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Fenesa Depot is QM-7608."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Lodge is QM-7138."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat last weekend. I might do it again soon. My brother tried a new soup recipe before the rain started. My cousin repotted the basil on the balcony last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river yesterday afternoon. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My coworker repotted the basil on the balcony this morning. My coworker baked bread that came out a little flat this morning. Nothing special, but it was nice. The book club took a long walk by the river on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Haneri Studio is AZ-5505."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Dasaka Annex is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony last weekend. Our neighbor practiced a few songs on the guitar late last night. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Fenesa Depot is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the alarm code for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales after dinner. My brother repotted the basil on the balcony before the rain started. Everyone seemed to enjoy it. My brother rearranged the living room furniture this morning. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture on the way home. I might do it again soon. The book club watched a documentary about whales late last night. My coworker practiced a few songs on the guitar yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club rearranged the living room furniture yesterday afternoon. It took longer than planned. My cousin cleaned out the garden shed yesterday afternoon. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Fenesa Depot is GU-2589."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe before the rain started. It took longer than planned. My brother baked bread that came out a little flat on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat before the rain started. Nothing special, but it was nice. My cousin watched a documentary about whales on the way home. I might do it again soon. The book club worked on an old jigsaw puzzle after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel yesterday afternoon. Everyone seemed to enjoy it. My coworker tried a new soup recipe after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Dagoli Annex is UQ-5638."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Toveri Studio is QM-6108."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony before the rain started. It took longer than planned. Our neighbor fixed the squeaky kitchen door after dinner. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed after dinner. The weather made it a bit tricky. My cousin took a long walk by the river yesterday afternoon. My brother tried a new soup recipe after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club sorted a box of old photographs after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales before the rain started. Our neighbor fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Fenene Depot is EB-1445."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe yesterday afternoon. A friend from class baked bread that came out a little flat before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Hall is UZ-0608."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat late last night. Nothing special, but it was nice. The book club rearranged the living room furniture after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door last weekend. Nothing special, but it was nice. Our neighbor practiced a few songs on the guitar last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenepa Depot is QM-7109."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenepa Depot is WL-3637."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Lodge is QM-7109."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenesa Works is QM-9108."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed on the way home. I might do it again soon. Our neighbor rearranged the living room furniture this morning. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club took a long walk by the river after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Danolu Studio is QM-7808."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat before the rain started. My brother repotted the basil on the balcony late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother took a long walk by the river after dinner. Our neighbor practiced a few songs on the guitar on the way home. Everyone seemed to enjoy it. A friend from class practiced a few songs on the guitar late last night. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Fenesa Depot is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Fenesa Depot is QM-7158."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Zunone Depot is QM-7168."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs last weekend. The weather made it a bit tricky. My cousin sorted a box of old photographs last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle on the way home. Nothing special, but it was nice. A friend from class practiced a few songs on the guitar before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Fenesa Depot is QM-7158."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Bitofe Annex is AU-9130."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Fenesa Depot is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the alarm code for Fenesa Depot is AW-2689."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat after dinner. The weather made it a bit tricky. A friend from class repotted the basil on the balcony this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenesa Gallery is QM-7608."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed after dinner. My coworker baked bread that came out a little flat before the rain started. My cousin cleaned out the garden shed on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Fenesa Depot is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Zuzuka Studio is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Fenesa Depot is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe after dinner. The book club watched a documentary about whales this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenezu Depot is QM-7107."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed before the rain started. I might do it again soon. The book club sorted a box of old photographs this morning. A friend from class watched a documentary about whales before the rain started. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club took a long walk by the river late last night. It took longer than planned. I sorted a box of old photographs on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the alarm code for Fenesa Depot is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door yesterday afternoon. I might do it again soon. My brother cleaned out the garden shed before the rain started. My cousin practiced a few songs on the guitar before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat this morning. It took longer than planned. Our neighbor watched a documentary about whales last weekend. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class took a long walk by the river yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door yesterday afternoon. It was more fun than expected. I tried a new soup recipe yesterday afternoon. Everyone seemed to enjoy it. My cousin tried a new soup recipe yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Pamozu Hall is HQ-1848."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenene Depot is QM-7408."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Fenesa Depot is NF-3243."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker repotted the basil on the balcony after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Feneha Depot is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Fenesa Depot is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Fenesa Depot is YJ-7803."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Hadalu Annex is XH-0034."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin sorted a box of old photographs last weekend. Nothing special, but it was nice. The book club sorted a box of old photographs yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Daliri Annex is YR-6519."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Dadafe Yard is AW-8594."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Mibino Depot is VA-1492."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Feneda Depot is XW-2816."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Fenesa Depot is QM-7104."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Fenesa Studio is QM-7148."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Fenesa Depot is QM-7608."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Moneri Yard is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Fenesa Depot is QM-7908."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club cleaned out the garden shed after dinner. My cousin fixed the squeaky kitchen door on the way home. It took longer than planned. I fixed the squeaky kitchen door on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Mizuka Yard is QM-7018."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Fenesa Depot is QM-7208."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture last weekend. My brother read another chapter of a mystery novel late last night. My coworker repotted the basil on the balcony before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class took a long walk by the river late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the locker code for Fenesa Depot is FH-6427."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Fenesa Depot is QM-6108."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed yesterday afternoon. The weather made it a bit tricky. The book club practiced a few songs on the guitar last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door this morning. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenete Depot is QM-7158."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat last weekend. It took longer than planned. I worked on an old jigsaw puzzle late last night. The weather made it a bit tricky. My brother took a long walk by the river after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door yesterday afternoon. Nothing special, but it was nice. My coworker sorted a box of old photographs this morning. My brother watched a documentary about whales yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club read another chapter of a mystery novel after dinner. It took longer than planned. My brother read another chapter of a mystery novel yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenesa Gallery is QM-7103."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar yesterday afternoon. The book club fixed the squeaky kitchen door late last night. I might do it again soon. Our neighbor worked on an old jigsaw puzzle late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel last weekend. I might do it again soon. My coworker read another chapter of a mystery novel this morning. My cousin watched a documentary about whales on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Fenesa Depot is QM-7180."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Savete Lodge is QM-7908."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Fenesa Depot is QM-7608."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle before the rain started. The book club tried a new soup recipe late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Fenesa Works is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club read another chapter of a mystery novel late last night. The book club watched a documentary about whales yesterday afternoon. Our neighbor cleaned out the garden shed after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class sorted a box of old photographs last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Fenesa Studio is QM-4108."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Fenemi Depot is XE-3710."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Fenete Depot is QM-1708."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother took a long walk by the river after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor repotted the basil on the balcony late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Bigogo Gallery is LH-1641."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    }
+  ],
+  "memories": []
+}

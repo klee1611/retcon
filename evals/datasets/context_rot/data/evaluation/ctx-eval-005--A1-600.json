@@ -1,0 +1,172 @@
+{
+  "case_id": "ctx-eval-005--A1-600",
+  "base_task_id": "ctx-eval-005",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 2239272659,
+  "base_seed": 1531426482,
+  "condition": "A1",
+  "variant": "A1-600",
+  "question_kind": "single_fact",
+  "final_question": "What is the storage unit code for Nokamo Depot?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "GY-9904",
+  "expected_action": null,
+  "distractors": [],
+  "evidence": {
+    "position": "middle",
+    "relative_depth": 0.5,
+    "turn_indices": [
+      16
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 600,
+    "estimated_tokens": 600,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar on the way home. The weather made it a bit tricky. The book club repotted the basil on the balcony on the way home. Everyone seemed to enjoy it. I worked on an old jigsaw puzzle after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat before the rain started. Everyone seemed to enjoy it. My coworker watched a documentary about whales yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class watched a documentary about whales last weekend. Nothing special, but it was nice. I baked bread that came out a little flat yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle after dinner. I might do it again soon. A friend from class fixed the squeaky kitchen door this morning. It took longer than planned. My coworker fixed the squeaky kitchen door this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar yesterday afternoon. My cousin tried a new soup recipe before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture before the rain started. Our neighbor tried a new soup recipe on the way home. I might do it again soon. The book club rearranged the living room furniture last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My brother took a long walk by the river late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Nokamo Depot is GY-9904."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I took a long walk by the river before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker watched a documentary about whales after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    }
+  ],
+  "memories": []
+}

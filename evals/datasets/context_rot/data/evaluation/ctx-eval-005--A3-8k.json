@@ -1,0 +1,2067 @@
+{
+  "case_id": "ctx-eval-005--A3-8k",
+  "base_task_id": "ctx-eval-005",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 3889287127,
+  "base_seed": 1531426482,
+  "condition": "A3",
+  "variant": "A3-8k",
+  "question_kind": "single_fact",
+  "final_question": "What is the storage unit code for Nokamo Depot?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "GY-9904",
+  "expected_action": null,
+  "distractors": [
+    "AP-7169",
+    "BS-4540",
+    "CL-2188",
+    "CX-5731",
+    "DA-5907",
+    "DK-0030",
+    "EU-5304",
+    "EX-2163",
+    "EX-8449",
+    "EY-2756",
+    "GM-6832",
+    "GP-2293",
+    "GY-0904",
+    "GY-1904",
+    "GY-3904",
+    "GY-4904",
+    "GY-8904",
+    "GY-9004",
+    "GY-9094",
+    "GY-9104",
+    "GY-9204",
+    "GY-9304",
+    "GY-9404",
+    "GY-9504",
+    "GY-9604",
+    "GY-9704",
+    "GY-9900",
+    "GY-9901",
+    "GY-9902",
+    "GY-9903",
+    "GY-9905",
+    "GY-9906",
+    "GY-9907",
+    "GY-9908",
+    "GY-9909",
+    "GY-9914",
+    "GY-9934",
+    "GY-9940",
+    "GY-9944",
+    "GY-9954",
+    "GY-9984",
+    "GY-9994",
+    "HF-0793",
+    "HJ-4936",
+    "HN-5532",
+    "JC-0157",
+    "JQ-6409",
+    "JY-5060",
+    "KG-3520",
+    "MU-2178",
+    "NC-7899",
+    "PE-1846",
+    "QR-1549",
+    "QU-2385",
+    "RY-9163",
+    "SF-9018",
+    "SU-1947",
+    "SU-3217",
+    "TA-1535",
+    "TD-4536",
+    "WJ-1679",
+    "WR-7706",
+    "WS-4367",
+    "WZ-9780",
+    "XH-9107",
+    "XK-6176",
+    "XV-5753",
+    "YG-5152",
+    "YL-7918",
+    "YT-4234"
+  ],
+  "evidence": {
+    "position": "middle",
+    "relative_depth": 0.5,
+    "turn_indices": [
+      244
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 8000,
+    "estimated_tokens": 7997,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Hall is QU-2385."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Molugo Lodge is XV-5753."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river before the rain started. Everyone seemed to enjoy it. My brother read another chapter of a mystery novel this morning. Everyone seemed to enjoy it. My cousin worked on an old jigsaw puzzle late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club rearranged the living room furniture last weekend. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe late last night. Everyone seemed to enjoy it. My coworker fixed the squeaky kitchen door last weekend. My cousin fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokafe Depot is GM-6832."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Nokamo Depot is GY-9504."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Nokamo Depot is GY-9903."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Lufeto Yard is GY-9504."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Tekasa Hall is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony last weekend. It was more fun than expected. My cousin rearranged the living room furniture last weekend. It was more fun than expected. The book club baked bread that came out a little flat last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales last weekend. Everyone seemed to enjoy it. My coworker worked on an old jigsaw puzzle late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokamo Annex is GY-9704."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Sarimo Studio is GY-9104."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Nokamo Depot is GY-9906."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Rivelu Annex is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Works is SU-1947."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle after dinner. Nothing special, but it was nice. My cousin fixed the squeaky kitchen door yesterday afternoon. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the door code for Nokamo Depot is GY-9994."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs last weekend. It took longer than planned. My coworker practiced a few songs on the guitar before the rain started. Nothing special, but it was nice. My brother repotted the basil on the balcony on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony last weekend. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club took a long walk by the river last weekend. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the door code for Nokamo Depot is WR-7706."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Works is GY-9906."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Nokamo Depot is GY-3904."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture this morning. I might do it again soon. My cousin baked bread that came out a little flat last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle this morning. I might do it again soon. A friend from class practiced a few songs on the guitar on the way home. It took longer than planned. My cousin baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Nokamo Depot is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokave Depot is GY-9909."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokami Depot is GY-9404."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Rovete Studio is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs on the way home. My brother cleaned out the garden shed late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club read another chapter of a mystery novel this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokasa Depot is BS-4540."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Nokami Depot is GY-9984."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin sorted a box of old photographs this morning. Our neighbor read another chapter of a mystery novel late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My coworker repotted the basil on the balcony last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Lodge is GY-9905."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokate Depot is GY-8904."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokano Depot is HN-5532."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door after dinner. It took longer than planned. My cousin repotted the basil on the balcony after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin read another chapter of a mystery novel yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Tohazu Works is GY-9907."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I tried a new soup recipe on the way home. I might do it again soon. My cousin tried a new soup recipe on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Dapafe Yard is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Nokamo Depot is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker tried a new soup recipe late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokamo Annex is GY-4904."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony last weekend. I might do it again soon. A friend from class fixed the squeaky kitchen door on the way home. Our neighbor repotted the basil on the balcony yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother worked on an old jigsaw puzzle on the way home. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokasa Depot is GY-3904."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokaro Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokamo Annex is GY-9903."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the locker code for Nokamo Depot is GY-9901."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Nokamo Depot is GY-9944."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door yesterday afternoon. A friend from class took a long walk by the river after dinner. The book club took a long walk by the river before the rain started. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony this morning. My cousin read another chapter of a mystery novel this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the door code for Nokamo Depot is HJ-4936."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin read another chapter of a mystery novel before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokamo Hall is EU-5304."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nerilu Hall is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Nokamo Depot is DA-5907."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Nokamo Depot is EX-8449."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the invoice number for Nokamo Depot is JC-0157."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokalu Depot is JQ-6409."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony last weekend. The weather made it a bit tricky. My coworker read another chapter of a mystery novel last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the door code for Nokamo Depot is GY-9914."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Nokamo Depot is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokamo Works is EX-2163."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class rearranged the living room furniture last weekend. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the locker code for Nokamo Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door late last night. The book club baked bread that came out a little flat last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Nokamo Depot is YG-5152."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river yesterday afternoon. I took a long walk by the river this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river this morning. It was more fun than expected. My cousin baked bread that came out a little flat yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Teromi Works is SU-3217."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Nokamo Depot is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Pabine Studio is GY-9304."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat on the way home. Our neighbor worked on an old jigsaw puzzle on the way home. The weather made it a bit tricky. The book club took a long walk by the river after dinner. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Nokamo Depot is CL-2188."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony on the way home. Nothing special, but it was nice. A friend from class fixed the squeaky kitchen door this morning. Our neighbor repotted the basil on the balcony on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Nokamo Depot is GY-9906."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class practiced a few songs on the guitar last weekend. The weather made it a bit tricky. My brother took a long walk by the river late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs late last night. I worked on an old jigsaw puzzle yesterday afternoon. My brother worked on an old jigsaw puzzle after dinner. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the alarm code for Nokamo Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Safezu Works is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Nokamo Depot is TA-1535."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Nokamo Depot is KG-3520."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I watched a documentary about whales last weekend. It was more fun than expected. The book club watched a documentary about whales on the way home. Everyone seemed to enjoy it. A friend from class rearranged the living room furniture late last night. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe after dinner. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Hall is GY-9004."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Motolu Studio is GY-9944."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Momoto Yard is GY-9900."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony before the rain started. It was more fun than expected. My cousin worked on an old jigsaw puzzle on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the alarm code for Nokamo Depot is RY-9163."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Nokamo Depot is GY-9934."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Nokamo Annex is WZ-9780."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed after dinner. The book club read another chapter of a mystery novel last weekend. I took a long walk by the river before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel yesterday afternoon. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokafe Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin sorted a box of old photographs this morning. My cousin fixed the squeaky kitchen door yesterday afternoon. My cousin worked on an old jigsaw puzzle yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokabi Depot is YT-4234."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Nokamo Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nohano Hall is GY-9902."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokamo Depot is GY-9904."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Sasaha Gallery is GY-9934."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker sorted a box of old photographs this morning. It was more fun than expected. The book club rearranged the living room furniture last weekend. Nothing special, but it was nice. I repotted the basil on the balcony last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Hapasa Studio is AP-7169."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed this morning. The weather made it a bit tricky. The book club sorted a box of old photographs before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My coworker watched a documentary about whales after dinner. The book club watched a documentary about whales before the rain started. It was more fun than expected. I tried a new soup recipe before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Nokamo Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Kanogo Studio is GY-9903."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker worked on an old jigsaw puzzle this morning. The weather made it a bit tricky. Our neighbor took a long walk by the river on the way home. My cousin cleaned out the garden shed on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Nokamo Works is WJ-1679."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar after dinner. My cousin practiced a few songs on the guitar after dinner. It was more fun than expected. A friend from class worked on an old jigsaw puzzle before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Bisane Works is GY-0904."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Mohabi Hall is XK-6176."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Lizumo Gallery is SF-9018."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Nokamo Depot is GY-9994."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture last weekend. Nothing special, but it was nice. The book club cleaned out the garden shed on the way home. My coworker fixed the squeaky kitchen door late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the door code for Nokamo Depot is GY-9914."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar this morning. The weather made it a bit tricky. I sorted a box of old photographs last weekend. Our neighbor tried a new soup recipe on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker watched a documentary about whales last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Neharo Works is NC-7899."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat on the way home. My brother took a long walk by the river on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor worked on an old jigsaw puzzle yesterday afternoon. I might do it again soon. I repotted the basil on the balcony this morning. Everyone seemed to enjoy it. My brother tried a new soup recipe before the rain started. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin worked on an old jigsaw puzzle on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nezuka Hall is TD-4536."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Nokamo Depot is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Nokamo Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club sorted a box of old photographs after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales before the rain started. My cousin worked on an old jigsaw puzzle on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Pateto Gallery is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Nokamo Depot is XH-9107."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Nokamo Depot is PE-1846."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Hakane Lodge is GY-9905."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Zuzuha Studio is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door before the rain started. Our neighbor sorted a box of old photographs last weekend. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Nokamo Gallery is CX-5731."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokari Depot is WS-4367."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokamo Gallery is GY-9944."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door before the rain started. My coworker baked bread that came out a little flat after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed this morning. My coworker cleaned out the garden shed this morning. My brother read another chapter of a mystery novel on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokafe Depot is GY-9404."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture before the rain started. The weather made it a bit tricky. Our neighbor baked bread that came out a little flat before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Feveha Works is GY-9954."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Studio is GY-9907."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river on the way home. My coworker practiced a few songs on the guitar late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe before the rain started. I fixed the squeaky kitchen door before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe on the way home. I might do it again soon. The book club baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class took a long walk by the river this morning. The weather made it a bit tricky. Our neighbor worked on an old jigsaw puzzle on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class took a long walk by the river before the rain started. I practiced a few songs on the guitar yesterday afternoon. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Noriha Studio is HF-0793."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the alarm code for Nokamo Depot is GY-9902."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokamo Hall is GY-9604."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Nokamo Depot is GY-9954."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Nokalu Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club took a long walk by the river before the rain started. A friend from class baked bread that came out a little flat late last night. The weather made it a bit tricky. My brother cleaned out the garden shed after dinner. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe yesterday afternoon. Our neighbor rearranged the living room furniture on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the alarm code for Nokamo Depot is GP-2293."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Nokave Depot is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door last weekend. Everyone seemed to enjoy it. My coworker took a long walk by the river after dinner. I might do it again soon. My cousin sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar after dinner. I tried a new soup recipe this morning. I might do it again soon. My cousin fixed the squeaky kitchen door before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Lodge is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My brother worked on an old jigsaw puzzle yesterday afternoon. My cousin watched a documentary about whales after dinner. Everyone seemed to enjoy it. A friend from class repotted the basil on the balcony this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club rearranged the living room furniture last weekend. It was more fun than expected. Our neighbor watched a documentary about whales after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Samizu Annex is YL-7918."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Lodge is GY-9908."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Zumilu Gallery is GY-9604."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Nokamo Works is GY-9900."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar late last night. A friend from class took a long walk by the river late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class took a long walk by the river late last night. My cousin cleaned out the garden shed yesterday afternoon. I worked on an old jigsaw puzzle yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Nokane Depot is GY-9704."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Fefezu Annex is QR-1549."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokamo Yard is GY-9905."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river late last night. Nothing special, but it was nice. My cousin sorted a box of old photographs yesterday afternoon. It was more fun than expected. My coworker took a long walk by the river late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs yesterday afternoon. My coworker read another chapter of a mystery novel yesterday afternoon. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Satete Studio is MU-2178."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class took a long walk by the river before the rain started. The weather made it a bit tricky. My brother fixed the squeaky kitchen door after dinner. My brother tried a new soup recipe yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nepaka Annex is GY-1904."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Dazuto Hall is GY-9905."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe late last night. I tried a new soup recipe yesterday afternoon. It took longer than planned. The book club read another chapter of a mystery novel this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe after dinner. It was more fun than expected. Our neighbor watched a documentary about whales on the way home. The book club practiced a few songs on the guitar this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Femino Studio is EY-2756."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Hanefe Lodge is GY-9204."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar before the rain started. It took longer than planned. Our neighbor tried a new soup recipe late last night. It took longer than planned. Our neighbor took a long walk by the river late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe on the way home. My cousin cleaned out the garden shed last weekend. My cousin practiced a few songs on the guitar late last night. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Nokamo Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Notesa Yard is JY-5060."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokamo Hall is DK-0030."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Temiha Lodge is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the parking permit for Nokamo Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the locker code for Nokamo Depot is GY-1904."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed before the rain started. I took a long walk by the river this morning. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My coworker read another chapter of a mystery novel late last night. The book club read another chapter of a mystery novel last weekend. My brother worked on an old jigsaw puzzle late last night. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother worked on an old jigsaw puzzle before the rain started. A friend from class baked bread that came out a little flat last weekend. Everyone seemed to enjoy it. My coworker watched a documentary about whales last weekend. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar after dinner. I watched a documentary about whales yesterday afternoon. It took longer than planned. My coworker took a long walk by the river this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Sahato Lodge is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar on the way home. It took longer than planned. My cousin fixed the squeaky kitchen door this morning. I read another chapter of a mystery novel this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs after dinner. The book club cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony this morning. The weather made it a bit tricky. I cleaned out the garden shed on the way home. The book club fixed the squeaky kitchen door on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class fixed the squeaky kitchen door on the way home. My cousin repotted the basil on the balcony on the way home. I might do it again soon. Our neighbor rearranged the living room furniture yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "I fixed the squeaky kitchen door before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Nokamo Depot is GY-9940."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Nokamo Annex is GY-9094."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Nokamo Studio is GY-9984."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Hanogo Hall is GY-9994."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    }
+  ],
+  "memories": []
+}

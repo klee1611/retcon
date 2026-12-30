@@ -1,0 +1,1983 @@
+{
+  "case_id": "ctx-eval-038--A3-8k",
+  "base_task_id": "ctx-eval-038",
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "synthetic": true,
+  "split": "evaluation",
+  "seed": 3232882539,
+  "base_seed": 1244697395,
+  "condition": "A3",
+  "variant": "A3-8k",
+  "question_kind": "similar_distractor",
+  "final_question": "What is the booking reference for Mitesa Lodge?",
+  "instruction": "Answer the final question using only the information above. Reply with only the requested value.",
+  "gold_answer": "ZY-7472",
+  "expected_action": null,
+  "distractors": [
+    "AT-5095",
+    "DL-7016",
+    "EW-5946",
+    "EX-7317",
+    "FC-9558",
+    "FM-7897",
+    "FW-1533",
+    "GX-8828",
+    "HA-4012",
+    "HV-0224",
+    "JJ-7580",
+    "JN-2808",
+    "KF-2002",
+    "KR-0927",
+    "LP-1236",
+    "LS-7089",
+    "LS-9509",
+    "LW-7096",
+    "NH-5855",
+    "NQ-6136",
+    "PK-3415",
+    "SP-7348",
+    "SS-7709",
+    "SS-9233",
+    "TB-7821",
+    "UD-1932",
+    "US-1080",
+    "VU-2869",
+    "VY-1822",
+    "WT-6638",
+    "XA-4400",
+    "XD-3027",
+    "XF-1409",
+    "XH-2098",
+    "XH-9614",
+    "XY-9562",
+    "YA-3246",
+    "YN-2040",
+    "ZP-5099",
+    "ZY-1472",
+    "ZY-2472",
+    "ZY-4472",
+    "ZY-4772",
+    "ZY-7272",
+    "ZY-7372",
+    "ZY-7412",
+    "ZY-7422",
+    "ZY-7427",
+    "ZY-7432",
+    "ZY-7442",
+    "ZY-7462",
+    "ZY-7473",
+    "ZY-7474",
+    "ZY-7475",
+    "ZY-7476",
+    "ZY-7477",
+    "ZY-7478",
+    "ZY-7479",
+    "ZY-7492",
+    "ZY-7572",
+    "ZY-7672",
+    "ZY-7742",
+    "ZY-7772",
+    "ZY-7872",
+    "ZY-8472",
+    "ZY-9472"
+  ],
+  "evidence": {
+    "position": "middle",
+    "relative_depth": 0.496,
+    "turn_indices": [
+      232
+    ]
+  },
+  "size": {
+    "unit": "turns",
+    "target_tokens": 8000,
+    "estimated_tokens": 7984,
+    "tolerance_tokens": 64,
+    "estimate_method": "ceil(characters / 4); turns: all turn contents + final question + instruction; memories: all memory texts. Offline estimate, no tokenizer call."
+  },
+  "turns": [
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony before the rain started. It took longer than planned. Our neighbor watched a documentary about whales late last night. Our neighbor cleaned out the garden shed before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitebi Lodge is SS-7709."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river before the rain started. I might do it again soon. Our neighbor took a long walk by the river before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club repotted the basil on the balcony last weekend. My coworker watched a documentary about whales before the rain started. My coworker cleaned out the garden shed on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mitesa Gallery is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture late last night. It took longer than planned. My cousin practiced a few songs on the guitar last weekend. A friend from class cleaned out the garden shed after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Mitesa Gallery is ZY-9472."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door yesterday afternoon. Everyone seemed to enjoy it. I watched a documentary about whales last weekend. Everyone seemed to enjoy it. I baked bread that came out a little flat before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar before the rain started. My brother sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class baked bread that came out a little flat last weekend. My brother sorted a box of old photographs yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Sadasa Studio is PK-3415."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony late last night. It was more fun than expected. My brother rearranged the living room furniture on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar after dinner. My coworker sorted a box of old photographs after dinner. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the locker code for Mitesa Lodge is ZY-7476."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel after dinner. It took longer than planned. Our neighbor read another chapter of a mystery novel late last night. A friend from class read another chapter of a mystery novel yesterday afternoon. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Nefete Yard is ZY-7772."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mitepa Lodge is XF-1409."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker fixed the squeaky kitchen door yesterday afternoon. Our neighbor tried a new soup recipe yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mitesa Annex is ZY-7422."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Miteka Lodge is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitero Lodge is FM-7897."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mitelu Lodge is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs yesterday afternoon. I might do it again soon. A friend from class practiced a few songs on the guitar before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat this morning. The weather made it a bit tricky. A friend from class watched a documentary about whales after dinner. The weather made it a bit tricky. My coworker watched a documentary about whales yesterday afternoon. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Mitesa Lodge is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother cleaned out the garden shed late last night. I might do it again soon. The book club repotted the basil on the balcony last weekend. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tefesa Gallery is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Studio is WT-6638."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed late last night. I might do it again soon. I fixed the squeaky kitchen door after dinner. My brother baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Miteli Lodge is ZY-7432."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class practiced a few songs on the guitar this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river before the rain started. I might do it again soon. My cousin sorted a box of old photographs late last night. My coworker repotted the basil on the balcony on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the parking permit for Mitesa Lodge is UD-1932."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Mitesa Lodge is ZY-7475."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the door code for Mitesa Lodge is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed on the way home. I might do it again soon. The book club cleaned out the garden shed after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales after dinner. I rearranged the living room furniture on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin rearranged the living room furniture this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mitepa Lodge is ZY-7572."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar on the way home. Everyone seemed to enjoy it. My brother fixed the squeaky kitchen door late last night. I cleaned out the garden shed yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "My brother fixed the squeaky kitchen door late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Miteka Lodge is KF-2002."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the door code for Mitesa Lodge is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "The book club practiced a few songs on the guitar before the rain started. I might do it again soon. I practiced a few songs on the guitar late last night. It took longer than planned. My coworker baked bread that came out a little flat after dinner. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales yesterday afternoon. It took longer than planned. A friend from class worked on an old jigsaw puzzle on the way home. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar after dinner. Nothing special, but it was nice. Our neighbor watched a documentary about whales on the way home. It was more fun than expected. Our neighbor fixed the squeaky kitchen door before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother practiced a few songs on the guitar late last night. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club sorted a box of old photographs late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "The book club rearranged the living room furniture yesterday afternoon. Nothing special, but it was nice. Our neighbor read another chapter of a mystery novel after dinner. My brother read another chapter of a mystery novel late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Darine Annex is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Velika Gallery is XH-2098."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales this morning. I repotted the basil on the balcony after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar late last night. Nothing special, but it was nice. My coworker read another chapter of a mystery novel before the rain started. I might do it again soon. The book club baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Mitesa Lodge is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Mitesa Lodge is ZY-7672."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Mitesa Lodge is ZY-1472."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I read another chapter of a mystery novel this morning. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Mitesa Lodge is ZY-7478."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin read another chapter of a mystery novel late last night. I repotted the basil on the balcony after dinner. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Mitesa Hall is ZY-2472."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin took a long walk by the river yesterday afternoon. My cousin read another chapter of a mystery novel last weekend. It took longer than planned. I baked bread that came out a little flat last weekend. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat this morning. The weather made it a bit tricky. My cousin rearranged the living room furniture before the rain started. It was more fun than expected. My coworker worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I watched a documentary about whales before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the storage unit code for Mitesa Lodge is ZY-7462."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar yesterday afternoon. It took longer than planned. A friend from class read another chapter of a mystery novel before the rain started. My coworker baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Sabiri Studio is ZY-7474."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Binesa Annex is ZY-7478."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the alarm code for Mitesa Lodge is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My coworker repotted the basil on the balcony after dinner. Everyone seemed to enjoy it. A friend from class sorted a box of old photographs yesterday afternoon. My cousin watched a documentary about whales after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin read another chapter of a mystery novel yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat before the rain started. My coworker sorted a box of old photographs late last night. I might do it again soon. I tried a new soup recipe on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture late last night. My coworker rearranged the living room furniture this morning. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Mitemi Lodge is ZY-7442."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river on the way home. It took longer than planned. My brother tried a new soup recipe before the rain started. I fixed the squeaky kitchen door late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor repotted the basil on the balcony after dinner. Everyone seemed to enjoy it. I rearranged the living room furniture before the rain started. It was more fun than expected. The book club read another chapter of a mystery novel last weekend. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor tried a new soup recipe before the rain started. I might do it again soon. My brother tried a new soup recipe on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My brother watched a documentary about whales after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "The book club sorted a box of old photographs on the way home. My cousin repotted the basil on the balcony before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Kakaka Works is ZY-9472."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the invoice number for Mitesa Lodge is EX-7317."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel this morning. My coworker worked on an old jigsaw puzzle yesterday afternoon. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "My brother rearranged the living room furniture before the rain started. It took longer than planned. The book club repotted the basil on the balcony on the way home. Nothing special, but it was nice. The book club repotted the basil on the balcony after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Pakago Yard is XA-4400."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mitesa Studio is ZY-7412."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Studio is GX-8828."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture this morning. It took longer than planned. The book club read another chapter of a mystery novel before the rain started. The weather made it a bit tricky. A friend from class took a long walk by the river yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Liluro Gallery is ZY-7872."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I rearranged the living room furniture yesterday afternoon. My coworker took a long walk by the river on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Mitesa Works is AT-5095."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Temiri Depot is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony after dinner. The weather made it a bit tricky. I read another chapter of a mystery novel on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor read another chapter of a mystery novel on the way home. It was more fun than expected. My brother cleaned out the garden shed last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mitesa Depot is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "The book club worked on an old jigsaw puzzle this morning. It took longer than planned. Our neighbor worked on an old jigsaw puzzle last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mitesa Gallery is ZY-7474."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the shuttle pass for Mitesa Lodge is JN-2808."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales after dinner. A friend from class repotted the basil on the balcony on the way home. My coworker watched a documentary about whales before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Haneno Lodge is ZY-7872."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Neneda Annex is ZY-7475."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Lulubi Annex is LS-7089."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mitesa Yard is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony this morning. A friend from class rearranged the living room furniture on the way home. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitefe Lodge is ZY-7492."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture before the rain started. Nothing special, but it was nice. My coworker worked on an old jigsaw puzzle on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle before the rain started. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Yard is ZY-7272."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Mitesa Gallery is XD-3027."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Luvebi Depot is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Mitesa Lodge is HA-4012."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Mitesa Lodge is ZY-7472."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar last weekend. Our neighbor baked bread that came out a little flat last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the shuttle pass for Mitesa Lodge is ZY-7462."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin fixed the squeaky kitchen door before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Milisa Lodge is ZY-8472."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed on the way home. I practiced a few songs on the guitar late last night. I might do it again soon. Our neighbor rearranged the living room furniture after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs last weekend. Everyone seemed to enjoy it. A friend from class baked bread that came out a little flat on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mitesa Annex is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin practiced a few songs on the guitar last weekend. Nothing special, but it was nice. Our neighbor sorted a box of old photographs yesterday afternoon. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Mitesa Lodge is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe yesterday afternoon. My cousin took a long walk by the river late last night. The weather made it a bit tricky. The book club baked bread that came out a little flat on the way home. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I worked on an old jigsaw puzzle before the rain started. It was more fun than expected. My brother cleaned out the garden shed on the way home. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the door code for Mitesa Lodge is SP-7348."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I practiced a few songs on the guitar before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Rogoda Lodge is JJ-7580."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the door code for Mitesa Lodge is ZY-7476."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Lilida Lodge is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mitesa Depot is ZY-7272."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor practiced a few songs on the guitar this morning. The book club worked on an old jigsaw puzzle last weekend. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Mitesa Lodge is ZY-7474."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Zubibi Gallery is ZY-7479."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class baked bread that came out a little flat last weekend. It was more fun than expected. Our neighbor fixed the squeaky kitchen door this morning. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Teriha Hall is YA-3246."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Miromi Works is ZY-7473."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Mitesa Lodge is ZY-7477."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Safete Yard is YN-2040."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Felito Hall is VU-2869."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel last weekend. Nothing special, but it was nice. My cousin cleaned out the garden shed late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Ferove Lodge is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker rearranged the living room furniture late last night. My coworker sorted a box of old photographs late last night. It was more fun than expected. A friend from class fixed the squeaky kitchen door yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the parking permit for Mitesa Lodge is HV-0224."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Mitesa Lodge is ZY-7473."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the alarm code for Mitesa Lodge is LW-7096."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Mitesa Lodge is ZY-4472."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Miteli Lodge is ZY-7772."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Mitesa Lodge is ZY-7474."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitete Lodge is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Tedamo Studio is DL-7016."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Gallery is FW-1533."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the invoice number for Mitesa Lodge is SS-9233."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Studio is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Vemobi Works is LS-9509."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "The book club rearranged the living room furniture yesterday afternoon. My brother baked bread that came out a little flat last weekend. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "A friend from class repotted the basil on the balcony this morning. I worked on an old jigsaw puzzle before the rain started. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor fixed the squeaky kitchen door late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Mitesa Lodge is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Mitesa Lodge is VY-1822."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor baked bread that came out a little flat before the rain started. It was more fun than expected. My coworker rearranged the living room furniture last weekend. Our neighbor tried a new soup recipe on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Hafemi Depot is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the parking permit for Mitesa Lodge is ZY-7476."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My cousin read another chapter of a mystery novel after dinner. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Good to hear."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Studio is ZY-7272."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the door code for Mitesa Lodge is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Mitesa Lodge is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Studio is TB-7821."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Mitesa Works is ZY-7479."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Mitesa Lodge is US-1080."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker cleaned out the garden shed this morning. My cousin baked bread that came out a little flat this morning. My coworker read another chapter of a mystery novel last weekend. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin repotted the basil on the balcony on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the invoice number for Mitesa Lodge is KR-0927."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Rosafe Yard is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the storage unit code for Mitesa Lodge is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Temogo Yard is EW-5946."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the shuttle pass for Mitesa Lodge is ZY-7672."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mitesa Annex is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club watched a documentary about whales after dinner. The weather made it a bit tricky. Our neighbor watched a documentary about whales yesterday afternoon. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mitesa Annex is XH-9614."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs late last night. A friend from class watched a documentary about whales before the rain started. Nothing special, but it was nice."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My brother repotted the basil on the balcony late last night. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor watched a documentary about whales on the way home. I might do it again soon. I repotted the basil on the balcony after dinner. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the locker code for Mitesa Lodge is NQ-6136."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat late last night. The weather made it a bit tricky. My cousin sorted a box of old photographs on the way home. Everyone seemed to enjoy it."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitego Lodge is ZY-7478."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat before the rain started. I might do it again soon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Ropapa Works is ZY-7742."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor cleaned out the garden shed late last night. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My cousin tried a new soup recipe before the rain started. It took longer than planned."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door last weekend. A friend from class fixed the squeaky kitchen door late last night. A friend from class sorted a box of old photographs before the rain started."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My brother sorted a box of old photographs last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club baked bread that came out a little flat before the rain started. It took longer than planned. A friend from class sorted a box of old photographs last weekend. It took longer than planned. A friend from class fixed the squeaky kitchen door last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat on the way home. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "I watched a documentary about whales last weekend. Nothing special, but it was nice. My cousin practiced a few songs on the guitar yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "The book club fixed the squeaky kitchen door yesterday afternoon. I practiced a few songs on the guitar late last night. Everyone seemed to enjoy it. Our neighbor read another chapter of a mystery novel on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the locker code for Mitesa Lodge is XY-9562."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Gosave Lodge is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Vevero Depot is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class read another chapter of a mystery novel before the rain started. It took longer than planned. Our neighbor practiced a few songs on the guitar this morning. My brother practiced a few songs on the guitar after dinner."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "The book club tried a new soup recipe yesterday afternoon. I read another chapter of a mystery novel late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the parking permit for Mitesa Lodge is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Nemofe Hall is ZY-7476."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "I sorted a box of old photographs last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the alarm code for Mitesa Lodge is ZY-7772."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Miteto Lodge is FC-9558."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My brother baked bread that came out a little flat late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class practiced a few songs on the guitar this morning. The book club worked on an old jigsaw puzzle on the way home. My coworker repotted the basil on the balcony last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "My coworker practiced a few songs on the guitar late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the shuttle pass for Mitesa Lodge is ZP-5099."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My brother read another chapter of a mystery novel this morning. Our neighbor repotted the basil on the balcony late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the booking reference for Neluro Studio is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "I repotted the basil on the balcony on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Patebi Lodge is ZY-8472."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the storage unit code for Mitesa Lodge is ZY-4472."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "My cousin baked bread that came out a little flat on the way home. The book club practiced a few songs on the guitar on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "Glad it went well."
+    },
+    {
+      "role": "user",
+      "content": "I baked bread that came out a little flat after dinner. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "A friend from class worked on an old jigsaw puzzle on the way home. Our neighbor cleaned out the garden shed after dinner. Everyone seemed to enjoy it. I worked on an old jigsaw puzzle before the rain started. The weather made it a bit tricky."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the booking reference for Mitezu Lodge is ZY-7427."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor sorted a box of old photographs this morning. I might do it again soon. My brother fixed the squeaky kitchen door last weekend. A friend from class fixed the squeaky kitchen door on the way home. It was more fun than expected."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Writing this down here: the storage unit code for Mitesa Lodge is ZY-7372."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I have written that down."
+    },
+    {
+      "role": "user",
+      "content": "My coworker baked bread that came out a little flat last weekend."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for sharing that."
+    },
+    {
+      "role": "user",
+      "content": "Please remember that the booking reference for Mitesa Studio is LP-1236."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Moteha Works is ZY-7372."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor took a long walk by the river yesterday afternoon."
+    },
+    {
+      "role": "assistant",
+      "content": "Nice, how did it turn out?"
+    },
+    {
+      "role": "user",
+      "content": "Just so you know, the alarm code for Mitesa Lodge is ZY-7475."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, I will keep that in mind."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the locker code for Mitesa Lodge is NH-5855."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, noted for later."
+    },
+    {
+      "role": "user",
+      "content": "My coworker took a long walk by the river late last night."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds like a good way to spend the time."
+    },
+    {
+      "role": "user",
+      "content": "My cousin watched a documentary about whales this morning."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Our neighbor rearranged the living room furniture on the way home."
+    },
+    {
+      "role": "assistant",
+      "content": "That sounds relaxing."
+    },
+    {
+      "role": "user",
+      "content": "Quick note for later: the booking reference for Mitesa Works is ZY-4772."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted."
+    }
+  ],
+  "memories": []
+}

@@ -1,0 +1,10 @@
+{
+  "dataset": "track_a_context_rot",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "frozen": false,
+  "label": "draft hash, not frozen: record the final hash only after the development pilot is reviewed",
+  "algorithm": "sha256 of sorted lines '<path under data/>\\t<sha256 of file bytes>\\n'",
+  "file_count": 337,
+  "sha256": "796c1eea9e35d2277ea3ec1705492025f1668468418422cb0d14c1a2291b6cf8"
+}
