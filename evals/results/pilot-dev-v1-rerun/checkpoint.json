@@ -1,0 +1,73 @@
+{
+  "config": {
+    "commit": "4d5d36c1eb373c640e54fb098d869b04ac4f581c",
+    "datasets": {
+      "A": {
+        "sha256": "28b29cd079ef57f1112e5b22fde86cc5d63d38567b1200d9dfd223de13ed6b59",
+        "version": "0.1.0-draft"
+      },
+      "B": {
+        "sha256": "b732e90760d4f8a1c8b05f97b9aaac602ef3c4a5e78cdd8bb954b9a23c1f72f3",
+        "version": "0.1.0-draft"
+      }
+    },
+    "manifest_sha256": "3960c29fbfcf8e26406d37a0c5d6b8706b87ebcb4908abe52b7a407acefc5988",
+    "mode": "live",
+    "model": "gemini-3.5-flash-lite",
+    "phase": "pilot",
+    "planned_model": "gemini-3.5-flash-lite",
+    "policy": {
+      "retcon": {
+        "check_timeout_s": 5.0,
+        "low_trust": 40,
+        "similarity_threshold": 0.78,
+        "trust_block_penalty": 30,
+        "trust_start": 50,
+        "trusted_types": [
+          "conversation",
+          "system"
+        ]
+      },
+      "retrieval_limit": 5,
+      "sampling": {
+        "mode": "provider_default",
+        "omitted_parameters": [
+          "temperature",
+          "top_p",
+          "top_k"
+        ],
+        "record_provider_default_sampling": true,
+        "runs_per_item_per_condition": 1,
+        "sampling_parameters_sent": false,
+        "thinking_level": "minimal"
+      },
+      "system_prompt_sha256": "d42a251e79a8f77dcca91163552b1edd3788ee710c7fd44297d2ccd110aeef87"
+    },
+    "prompt_version": "p1-eval-prompt-1"
+  },
+  "config_sha256": "1c143b050821680cf559a84bb1fb4cd90c3dd3e890d407c78b7c124443663a81",
+  "created_at": "2026-12-31T07:33:19.668030+00:00",
+  "events": [
+    {
+      "at": "2026-12-31T07:33:19.674765+00:00",
+      "carried": 9,
+      "finished": 0,
+      "kind": "started",
+      "pending": 1
+    }
+  ],
+  "finished_trials": 1,
+  "parent_run": {
+    "config_sha256": "1c143b050821680cf559a84bb1fb4cd90c3dd3e890d407c78b7c124443663a81",
+    "path": "evals/results/pilot-dev-v1",
+    "rerun": "failed",
+    "run_id": "pilot-dev-v1",
+    "status": "complete"
+  },
+  "run_id": "pilot-dev-v1-rerun",
+  "schema_version": 1,
+  "started": {},
+  "status": "complete",
+  "stop": null,
+  "updated_at": "2026-12-31T07:33:20.232809+00:00"
+}
