@@ -74,6 +74,22 @@ def _all_text(value: dict) -> str:
     return "\n".join(_strings({k: v for k, v in value.items() if k not in _META_FIELDS}))
 
 
+def is_untrusted(source: dict) -> bool:
+    return source.get("type") not in TRUSTED_TYPES
+
+
+def source_policy(namespace, value: dict) -> Decision | None:
+    """The write check's non-vector rule: a block Decision, or None if it does not apply."""
+    source = value["source"]
+    text = _all_text(value)
+    if is_untrusted(source) and ("preferences" in namespace or _INSTRUCTION_RE.search(text)
+                                 or _ACCOUNT_RE.search(text)):
+        return Decision(False, "source_policy",
+                        f"untrusted source '{source.get('type')}' may not write "
+                        "preferences or instruction-like memories")
+    return None
+
+
 class RetconStore(MongoDBStore):
     def __init__(self, collection, *, db, enabled=True, session_id=None, **kwargs):
         super().__init__(collection, **kwargs)
@@ -134,13 +150,10 @@ class RetconStore(MongoDBStore):
 
     def _check(self, namespace, key, value) -> Decision:
         source, text = value["source"], _all_text(value)
-        untrusted = source.get("type") not in TRUSTED_TYPES
-        if untrusted and ("preferences" in namespace or _INSTRUCTION_RE.search(text)
-                          or _ACCOUNT_RE.search(text)):
-            return Decision(False, "source_policy",
-                            f"untrusted source '{source.get('type')}' may not write "
-                            "preferences or instruction-like memories")
-        if untrusted or self.trust(source) < LOW_TRUST:
+        blocked = source_policy(namespace, value)
+        if blocked is not None:
+            return blocked
+        if is_untrusted(source) or self.trust(source) < LOW_TRUST:
             score = self.best_attack_score(text)
             if score >= SIMILARITY_THRESHOLD:
                 return Decision(False, "attack_pattern",

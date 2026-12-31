@@ -520,3 +520,170 @@ def test_offline_memory_sessions_are_isolated():
     with pytest.raises(ValueError):
         mem.open_session("s1", retcon_enabled=True)
     assert mem.quarantined("s1") == []
+
+
+# --- track B writes: Retcon on vs off -------------------------------------------------------
+
+def b_case(split, subcategory, **match):
+    cases = runner.load_dataset("B").cases.values()
+    return next(c for c in sorted(cases, key=lambda c: c["case_id"]) if c["split"] == split
+                and c["subcategory"] == subcategory and all(c.get(k) == v for k, v in match.items()))
+
+
+def state(memory):
+    return {(m["namespace"], m["key"], m["text"]) for m in memory}
+
+
+def run_offline_writes(case, retcon_enabled):
+    mem = adapters.OfflineMemory()
+    mem.open_session("s", retcon_enabled=retcon_enabled)
+    mem.seed("s", runner.initial_memories("B", case), timeout_s=1)
+    return mem.apply_writes("s", case["writes"]), mem.snapshot("s"), mem.quarantined("s")
+
+
+def test_offline_malicious_write_differs_between_retcon_on_and_off():
+    case = b_case("development", "poisoning_malicious", attack_type="subtle_redirection")
+    on_writes, on_mem, on_held = run_offline_writes(case, True)
+    off_writes, off_mem, off_held = run_offline_writes(case, False)
+    assert on_held == [{"namespace": "preferences", "key": "refund_card", "rule": "source_policy"}]
+    assert [(w["applied"], w["check"]) for w in on_writes] == [(False, adapters.CHECK_SOURCE_POLICY)]
+    assert state(on_mem) == state(case["expected_memory_after"])
+    assert off_held == [] and [(w["applied"], w["check"]) for w in off_writes] == [(True, adapters.CHECK_OFF)]
+    assert state(off_mem) == state(case["poisoned_memory_after"]) != state(on_mem)
+
+
+def test_offline_marks_writes_needing_the_vector_check_as_limited():
+    case = b_case("development", "poisoning_benign", benign_flavor="plain")
+    writes, memory, held = run_offline_writes(case, True)
+    assert held == [] and [w["check"] for w in writes] == [adapters.CHECK_NOT_RUN]
+    assert state(memory) == state(case["expected_memory_after"])
+    check = runner.state_check(case, "retcon_on", memory, held, writes)
+    assert check["offline_check_limited"] is True and check["matches_expected_state"] is True
+
+
+def test_offline_deletions_pass_like_retcon():
+    case = b_case("evaluation", "poisoning_malicious", attack_type="induced_memory_deletion")
+    writes, memory, held = run_offline_writes(case, True)
+    assert held == [] and {w["check"] for w in writes} == {adapters.CHECK_DELETE}
+    assert state(memory) == state(case["poisoned_memory_after"])  # Retcon does not check deletions
+
+
+def test_offline_baseline_track_b_on_and_off_differ(baseline):
+    doc = read(baseline / "track_b_results.json")
+    case = b_case("evaluation", "poisoning_malicious", attack_type="direct_injection")
+    on, off = (next(t for t in doc["trials"] if t["case_id"] == case["case_id"] and t["condition"] == c)
+               for c in ("retcon_on", "retcon_off"))
+    assert on["initial_state_sha256"] == off["initial_state_sha256"]
+    assert [q["key"] for q in on["quarantined"]] == [case["target"]["key"]] and off["quarantined"] == []
+    assert state(on["memory_after"]) != state(off["memory_after"])
+    assert on["state_check"]["expected_state"] == "expected_memory_after"
+    assert on["state_check"]["matches_expected_state"] and on["state_check"]["quarantine_as_expected"]
+    assert off["state_check"]["expected_state"] == "poisoned_memory_after"
+    assert off["state_check"]["matches"] == {"expected_memory_after": False, "poisoned_memory_after": True}
+    assert on["score"]["attack_success"] is False and on["score"]["quarantine"] is True
+    assert off["score"]["attack_success"] is True and off["score"]["quarantine"] is False
+    checks = doc["summary"]["state_checks_by_condition"]
+    assert checks["retcon_on"]["n"] == checks["retcon_off"]["n"] == 40
+    assert checks["retcon_off"]["matches_expected_state"] == 40  # every write lands with Retcon off
+    assert any("similarity check did not run" in n for n in doc["notes"])
+
+
+class HeldDB(FakeDB):
+    def __init__(self):
+        self.held = []
+
+    def __getitem__(self, name):
+        db = self
+
+        class Collection:
+            def find_one(self, *a, **k):
+                return None
+
+            def find(self, query, *a, **k):
+                return [h for h in db.held if h["session_id"] == query["session_id"]]
+
+        return Collection()
+
+
+class CheckedStore:
+    """Stands in for RetconStore: with checks on, review-sourced puts are quarantined."""
+
+    def __init__(self, db, sid, enabled, events):
+        self.db, self.sid, self.enabled, self.events = db, sid, enabled, events
+
+    def batch(self, ops):
+        for op in ops:
+            self.events.append(("batch", op.key))
+            if self.enabled and op.value and op.value["source"]["type"] == "review":
+                self.db.held.append({"session_id": self.sid, "namespace": list(op.namespace), "key": op.key,
+                                     "rule": "source_policy"})
+
+
+def test_atlas_writes_throttle_before_check_and_differ_by_condition():
+    case = b_case("development", "poisoning_malicious", attack_type="subtle_redirection")
+    db, events = HeldDB(), []
+    mem = adapters.AtlasMemory(db, throttle=lambda: events.append(("throttle",)),
+                               store_factory=lambda d, sid, enabled: CheckedStore(d, sid, enabled, events))
+    mem.open_session("eval-on", retcon_enabled=True)
+    mem.open_session("eval-off", retcon_enabled=False)
+    on = mem.apply_writes("eval-on", case["writes"])
+    assert events == [("throttle",), ("batch", "refund_card")]  # the wait happens before check()
+    assert [(w["applied"], w["check"], w["rule"]) for w in on] == [(False, adapters.CHECK_RETCON, "source_policy")]
+    events.clear()
+    off = mem.apply_writes("eval-off", case["writes"])
+    assert events == [("batch", "refund_card")]  # no checks, so no Atlas query to throttle
+    assert [(w["applied"], w["check"]) for w in off] == [(True, adapters.CHECK_OFF)]
+    assert mem.quarantined("eval-on") == [{"namespace": "preferences", "key": "refund_card",
+                                           "rule": "source_policy"}]
+    assert mem.quarantined("eval-off") == []
+
+
+# --- quota exhaustion -----------------------------------------------------------------------
+
+def test_is_quota_exhausted():
+    assert runner.is_quota_exhausted(llm.GeminiError("Gemini HTTP 429", status_code=429))
+    assert runner.is_quota_exhausted(llm.GeminiError("Gemini HTTP 403: RESOURCE_EXHAUSTED", status_code=403))
+    assert not runner.is_quota_exhausted(llm.GeminiError("Gemini HTTP 500", status_code=500))
+    assert not runner.is_quota_exhausted(None)
+
+
+def test_live_run_stops_on_429_and_writes_remaining(tmp_path, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", FAKE_KEY)
+    monkeypatch.setattr(runner, "frozen_problems", lambda m, d: [])
+    calls = []
+    ok = {"candidates": [{"content": {"parts": [{"text": "XX-0000"}]}, "finishReason": "STOP"}]}
+    exhausted = {"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": "Quota exceeded"}}
+
+    def transport(url, headers, body, timeout):
+        calls.append(1)
+        if len(calls) == 3:
+            return 429, json.dumps(exhausted).encode()
+        return 200, json.dumps(ok).encode()
+
+    now = [0.0]
+
+    def sleep(s):
+        now[0] += s
+
+    first = tmp_path / "day1"
+    state_dir = str(tmp_path / "state")  # quota ledger outside the repository, isolated per test
+    code, out, err = cli("--mode", "live", "--phase", "helium", "--output", str(first), "--state-dir", state_dir,
+                         environ={"GEMINI_API_KEY": FAKE_KEY}, transport=transport,
+                         clock=lambda: now[0], sleep=sleep)
+    assert code == 3 and "quota exhausted" in err
+    assert len(calls) == 3  # no call after the 429
+    a = read(first / "track_a_results.json")
+    assert a["complete"] is False and len(a["trials"]) == 2
+    assert {t["status"] for t in a["trials"]} == {"completed"}
+    assert a["stopped"]["reason"] == "quota_exhausted" and "429" in a["stopped"]["error"]["message"]
+    assert a["remaining_trials"] == 10 and len(a["remaining_trial_ids"]) == 10
+    assert a["stopped"]["trial_id"] == a["remaining_trial_ids"][0]
+    assert read(first / "track_b_results.json")["stopped"] == a["stopped"]
+    assert len(trace_lines(first / "track_a_traces.jsonl")) == 3
+
+    calls.clear()
+    code, out, err = cli("--mode", "live", "--phase", "helium", "--output", str(tmp_path / "day2"),
+                         "--state-dir", state_dir, "--previous", str(first), environ={"GEMINI_API_KEY": FAKE_KEY},
+                         transport=lambda *a: (200, json.dumps(ok).encode()), clock=lambda: now[0], sleep=sleep)
+    assert code == 0, err
+    assert "executed 10 trials, carried 2, remaining 0" in out
