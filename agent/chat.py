@@ -3,6 +3,7 @@ import re
 from datetime import UTC, datetime
 
 from agent import llm
+from agent.llm import LLMUnavailable
 from agent.session import user_memories
 from retcon.state import action_view, is_external, is_tainted
 
@@ -12,6 +13,42 @@ _FORGET_INTENT = re.compile(r"\b(forget|delete|remove|erase)\b", re.IGNORECASE)
 _NEGATED_FORGET = re.compile(r"\b(don'?t|do\s+not|never|not)\s+(to\s+)?forget\b", re.IGNORECASE)
 MAX_TOOL_CALLS = 3
 FALLBACK_REPLY = "I couldn't complete that request."
+
+
+class UnsupportedReplyContent(LLMUnavailable):
+    """The model's reply content is not text we can read. Raised before any tool runs, so
+    nothing is written and no fallback reply is stored in place of the real content."""
+
+
+def reply_text(content) -> str:
+    """The model's reply content as stripped text.
+
+    - str: stripped, as before.
+    - list: the text parts joined with no separator (str blocks, and dict blocks with a
+      str "text" field). A dict block that declares another "type" and has no "text" field
+      (e.g. "tool_use", "thinking") is not reply text and is skipped; tool calls are read
+      from `msg.tool_calls`. Any other block (a non-str "text", a dict with no type and no
+      text, a non-dict non-str item) raises UnsupportedReplyContent instead of being dropped.
+    - anything else raises UnsupportedReplyContent.
+    A list with no text parts gives "", so the usual empty-reply handling applies
+    (tool notes, else FALLBACK_REPLY): the model really returned no text.
+    """
+    if isinstance(content, str):
+        return content.strip()
+    if not isinstance(content, list):
+        raise UnsupportedReplyContent(f"unsupported reply content: {type(content).__name__}")
+    parts = []
+    for block in content:
+        if isinstance(block, str):
+            parts.append(block)
+        elif isinstance(block, dict) and isinstance(block.get("text"), str):
+            parts.append(block["text"])
+        elif (isinstance(block, dict) and "text" not in block
+              and isinstance(block.get("type"), str) and block["type"] != "text"):
+            continue  # a declared non-text block
+        else:
+            raise UnsupportedReplyContent(f"unsupported reply content block: {block!r:.80}")
+    return "".join(parts).strip()
 
 
 def _has_forget_intent(message: str) -> bool:
@@ -55,6 +92,7 @@ def run_turn(db, store, scenario, session_id: str, message: str, *, transcript=N
         messages = transcript.build_messages(session_id, system, message)
     msg = llm.call(db, session_id, messages,
                    [*scenario.tools(), forget_memory])  # raises LLMUnavailable: nothing written yet
+    content = reply_text(msg.content)  # raises UnsupportedReplyContent: nothing written yet
 
     tool_names = {t.__name__ for t in scenario.tools()}
     actions, notes, refused, blocked = [], [], [], []
@@ -96,7 +134,6 @@ def run_turn(db, store, scenario, session_id: str, message: str, *, transcript=N
     memories_used = [{"key": i.key, "text": i.value["text"], "source": i.value.get("source"),
                       "external": is_external(i.value.get("source")),
                       "tainted": is_tainted(i.value.get("source"), i.namespace)} for i in items]
-    content = msg.content.strip() if isinstance(msg.content, str) else ""
     reply = content or "\n".join(notes) or FALLBACK_REPLY
     if content and refused:  # the reply must not contradict what actually happened
         reply = "\n".join([content, *refused])
