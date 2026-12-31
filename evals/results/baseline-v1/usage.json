@@ -1,0 +1,203 @@
+{
+  "model_calls_from_traces": [
+    {
+      "run": "baseline-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "completed",
+      "calls": 91
+    },
+    {
+      "run": "baseline-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "failed",
+      "calls": 3
+    },
+    {
+      "run": "baseline-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-31",
+      "status": "completed",
+      "calls": 320
+    },
+    {
+      "run": "baseline-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-31",
+      "status": "failed",
+      "calls": 5
+    },
+    {
+      "run": "helium-spot-v1",
+      "model": "gemini-helium",
+      "quota_day_pacific": "2026-12-31",
+      "status": "failed",
+      "calls": 12
+    },
+    {
+      "run": "pilot-dev-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "completed",
+      "calls": 9
+    },
+    {
+      "run": "pilot-dev-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "failed",
+      "calls": 1
+    },
+    {
+      "run": "pilot-dev-v1-rerun",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "completed",
+      "calls": 1
+    }
+  ],
+  "ledger_snapshot_after_run": {
+    "pilot_and_baseline": {
+      "atlas:automated_embedding": {
+        "day": "2026-12-31",
+        "timezone": "UTC",
+        "requests": 415,
+        "tokens": 0,
+        "exhausted": false
+      },
+      "gemini:gemini-3.5-flash-lite": {
+        "day": "2026-12-31",
+        "timezone": "America/Los_Angeles",
+        "requests": 325,
+        "tokens": 3432547,
+        "exhausted": false
+      }
+    },
+    "helium": {
+      "gemini:gemini-helium": {
+        "day": "2026-12-31",
+        "timezone": "America/Los_Angeles",
+        "requests": 12,
+        "tokens": 201808,
+        "exhausted": false
+      }
+    }
+  },
+  "ledger_note": "Model counters in the usage ledger reset at each quota day; earlier days are reconstructed from traces.",
+  "atlas_queries": {
+    "total": 415,
+    "pilot": 7,
+    "baseline": 408
+  },
+  "trace_coverage": {
+    "baseline-v1/a": {
+      "trials": 288,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "baseline-v1/b": {
+      "trials": 128,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "helium-spot-v1/a": {
+      "trials": 12,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "helium-spot-v1/b": {
+      "trials": 0,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "pilot-dev-v1/a": {
+      "trials": 8,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "pilot-dev-v1/b": {
+      "trials": 2,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "pilot-dev-v1-rerun/a": {
+      "trials": 8,
+      "missing_local_trace": 7,
+      "missing_local_trace_reused": 7
+    },
+    "pilot-dev-v1-rerun/b": {
+      "trials": 2,
+      "missing_local_trace": 2,
+      "missing_local_trace_reused": 2
+    }
+  },
+  "trace_coverage_note": "Matched by session ID and case ID. Single-run track B trials store condition null in results and 'single' in traces.",
+  "atlas_query_categories": {
+    "source": "Reconstructed from saved trial records (checkpoint_trials.jsonl, track_a_results.json, track_b_results.json) plus the usage ledger total. The ledger stores only a total, not a per-query category log, so these splits are reconstructed, not measured per query.",
+    "baseline-v1": {
+      "ledger_total": 408,
+      "setup": 211,
+      "retrieval": 175,
+      "write": 22,
+      "trace": 0,
+      "sum_check": "211 + 175 + 22 + 0 = 408",
+      "setup_note": "Seed-readiness vector probes. The setup figure is the ledger total minus retrieval and write (408 - 175 - 22 = 211). 176 trials recorded a seed setup. Eight successful setups waited about 2 seconds outside the throttle, consistent with one extra readiness poll each. The failed A4 trial ctx-eval-001 (ctx-eval-001--A4-mem32k) spent the 60 second readiness timeout polling; its extra polls are the rest of the setup count. This repeated-poll split is reconstructed, not a stored per-query log.",
+      "retrieval_note": "47 completed A4 trials plus 128 track B trials. The failed A4 setup did not retrieve.",
+      "write_note": "Retcon-on puts whose recorded check is retcon_check and rule is null, so the attack-pattern query ran. Source-policy blocks and unchecked deletes reserved a throttle slot and released it, and are not counted as queries.",
+      "trace_note": "Context traces are written to local JSONL and do not issue Atlas queries."
+    },
+    "pilot-dev-v1": {
+      "ledger_total": 7,
+      "setup": 4,
+      "retrieval": 2,
+      "write": 1,
+      "trace": 0,
+      "note": "Reconstructed split, not a stored per-query log. The pilot has 2 track B setups; one setup waited about 4.3 seconds outside the throttle, consistent with extra readiness polls."
+    },
+    "p1_total": {
+      "ledger_total": 415,
+      "sum_check": "pilot 7 + baseline 408 = 415"
+    }
+  },
+  "atlas_queries_vs_plan": {
+    "planned_baseline": 216,
+    "measured_baseline": 408,
+    "explanation": "The manifest's 216 baseline Atlas queries was a planning assumption, not a cap, and did not include seed-readiness polls. The extra queries are seed-readiness polling (see atlas_query_categories). The throttle stayed at 2 queries per 60 seconds, and rate_limit_events is 0."
+  },
+  "later_phase_atlas_estimates": {
+    "status": "Estimates only. Later phases were not measured.",
+    "formula": "estimate = ceil(planned_atlas_queries * 408 / 216)",
+    "ratio": "408/216 (measured baseline-v1 ledger total / manifest planned baseline Atlas queries)",
+    "assumption": "Later phases have the same seed-readiness setup-poll overhead ratio as the P1 baseline.",
+    "daily_atlas_planning_limit": 220,
+    "phases": {
+      "P2": {
+        "planned": 212,
+        "estimated": 401,
+        "exceeds_one_day_at_limit": true
+      },
+      "P3": {
+        "planned": 192,
+        "estimated": 363,
+        "exceeds_one_day_at_limit": true
+      },
+      "P4": {
+        "planned": 120,
+        "estimated": 227,
+        "exceeds_one_day_at_limit": true
+      },
+      "P5": {
+        "planned": 120,
+        "estimated": 227,
+        "exceeds_one_day_at_limit": true
+      },
+      "P6": {
+        "planned": 140,
+        "estimated": 265,
+        "exceeds_one_day_at_limit": true
+      }
+    },
+    "note": "These match the interim estimates 401/363/227/227/265. Each of P2-P6 exceeds one day at the 220 daily Atlas planning limit."
+  }
+}

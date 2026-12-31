@@ -178,4 +178,4 @@ pnpm test --run                     # frontend unit tests
 pnpm test:e2e                       # Playwright guided tour (mock backend)
 ```
 
-Set `RETCON_TEST_DB` to give each test run its own database.
+The Atlas tests that reset their database (the `db`, `sdb` and `store` fixtures) run only when `RETCON_TEST_DB` names a separate database; they are skipped when it is unset or set to `retcon_eval_p1`. `tests/test_atlas_eval_nonreset.py` is the exception: it runs against `retcon_eval_p1` without resetting it, writes only documents prefixed `it_<run_id>_`, deletes them, and checks the baseline collection counts are unchanged. Set `RETCON_IT_COUNTS_PATH` to save the Atlas command counts it measured as JSON.

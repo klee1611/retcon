@@ -393,13 +393,22 @@ class AtlasMemory:
                     "rate_limited": False}
         store, probe = self._stores[session_id], memories[0]["text"]
         missing, throttled = expected, 0.0
+        # Atlas rejects a vector-search limit above 1000, so a large seed cannot be
+        # checked by asking search to return every memory. Count stored documents
+        # and use a small vector probe to confirm the index answers.
+        large = len(expected) > 1000
         while True:
             throttled += self._throttle()
             rate_limited = False
             try:
-                items = store.search((session_id,), query=probe, limit=len(expected))
-                found = {(i.namespace[1], i.key) for i in items if len(i.namespace) > 1}
-                missing = expected - found
+                if large:
+                    stored = self.db["memories"].count_documents({"namespace.0": session_id})
+                    items = store.search((session_id,), query=probe, limit=1)
+                    missing = set() if stored >= len(expected) and items else expected
+                else:
+                    items = store.search((session_id,), query=probe, limit=len(expected))
+                    found = {(i.namespace[1], i.key) for i in items if len(i.namespace) > 1}
+                    missing = expected - found
             except Exception as e:  # noqa: BLE001 - reported as a setup error
                 missing, error = expected, f"{type(e).__name__}"
                 if is_atlas_rate_limit(e):

@@ -22,4 +22,7 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-markers = ["atlas: test needs a real MongoDB Atlas cluster (MONGODB_URI)"]
+markers = [
+    "atlas: test needs a real MongoDB Atlas cluster (MONGODB_URI)",
+    "separate_test_db: test resets its database; runs only when RETCON_TEST_DB names a database other than retcon_eval_p1",
+]
