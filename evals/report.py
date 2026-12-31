@@ -426,6 +426,8 @@ def build_summary(run: dict, *, compare_with: dict | None = None, pre_fix: dict 
         out["fix"] = {"reason": fix_reason.strip(), "pre_fix": c["earlier"], "post_fix": c["later"],
                       "settings_mismatches": c["mismatches"], "same_commit": c["earlier"]["commit"] == c["later"][
                           "commit"], "pre_fix_results": summarize_run(pre_fix)}
+    if out["fix"] is not None and pre_fix is not None and metadata(pre_fix)["phase"] == "P2":
+        out["fix"]["phase2"] = phase2_comparison(compare_with, pre_fix)
     return out
 
 
@@ -911,8 +913,6 @@ def phase2_comparison(baseline: dict | None, later: dict) -> dict:
         rule = "any increase" if benign else f"net change of at least {numerator}/{denominator}"
         if benign and clear:
             rule += "; clear change at 3/12"
-        if not clear and benign:
-            rule = "any increase"
         out["thresholds"].append({"metric": name, "rule": rule, **change, "marker": marker})
         if marker in ("visible change", "clear change", "increase; check"):
             out["visible_changes"].append(f"{name}: {marker} ({delta:+d}/{n} paired trials)")
@@ -1071,6 +1071,8 @@ def render(summary: dict) -> str:
     if fix:
         out += [f"# Pre-fix results (commit `{fix['pre_fix']['commit']}`, superseded by the fix)", "",
                 *render_run(fix["pre_fix_results"])]
+        if fix.get("phase2"):
+            out += render_phase2(fix["phase2"])
     return "\n".join(out).rstrip() + "\n"
 
 

@@ -1048,8 +1048,12 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
 
 
 def carried_record(trial: Trial, record: dict, source: dict, kind: str) -> dict:
-    return {**record, "component": trial.component, "role": trial.role,
-            "reused_from": {"kind": kind, **source, "trial_id": record.get("trial_id")}}
+    origin = {"kind": kind, **source, "trial_id": record.get("trial_id")}
+    previous = record.get("reused_from") or {}
+    if kind == "reused_condition" and previous.get("kind") == "reused_condition":
+        # A rerun that carries a reused condition keeps the baseline the result originally came from.
+        origin = dict(previous)
+    return {**record, "component": trial.component, "role": trial.role, "reused_from": origin}
 
 
 # --- summaries ----------------------------------------------------------------------------
