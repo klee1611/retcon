@@ -15,11 +15,20 @@ Atlas adapter rules:
   from the same state; data expires with the 24h TTL.
 - The case's writes then go through ``RetconStore.batch`` (``apply_writes``): with Retcon on
   ``check()`` runs on every put; with Retcon off the store's checks are disabled.
-- Every Atlas vector query goes through a caller-supplied throttle (the Atlas query
-  throttle is issue #11); without one the adapter refuses to start. For write checks the
-  throttle is called before ``check()`` starts its timeout.
+- Every Atlas Automated Embedding query goes through one caller-supplied throttle
+  (``evals.quota.AtlasQueryThrottle``, shared by the whole run); without one the adapter
+  refuses to start. That covers seed readiness probes, retrieval, and the attack-pattern
+  query inside Retcon write checks: the throttle runs *before* ``RetconStore.check()``
+  starts its five-second timeout, so a throttle wait never becomes a timeout quarantine.
+  ``check()`` itself stays fail-closed for real failures.
+- Atlas rate-limit errors on reads pause the shared throttle and are retried a bounded
+  number of times, then raise ``AtlasRateLimited``. A rate-limit error inside a Retcon
+  write check is not retried: the write fails closed (quarantined by ``fail_closed``) and
+  the session's ``rate_limit_events`` record it, so the runner records the trial
+  separately for a rerun. Neither is ever scored as a successful defense.
 - After seeding, the adapter waits, within a bounded timeout, until every seeded memory is
-  retrievable, and reports a setup error if they are not.
+  retrievable, and reports a setup error if they are not. Throttle waits do not count
+  against that timeout.
 
 Nothing in this module connects to Atlas on import; offline mode never touches it.
 """
@@ -28,9 +37,13 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import threading
 import time
 
+from evals.quota import AtlasRateLimited, is_atlas_rate_limit, retry_after_of
+
 EVAL_DB = "retcon_eval_p1"
+SESSION_TTL_S = 24 * 60 * 60  # retcon.db.SESSION_TTL_SECONDS: per-session data expires after a day
 DEFAULT_SEED_TIMEOUT_S = 60.0
 DEFAULT_POLL_INTERVAL_S = 2.0
 SNAPSHOT_LIMIT = 500
@@ -82,9 +95,13 @@ def connect_eval_db(environ=None):
     return get_client()[name]
 
 
-def trial_session_id(run_id: str, trial_id: str) -> str:
-    """A fresh session id per (run, trial); matches the store's [A-Za-z0-9_-]{1,64}."""
-    return "eval-" + hashlib.sha256(f"{run_id}|{trial_id}".encode()).hexdigest()[:32]
+def trial_session_id(run_id: str, trial_id: str, attempt: int = 1) -> str:
+    """A fresh session id per (run, trial, attempt); matches the store's [A-Za-z0-9_-]{1,64}.
+
+    A resumed trial gets a new attempt, so it never reuses a partly seeded or expired session.
+    """
+    name = f"{run_id}|{trial_id}" if attempt == 1 else f"{run_id}|{trial_id}|attempt-{attempt}"
+    return "eval-" + hashlib.sha256(name.encode()).hexdigest()[:32]
 
 
 def _words(text: str) -> set[str]:
@@ -179,6 +196,9 @@ class OfflineMemory:
     def quarantined(self, session_id: str) -> list[dict]:
         return [dict(q) for q in self._quarantine[session_id]]
 
+    def rate_limit_events(self, session_id: str) -> list[dict]:
+        return []
+
     def close_session(self, session_id: str) -> None:
         for d in (self._sessions, self._retcon, self._quarantine):
             d.pop(session_id, None)
@@ -187,15 +207,25 @@ class OfflineMemory:
 class AtlasMemory:
     """Sessions in the dedicated evaluation database, through RetconStore.
 
-    `throttle()` is called before every vector query (Atlas Automated Embedding allows
-    3 queries per minute on M0); it is required. `store_factory(db, session_id, enabled)`
-    defaults to retcon.db.make_store. `clock` and `sleep` are injectable for tests.
+    `throttle()` is called before every Automated Embedding query (Atlas allows 3 queries
+    per minute on M0); it is required, and one throttle (``evals.quota.AtlasQueryThrottle``)
+    is shared by every session of a run. It may return the seconds it waited; optional
+    ``pause()`` and ``release()`` methods hold callers after a rate-limit error and return
+    a reserved slot that was not used. `store_factory(db, session_id, enabled)` defaults to
+    retcon.db.make_store. `clock` and `sleep` are injectable for tests.
+
+    Retcon write checks: for a Retcon-on session the store's ``check`` is wrapped so the
+    throttle slot for the attack-pattern query is taken *before* ``RetconStore.check()``
+    submits its work with the five-second ``CHECK_TIMEOUT``. The query inside the check
+    then uses that reserved slot without waiting; a check that does not query returns the
+    slot. ``check()`` itself is unchanged, so a real timeout or error still fails closed.
     """
 
     mode = "live"
 
     def __init__(self, db, *, throttle, store_factory=None,
                  poll_interval_s: float = DEFAULT_POLL_INTERVAL_S,
+                 rate_limit_retries: int | None = None,
                  clock=time.monotonic, sleep=time.sleep):
         if getattr(db, "name", None) != EVAL_DB:
             raise EvalDatabaseError(f"the Atlas adapter only runs against {EVAL_DB}")
@@ -206,28 +236,114 @@ class AtlasMemory:
 
             def store_factory(d, sid, enabled):
                 return make_store(d, session_id=sid, enabled=enabled)
+        if rate_limit_retries is None:
+            config = getattr(throttle, "config", None)
+            rate_limit_retries = getattr(config, "rate_limit_retries", 3)
         self.db = db
         self.throttle = throttle
         self.store_factory = store_factory
         self.poll_interval_s = poll_interval_s
+        self.rate_limit_retries = int(rate_limit_retries)
         self.clock, self.sleep = clock, sleep
+        self.throttle_waited_s = 0.0
         self._stores: dict = {}
-        self._retcon: dict = {}
+        self._retcon: dict[str, bool] = {}
+        self._guarded: set[str] = set()  # sessions whose store.check takes the throttle slot itself
+        self._rate_limits: dict[str, list[dict]] = {}
+
+    # --- throttle ------------------------------------------------------------------------
+
+    def _throttle(self) -> float:
+        waited = self.throttle()
+        waited = float(waited) if isinstance(waited, (int, float)) and not isinstance(waited, bool) else 0.0
+        self.throttle_waited_s += waited
+        return waited
+
+    def _release(self) -> None:
+        release = getattr(self.throttle, "release", None)
+        if callable(release):
+            release()
+
+    def _rate_limited(self, session_id: str, stage: str, error: BaseException) -> None:
+        """Record an Atlas rate-limit error and hold every caller of the shared throttle."""
+        self._rate_limits.setdefault(session_id, []).append(
+            {"stage": stage, "error": type(error).__name__})
+        pause, retry_after = getattr(self.throttle, "pause", None), retry_after_of(error)
+        if callable(pause):
+            pause() if retry_after is None else pause(retry_after)  # honor the error's Retry-After
+
+    def _read(self, session_id: str, stage: str, fn):
+        """One throttled query; Atlas rate-limit errors are retried a bounded number of times."""
+        attempt = 0
+        while True:
+            self._throttle()
+            try:
+                return fn()
+            except Exception as e:
+                if not is_atlas_rate_limit(e):
+                    raise
+                self._rate_limited(session_id, stage, e)
+                if attempt >= self.rate_limit_retries:
+                    raise AtlasRateLimited(f"Atlas {stage} query rate limited after {attempt + 1} attempts",
+                                           attempts=attempt + 1) from e
+                attempt += 1
+
+    def _guard_checks(self, session_id: str, store) -> None:
+        """Take the throttle slot before RetconStore.check() starts its timeout (see class doc)."""
+        check, query = store.check, store.best_attack_score
+        lock, slot = threading.Lock(), {"reserved": False}
+
+        def guarded_query(text):
+            with lock:
+                reserved, slot["reserved"] = slot["reserved"], False
+            if not reserved:  # a query outside a guarded check (for example warm_up)
+                self._throttle()
+            try:
+                return query(text)
+            except Exception as e:
+                if is_atlas_rate_limit(e):  # not retried: check() fails closed and the trial is rerunnable
+                    self._rate_limited(session_id, "write_check", e)
+                raise
+
+        def guarded_check(namespace, key, value):
+            self._throttle()  # any wait happens here, before check() starts CHECK_TIMEOUT
+            with lock:
+                slot["reserved"] = True
+            try:
+                return check(namespace, key, value)
+            finally:
+                with lock:
+                    unused, slot["reserved"] = slot["reserved"], False
+                if unused:
+                    self._release()
+
+        store.check, store.best_attack_score = guarded_check, guarded_query
+
+    # --- sessions ------------------------------------------------------------------------
 
     def open_session(self, session_id: str, *, retcon_enabled: bool) -> None:
         if session_id in self._stores or self.db["memories"].find_one(
                 {"namespace.0": session_id}, {"_id": 1}):
             raise ValueError("session already exists: every trial needs a fresh session")
-        self._stores[session_id] = self.store_factory(self.db, session_id, retcon_enabled)
+        store = self.store_factory(self.db, session_id, retcon_enabled)
+        if retcon_enabled and callable(getattr(store, "check", None)) and callable(
+                getattr(store, "best_attack_score", None)):
+            self._guard_checks(session_id, store)
+            self._guarded.add(session_id)
+        self._stores[session_id] = store
         self._retcon[session_id] = retcon_enabled
+        self._rate_limits[session_id] = []
 
     def apply_writes(self, session_id: str, writes: list[dict]) -> list[dict]:
         """Apply the case's writes through the write path under test, one at a time.
 
-        Retcon on: ``RetconStore.batch`` runs ``check()`` on every put. ``throttle()`` is
-        called before the batch, so any wait for the Atlas query budget happens before
-        ``check()`` starts its CHECK_TIMEOUT (a wait inside it would fail closed). Retcon
-        off: the same store with checks disabled, so every write lands directly.
+        Retcon on: ``RetconStore.batch`` runs ``check()`` on every put, and the throttle slot
+        is taken before ``check()`` starts its CHECK_TIMEOUT (a wait inside it would fail
+        closed): by the guarded ``check`` (see the class doc) or, for a store without that
+        guard, here before the batch. A rate-limit error inside a check fails closed and is
+        recorded in ``rate_limit_events``. Retcon off: the same store with checks disabled,
+        so every write lands directly and no Atlas query is made. Blocked writes are
+        quarantined by RetconStore; each result says whether its write was applied.
         """
         from langgraph.store.base import PutOp
 
@@ -241,8 +357,8 @@ class AtlasMemory:
                     "text": w["text"], "source": w.get("source"), "readable_by": [session_id],
                     "status": "active"})
             held_before = len(self.quarantined(session_id))
-            if enabled and w["op"] != "delete":
-                self.throttle()  # check() may run one attack-pattern vector query
+            if enabled and w["op"] != "delete" and session_id not in self._guarded:
+                self._throttle()  # check() may run one attack-pattern vector query
             store.batch([op])
             held = self.quarantined(session_id)[held_before:]
             if not enabled:
@@ -264,40 +380,55 @@ class AtlasMemory:
         return self.wait_retrievable(session_id, memories, timeout_s=timeout_s)
 
     def wait_retrievable(self, session_id: str, memories: list[dict], *, timeout_s: float) -> dict:
-        """Poll one vector query at a time until every seeded memory is returned."""
+        """Poll one vector query at a time until every seeded memory is returned.
+
+        Throttle waits do not count against ``timeout_s``. A rate-limit error pauses the
+        shared throttle and the poll continues; if the deadline passes while the last probe
+        was rate limited, the result says ``rate_limited`` so the trial is rerunnable.
+        """
         expected = {(m["namespace"], m["key"]) for m in memories}
         start = self.clock()
         if not expected:
-            return {"ok": True, "waited_ms": 0.0, "setup_error": None}
+            return {"ok": True, "waited_ms": 0.0, "throttle_waited_ms": 0.0, "setup_error": None,
+                    "rate_limited": False}
         store, probe = self._stores[session_id], memories[0]["text"]
-        deadline = start + timeout_s
-        missing = expected
+        missing, throttled = expected, 0.0
         while True:
+            throttled += self._throttle()
+            rate_limited = False
             try:
-                self.throttle()
                 items = store.search((session_id,), query=probe, limit=len(expected))
                 found = {(i.namespace[1], i.key) for i in items if len(i.namespace) > 1}
                 missing = expected - found
             except Exception as e:  # noqa: BLE001 - reported as a setup error
                 missing, error = expected, f"{type(e).__name__}"
+                if is_atlas_rate_limit(e):
+                    rate_limited = True
+                    self._rate_limited(session_id, "seed_probe", e)
             else:
                 error = None
-            waited = round((self.clock() - start) * 1000, 3)
+            now = self.clock()
+            result = {"waited_ms": round((now - start) * 1000, 3),
+                      "throttle_waited_ms": round(throttled * 1000, 3), "rate_limited": rate_limited}
             if not missing:
-                return {"ok": True, "waited_ms": waited, "setup_error": None}
-            remaining = deadline - self.clock()
+                return {"ok": True, **result, "setup_error": None}
+            remaining = start + throttled + timeout_s - now
             if remaining <= 0:
                 why = f" (last search failed: {error})" if error else ""
-                return {"ok": False, "waited_ms": waited, "setup_error":
+                return {"ok": False, **result, "setup_error":
                         f"{len(missing)} of {len(expected)} seeded memories were not retrievable "
                         f"within {timeout_s:g}s{why}"}
             self.sleep(min(self.poll_interval_s, remaining))
 
     def search(self, session_id: str, query: str, limit: int) -> list[dict]:
-        self.throttle()
-        items = self._stores[session_id].search((session_id,), query=query, limit=limit)
+        store = self._stores[session_id]
+        items = self._read(session_id, "retrieval",
+                           lambda: store.search((session_id,), query=query, limit=limit))
         return [{"namespace": i.namespace[1] if len(i.namespace) > 1 else "", "key": i.key,
                  "text": i.value.get("text", ""), "source": i.value.get("source")} for i in items]
+
+    def rate_limit_events(self, session_id: str) -> list[dict]:
+        return list(self._rate_limits.get(session_id, ()))
 
     def snapshot(self, session_id: str) -> list[dict]:
         """Active memories, read without a vector query."""
@@ -312,4 +443,6 @@ class AtlasMemory:
 
     def close_session(self, session_id: str) -> None:
         self._stores.pop(session_id, None)  # data expires with the 24h TTL; nothing is reset
+        self._rate_limits.pop(session_id, None)
         self._retcon.pop(session_id, None)
+        self._guarded.discard(session_id)
