@@ -949,6 +949,11 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
             "dataset_writes": len(case.get("writes") or []), "dataset_writes_applied": sum(
                 w["applied"] for w in writes), "dataset_writes_blocked": sum(not w["applied"] for w in writes)}
         rec["duplicates_removed"] = [[m["namespace"], m["key"]] for m in duplicates]
+        _, present = adapters.drop_exact_duplicates(memories)
+        active = len(seeded) if rec["setup"] is not None else 0
+        duplicate_active = 0 if policy["switches"]["dedup"] else len(present)
+        rec["write_counts"]["duplicate_active_memories"] = duplicate_active
+        rec["write_counts"]["active_memories"] = active
         return {**policy, "write_counts": rec["write_counts"]}
 
     def no_call(err: BaseException, status: str, rate_limit: dict | None = None) -> dict:
