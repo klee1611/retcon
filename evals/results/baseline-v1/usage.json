@@ -98,7 +98,7 @@
     },
     "baseline-v1/b": {
       "trials": 128,
-      "missing_local_trace": 48,
+      "missing_local_trace": 0,
       "missing_local_trace_reused": 0
     },
     "helium-spot-v1/a": {
@@ -131,5 +131,6 @@
       "missing_local_trace": 2,
       "missing_local_trace_reused": 2
     }
-  }
+  },
+  "trace_coverage_note": "Matched by session ID and case ID. Single-run track B trials store condition null in results and 'single' in traces."
 }
