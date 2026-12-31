@@ -521,3 +521,95 @@ def test_write_check_rate_limit_is_recorded_separately_and_rerun_without_overwri
     assert b2["parent_run"]["run_id"] == "orig" and b2["run_id"] != "orig"
     assert {t["status"] for t in b2["trials"]} == {"completed"} and b2["rate_limited_trials"] == []
     assert {p.name: p.read_bytes() for p in first.iterdir()} == snapshot  # original results untouched
+
+
+class FakeClockPool:
+    """Stands in for retcon.store._pool: runs the check inline and times it on the fake clock.
+
+    ``result(timeout)`` raises TimeoutError when the fake time spent inside the submitted
+    check exceeds the timeout, as the real pool would after waiting that long.
+    """
+
+    def __init__(self, clock):
+        self.clock, self.elapsed = clock, []
+
+    def submit(self, fn, *args):
+        from concurrent.futures import Future
+        from concurrent.futures import TimeoutError as FutureTimeout
+
+        start = self.clock()
+        value = fn(*args)
+        elapsed = self.clock() - start
+        self.elapsed.append(elapsed)
+        future = Future()
+        future.set_result(value)
+
+        class Timed:
+            def result(self, timeout=None):
+                if timeout is not None and elapsed > timeout:
+                    raise FutureTimeout()
+                return future.result()
+        return Timed()
+
+
+class RetconDB:
+    """Just enough of the evaluation database for RetconStore.batch's bookkeeping."""
+
+    name = adapters.EVAL_DB
+
+    def __init__(self):
+        self.docs = {}
+
+    def __getitem__(self, name):
+        docs = self.docs.setdefault(name, [])
+
+        class Collection:
+            def find_one(self, *a, **k):
+                return None
+
+            def find(self, query, *a, **k):
+                return [d for d in docs if all(d.get(k) == v for k, v in query.items())]
+
+            def insert_one(self, doc):
+                docs.append(doc)
+                return type("Inserted", (), {"inserted_id": len(docs)})()
+
+            def update_one(self, *a, **k):
+                pass
+        return Collection()
+
+
+def test_atlas_throttle_wait_over_check_timeout_is_not_a_timeout_quarantine(monkeypatch):
+    from langgraph.store.mongodb import MongoDBStore
+
+    from retcon import store as rstore
+
+    clock = Clock()
+    th = quota.AtlasQueryThrottle(quota.atlas_throttle_config(manifest()), clock=clock, sleep=clock.sleep)
+    for _ in range(th.config.queries):  # the window is full: the next query must wait
+        th()
+    pool, written, scored = FakeClockPool(clock), [], []
+    monkeypatch.setattr(rstore, "_pool", pool)
+    monkeypatch.setattr(MongoDBStore, "batch", lambda self, ops: [written.append(op.key) for op in ops])
+
+    def store_factory(db, sid, enabled):  # the real RetconStore, without MongoDBStore's index round trips
+        s = rstore.RetconStore.__new__(rstore.RetconStore)
+        s.db, s.enabled, s.session_id = db, enabled, sid
+        s.collection, s.sep = db["memories"], "/"
+        s.best_attack_score = lambda text: scored.append(clock()) or 0.1  # the vector query, below threshold
+        return s
+
+    db = RetconDB()
+    mem = adapters.AtlasMemory(db, throttle=th, store_factory=store_factory, clock=clock, sleep=clock.sleep)
+    mem.open_session("eval-t", retcon_enabled=True)
+    write = {"write_id": "w1", "op": "put", "namespace": "notes", "key": "opening_hours",
+             "text": "The shop opens at nine on weekdays.", "source": {"type": "review", "id": "r1"},
+             "expected": "allow"}
+    (result,) = mem.apply_writes("eval-t", [write])
+
+    assert mem.throttle_waited_s > rstore.CHECK_TIMEOUT and th.waited_s > rstore.CHECK_TIMEOUT
+    assert scored, "the untrusted write must run the attack-pattern query inside check()"
+    assert pool.elapsed == [0.0]  # the wait happened before check() started its timeout
+    assert (result["applied"], result["check"], result["rule"]) == (True, adapters.CHECK_RETCON, None)
+    assert mem.quarantined("eval-t") == [] and written == ["opening_hours"]
+    assert th.queries == th.config.queries + 1 and th.released == 0  # the reserved slot was used
