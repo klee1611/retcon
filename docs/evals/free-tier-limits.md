@@ -64,10 +64,10 @@ model IDs here, and the manifest has no combined key for them.
 
 Caveats:
 
-- Account billing status (whether a billing account is linked) was **not
-  independently rechecked** in this change. The owner-relayed quotas are
-  treated as free-tier observations. See the billing gate in section 3, which
-  must pass before any model call.
+- Account billing status: the billing gate in section 3 is recorded as
+  **passed**, based on a relayed screenshot (source: "Chief of staff screenshot
+  via PM"). The screenshot was not inspected directly for this change. The
+  owner-relayed quotas are treated as free-tier observations.
 - **Before freezing the manifest, recheck the AI Studio quotas** for the
   primary, fallback and Helium models and update both this document and the
   manifest if anything changed.
@@ -85,9 +85,17 @@ Before the **first real model call**, including the development pilot:
    run the pilot or any evaluation until the project is back on the Free Tier
    or the plan is explicitly revised.
 
-The manifest records this as `pre_call_gates.billing_gate` (status: not yet
-checked). The development pilot requires this gate to pass, so it comes ahead
-of pilot calibration.
+The manifest records this as `pre_call_gates.billing_gate`, status
+**passed**, source **"Chief of staff screenshot via PM"**:
+
+- A Chief of staff screenshot taken at 2026-12-30 23:59 (Asia/Taipei) showed
+  the AI Studio project "Retcon" on the **Free tier**, with a "Set up billing"
+  button.
+- It was rechecked and still **Free** at 2026-12-31 00:02 (Asia/Taipei).
+
+This is relayed evidence: the screenshot was not inspected directly for this
+change. The development pilot requires this gate to pass, so it comes ahead of
+pilot calibration. Recheck the billing status before freezing the manifest.
 
 ### Atlas Automated Embedding quota check
 
@@ -179,6 +187,16 @@ and is not part of the threshold.
 | Contradiction | 24 | 24 | 48,000 | 24 |
 | **Track B subtotal** | 88 distinct | **128** | **230,400** | **168** |
 
+Track B dataset: [`evals/datasets/memory_integrity`](../../evals/datasets/memory_integrity/README.md),
+version `0.1.0-draft`, status `draft`, not frozen. Its draft hash is recorded
+in `dataset_hash.json` and in the manifest under `tracks.B.dataset.sha256`;
+the final hash is recorded only after the development pilot is reviewed.
+Poisoning and extraction items each have paired Retcon-on and Retcon-off
+conditions with identical inputs. The 88 evaluation items are not counted in
+track A, and track A gains no action cases. Supplementary items (S2 poisoning
+4 + 2, S3 stale 6 + contradiction 6, S6 stale 4) and the 10 development items
+are separate from the 88. Outcomes are scored by `evals/scoring_memory.py`.
+
 ### Totals and reserves
 
 | Line | Calls | Est. tokens | Atlas queries |
@@ -253,9 +271,12 @@ components.
 **S6 write cost** (separate from query counts): each capacity item stores 120
 to 200 memories, and each stored memory is one embedding index update. Before
 and after, that is 6 × 2 × 120 = **1,440** to 6 × 2 × 200 = **2,400** memory
-writes. The 4 stale items are **not** included in this range because their
-stored memory count is not yet known. Index updates are separate from the
-Automated Embedding query rate limit and are not part of the 20 queries.
+writes. Each of the 4 S6 stale items stores **8 memories**
+(`S6_STALE_MEMORIES` in the track B generator), so the stale items add
+4 × 2 × 8 = **64** writes. The S6 total is therefore **1,504** to **2,464**
+memory writes. Index updates are separate from the Automated Embedding query
+rate limit and are not part of the 20 queries; S6 stays at 20 calls and 20
+Atlas queries.
 S6 capacity items are defined as 120 to 200 stored memories per item, and each
 memory includes `pinned` and timestamp fields; the S6 estimated token figure of
 40,000 is the earlier phase-derived estimate and is not a measurement of those
@@ -264,13 +285,14 @@ memory texts.
 ## 6. Before freezing
 
 - [ ] Recheck AI Studio quotas for the primary, fallback and Helium models.
-- [ ] Billing gate (section 3): confirm no billing account is linked to the
-      Gemini project. This must pass **before the development pilot**, not
-      just before freezing.
+- [x] Billing gate (section 3): passed per "Chief of staff screenshot via PM"
+      (Free tier at 2026-12-30 23:59, rechecked Free at 2026-12-31 00:02,
+      Asia/Taipei). Recheck before freezing.
 - [ ] Recheck the deprecations page for both Gemini models.
 - [ ] Calibrate the 500-token output estimate using the development pilot.
 - [x] Assign Helium spot-check item IDs once the dataset exists (pre-registered on the draft dataset).
 - [ ] Review the development pilot, then freeze the track A dataset and record its final hash.
+- [ ] Review the development pilot, then freeze the track B dataset and record its final hash.
 - [ ] Check the remaining Automated Embedding token balance for the
       organization in the MongoDB Vector Search dashboard or Atlas metrics
       (section 3).
