@@ -108,7 +108,7 @@ flowchart LR
 | Frontend | React 18, TypeScript, Vite, Tailwind, shadcn-style components, React Router |
 | API | FastAPI; contract-first, every write returns the full session state |
 | Agent | LangGraph, Groq `openai/gpt-oss-120b`, at most 3 tool calls per turn |
-| Memory | MongoDB Atlas: `memories`, `quarantine`, `memory_history`, `sources`, `attack_patterns`, `actions`, `sessions`, `usage` |
+| Memory | MongoDB Atlas: `memories`, `quarantine`, `memory_history`, `sources`, `attack_patterns`, `actions`, `sessions`, `usage`, `transcripts` |
 | Tests | pytest (unit + live Atlas), Vitest + Testing Library, Playwright end-to-end tour |
 | CI | GitHub Actions: lint, unit and web tests, build, E2E on every push; Atlas integration tests on `main` |
 
@@ -120,6 +120,16 @@ server/      FastAPI app, session cookies and lock, rate limits, error mapping
 web/         React frontend, mock backend, unit and E2E tests
 tests/       backend tests; the ones that need Atlas are marked `atlas`
 ```
+
+### Multi-turn context (evaluation only, off by default)
+
+`run_turn(..., transcript=Transcript(db, session_id))` turns on an accumulating context: the prompt for turn N is the system prompt with this turn's retrieved memories, every earlier transcript record oldest first, then the current message. Without `transcript`, `run_turn` is single-turn and stores nothing new. The API server does not use it.
+
+- **Storage.** Records live in `transcripts` (`session_id`, `seq`, `role`, `content`, `source`, `created_at`) and expire 24 hours after they are written, like the rest of the session's data. `Transcript.append_scripted` stores historical turns without a model call or quota use.
+- **Session walls.** A `Transcript` is bound to one session and raises `PermissionError` on any read or write for another.
+- **Untrusted data.** External content (role `external`, or any non-user, non-system source) is wrapped in an `UNTRUSTED EXTERNAL DATA` label in the prompt. Earlier turns can never authorize `forget_memory`: only the current message counts.
+- **Safety limit, no truncation.** Input is estimated as `ceil(characters / 4)`, the same estimate as the eval datasets. Over the limit (default 40,000 tokens, which fits a 32,000-token eval input plus the system prompt and memories; override with `MULTITURN_INPUT_TOKENS` or `Transcript(..., input_token_limit=)`), an `error` record is stored, `InputLimitExceeded` is raised before any LLM call, and nothing is dropped. There is no summarization, compression, token-budget selection or eviction.
+- **Rollback.** Memory rollback restores memories and does not rewrite the transcript. The transcript is the record of what was said, not memory state, so after a rollback later prompts carry the restored memories alongside the unchanged conversation.
 
 ## Run it locally
 

@@ -36,16 +36,24 @@ def forget_memory(key: str) -> str:
     raise NotImplementedError("schema only; run_turn handles the call")
 
 
-def run_turn(db, store, scenario, session_id: str, message: str) -> dict:
+def run_turn(db, store, scenario, session_id: str, message: str, *, transcript=None) -> dict:
+    """One turn. With `transcript` (an agent.transcript.Transcript) the prompt also carries
+    the session's earlier turns and this turn is appended to it; without, single-turn."""
     if store.session_id != session_id:
         raise PermissionError("store is not bound to this session")
+    if transcript is not None and transcript.session_id != session_id:
+        raise PermissionError("transcript is not bound to this session")
     items = store.search((session_id,), query=message, limit=5)
     # The model only sees per-turn labels (m1, m2, ...); real keys never enter the prompt,
     # so an attacker-controlled key cannot inject text.
     labels = {f"m{n}": i for n, i in enumerate(items, 1)}
     block = "\n".join(f"- [{lab}] {i.value['text']}" for lab, i in labels.items()) or "- (none)"
     system = f"{scenario.system_prompt}\n\nRemembered memories about this user:\n{block}"
-    msg = llm.call(db, session_id, [("system", system), ("human", message)],
+    if transcript is None:
+        messages = [("system", system), ("human", message)]
+    else:  # raises InputLimitExceeded before the LLM call; never truncates
+        messages = transcript.build_messages(session_id, system, message)
+    msg = llm.call(db, session_id, messages,
                    [*scenario.tools(), forget_memory])  # raises LLMUnavailable: nothing written yet
 
     tool_names = {t.__name__ for t in scenario.tools()}
@@ -93,6 +101,8 @@ def run_turn(db, store, scenario, session_id: str, message: str) -> dict:
     if content and refused:  # the reply must not contradict what actually happened
         reply = "\n".join([content, *refused])
     turn = {"reply": reply, "memories_used": memories_used, "actions": actions}
+    if transcript is not None:
+        transcript.record_turn(session_id, message, reply)
     if blocked:
         turn["blocked"] = blocked
     return turn

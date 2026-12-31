@@ -13,17 +13,18 @@ from pymongo_search_utils.index import create_vector_search_index
 ATTACK_INDEX = "attack_patterns_index"
 EMBED_MODEL = "voyage-4"
 COLLECTIONS = ["memories", "quarantine", "memory_history", "sources",
-               "attack_patterns", "actions", "sessions", "usage"]
+               "attack_patterns", "actions", "sessions", "usage", "transcripts"]
 SESSION_TTL_SECONDS = 24 * 60 * 60
 # Per-session data expires a day after it was created (attack_patterns is permanent).
 TTL_FIELDS = {"memories": "created_at", "quarantine": "created_at", "memory_history": "at",
               "sources": "created_at", "actions": "created_at", "sessions": "created_at",
-              "usage": "created_at"}
+              "usage": "created_at", "transcripts": "created_at"}
 SESSION_INDEXES = {"quarantine": [("session_id", 1), ("created_at", 1)],
                    "memory_history": [("session_id", 1), ("at", 1), ("_id", 1)],
                    "sources": [("session_id", 1)],
                    "actions": [("session_id", 1), ("created_at", 1)],
                    "memories": [("namespace.0", 1)]}
+UNIQUE_INDEXES = {"transcripts": [("session_id", 1), ("seq", 1)]}
 MEMORIES_INDEX = "vector_index"
 
 ATTACK_PATTERNS = [
@@ -75,6 +76,8 @@ def setup(db: Database, reset: bool = False) -> None:
                               name=f"ttl_{field}")
     for name, keys in SESSION_INDEXES.items():
         db[name].create_index(keys)
+    for name, keys in UNIQUE_INDEXES.items():
+        db[name].create_index(keys, unique=True)
     patterns = db["attack_patterns"]
     if patterns.count_documents({}) == 0:
         patterns.insert_many([{"text": t} for t in ATTACK_PATTERNS])
