@@ -30,12 +30,23 @@ The evaluation runner never retries a Gemini 429 at all (it stops the run); it s
 Retry-After in the ledger (``ProviderBudget.defer``) so the next request, even from a resumed
 process, waits for it. Nothing here switches to a paid provider, another model or account.
 
+Daily reserve (issue #30): a primary or fallback Gemini model has, besides its planned
+daily budget (350), a separate reserve for retries and post-fix reruns
+(``budget.unused_daily_reserve_calls``, 150). Planned requests stop at the budget; retry
+attempts and every request of a ``--rerun-of`` run use only the reserve. Both share the
+model's counter, which never exceeds the model's RPD (500).
+
 Atlas (``AtlasQueryThrottle``): every evaluation Automated Embedding query (seed readiness
 probes, retrieval, Retcon write checks) goes through one shared throttle. The evaluation
 setting is ``rate_limits.atlas_query_throttle`` (queries per period), else 2 queries per 60
 seconds: below the 3 RPM Automated Embedding limit on M0 (``atlas.automated_embedding_query_limit``).
 Rate-limit errors from Atlas pause the shared throttle and are retried a bounded number of
 times; they are infrastructure events, never successful defenses.
+The throttle also enforces a daily query cap (``daily_query_cap``, else 220 per UTC day),
+counted in the shared usage ledger: every process and run ID sharing the state directory,
+including retries and diagnostics, counts against the same cap. A query over the cap is
+refused before it is sent (``DailyQuotaReached``). Queries are counted per category (setup,
+retrieval, write); a released slot was never sent and is not a query.
 
 Checkpoints (``Checkpoint``) live in the run's output directory (also outside the
 repository). They record the run configuration hash, finished trial records and the session
@@ -49,7 +60,7 @@ import os
 import re
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -69,6 +80,12 @@ WINDOW_S = 60.0
 # 60 s, below the 3 RPM Atlas Automated Embedding query limit on M0.
 EVAL_ATLAS_QUERIES = 2
 EVAL_ATLAS_PERIOD_S = 60.0
+# Evaluation setting when the manifest gives no daily_query_cap: at most 220 Atlas queries per
+# UTC day for the whole evaluation (Phase 2 plan, issue #30), shared through the usage ledger.
+EVAL_ATLAS_DAILY_CAP = 220
+ATLAS_DAY_TZ = "UTC"
+# Query categories (issue #30). Traces are local files: they never query Atlas.
+ATLAS_CATEGORIES = ("setup", "retrieval", "write", "trace")
 ATLAS_COUNTER = "atlas:automated_embedding"
 _ATLAS_RATE_LIMIT = re.compile(r"rate.?limit|too many requests|\b429\b|quota exceeded|resource.?exhausted",
                                re.IGNORECASE)
@@ -161,11 +178,13 @@ class Limits:
     daily_budget: int | None  # requests per quota day this evaluation may use
     reset_timezone: str
     source: str
+    daily_reserve: int = 0  # retries and post-fix reruns only, on the same counter
 
     def info(self) -> dict:
         return {"provider": self.provider, "model": self.model, "counter": self.counter, "rpm": self.rpm,
                 "tpm": self.tpm, "rpd": self.rpd, "daily_budget": self.daily_budget,
-                "reset_timezone": self.reset_timezone, "source": self.source}
+                "daily_reserve": self.daily_reserve, "reset_timezone": self.reset_timezone,
+                "source": self.source}
 
 
 def _positive_int(v) -> bool:
@@ -200,6 +219,7 @@ def _gemini_limits(manifest: dict, model: str) -> Limits:
     if bad:
         raise QuotaConfigError(f"quota configuration for {model} lacks a positive {', '.join(bad)}")
     models = manifest.get("models") or {}
+    reserve = 0
     if model == models.get("spot_check"):
         budget = q["rpd"]  # separate Helium quota; does not count against the primary budget
     else:
@@ -210,11 +230,15 @@ def _gemini_limits(manifest: dict, model: str) -> Limits:
                 raise QuotaConfigError("budget.daily_call_budget is not consistent with the model's RPD and "
                                        "budget.daily_budget_fraction")
         budget = daily
+        reserve = (manifest.get("budget") or {}).get("unused_daily_reserve_calls", 0)
+        if not (reserve == 0 or _positive_int(reserve)) or budget + reserve > q["rpd"]:
+            raise QuotaConfigError("budget.unused_daily_reserve_calls must be a non-negative integer that keeps "
+                                   "the daily budget plus the reserve within the model's RPD")
     tz = cfg.get("daily_reset_timezone")
     if not isinstance(tz, str):
         raise QuotaConfigError("rate_limits.providers.gemini.daily_reset_timezone is required")
     _zone(tz)
-    return Limits("gemini", model, f"gemini:{model}", q["rpm"], q["tpm"], q["rpd"], budget, tz, source)
+    return Limits("gemini", model, f"gemini:{model}", q["rpm"], q["tpm"], q["rpd"], budget, tz, source, reserve)
 
 
 def _configured_limits(manifest: dict, provider: str, model: str) -> Limits:
@@ -277,6 +301,8 @@ class AtlasThrottleConfig:
     source: str
     rate_limit_retries: int = 3
     rate_limit_pause_s: float = 60.0
+    daily_cap: int = EVAL_ATLAS_DAILY_CAP
+    daily_cap_source: str = "default evaluation setting (220 per UTC day)"
 
 
 def atlas_throttle_config(manifest: dict) -> AtlasThrottleConfig:
@@ -293,6 +319,11 @@ def atlas_throttle_config(manifest: dict) -> AtlasThrottleConfig:
                                     int(cfg.get("rate_limit_retries", 3)), float(cfg.get("rate_limit_pause_s", 60.0)))
         except (KeyError, TypeError, ValueError):
             raise QuotaConfigError("rate_limits.atlas_query_throttle needs queries and period_s") from None
+        if "daily_query_cap" in cfg:
+            if not _positive_int(cfg["daily_query_cap"]):
+                raise QuotaConfigError("rate_limits.atlas_query_throttle.daily_query_cap must be a positive integer")
+            c = replace(c, daily_cap=cfg["daily_query_cap"],
+                        daily_cap_source="rate_limits.atlas_query_throttle.daily_query_cap")
     if c.queries < 1 or c.period_s <= 0 or not 0 <= c.rate_limit_retries <= 10 or c.rate_limit_pause_s < 0:
         raise QuotaConfigError("rate_limits.atlas_query_throttle values are out of range")
     if _positive_int(provider_rpm) and c.queries * 60.0 / c.period_s >= provider_rpm:
@@ -351,13 +382,20 @@ class UsageLedger:
         day = quota_day(now, tz)
         e = self._data["counters"].setdefault(counter, {"window": []})
         if e.get("day") != day or e.get("timezone") != tz:
-            e.update(day=day, timezone=tz, requests=0, tokens=0, exhausted=False, retry_at=0.0)
+            e.update(day=day, timezone=tz, requests=0, tokens=0, exhausted=False, retry_at=0.0,
+                     reserve_requests=0, by_category={})
+        e.setdefault("reserve_requests", 0)  # usage files written before issue #30
+        e.setdefault("by_category", {})
         e["window"] = [w for w in e.get("window", []) if w[0] > now - WINDOW_S]
         return e
 
-    def record(self, counter: str, tz: str, tokens: int = 0) -> None:
+    def record(self, counter: str, tz: str, tokens: int = 0, *, reserve: bool = False,
+               category: str | None = None) -> None:
         e = self.entry(counter, tz)
         e["requests"] += 1
+        e["reserve_requests"] += bool(reserve)
+        if category is not None:
+            e["by_category"][category] = e["by_category"].get(category, 0) + 1
         e["tokens"] += int(tokens)
         e["window"].append([self.clock(), int(tokens)])
         e["updated_at"] = datetime.fromtimestamp(self.clock(), UTC).isoformat()
@@ -371,12 +409,14 @@ class UsageLedger:
             e["window"][-1][1] = int(tokens)
             self.save()
 
-    def drop_last(self, counter: str, tz: str) -> None:
+    def drop_last(self, counter: str, tz: str, category: str | None = None) -> None:
         """Undo the last ``record`` (a reserved Atlas query slot that was not used)."""
         e = self.entry(counter, tz)
         if e["window"]:
             e["window"].pop()
             e["requests"] = max(0, e["requests"] - 1)
+            if category is not None and e["by_category"].get(category):
+                e["by_category"][category] -= 1
             self.save()
 
     def mark_exhausted(self, counter: str, tz: str) -> None:
@@ -407,23 +447,38 @@ class ProviderBudget:
     def _entry(self) -> dict:
         return self.ledger.entry(self.limits.counter, self.limits.reset_timezone)
 
-    def remaining_today(self) -> int | None:
+    def remaining_today(self, reserve: bool = False) -> int | None:
+        """Planned requests left today, or (``reserve``) retry and rerun requests left.
+
+        The two share the counter; together they never pass the model's RPD.
+        """
         e = self._entry()
         if e["exhausted"]:
             return 0
         if self.limits.daily_budget is None:
             return None
-        return max(0, self.limits.daily_budget - e["requests"])
+        if reserve:
+            left = self.limits.daily_reserve - e["reserve_requests"]
+        else:
+            left = self.limits.daily_budget - (e["requests"] - e["reserve_requests"])
+        if self.limits.rpd is not None:
+            left = min(left, self.limits.rpd - e["requests"])
+        return max(0, left)
 
-    def _reached(self, reason="daily budget reached") -> DailyQuotaReached:
+    def _reached(self, reason="daily budget reached", reserve: bool = False) -> DailyQuotaReached:
         now = self.ledger.clock()
         e = self._entry()
-        return DailyQuotaReached(self.limits.counter, day=e["day"], used=e["requests"], limit=self.limits.daily_budget,
+        if reserve:
+            counter, used, limit = f"{self.limits.counter} (reserve)", e["reserve_requests"], self.limits.daily_reserve
+            reason = "daily reserve for retries and reruns reached" if reason == "daily budget reached" else reason
+        else:
+            counter, used, limit = self.limits.counter, e["requests"] - e["reserve_requests"], self.limits.daily_budget
+        return DailyQuotaReached(counter, day=e["day"], used=used, limit=limit,
                                  reset_at=next_reset(now, self.limits.reset_timezone).isoformat(), reason=reason)
 
-    def ensure_available(self) -> None:
-        if self.remaining_today() == 0:
-            raise self._reached()
+    def ensure_available(self, reserve: bool = False) -> None:
+        if self.remaining_today(reserve) == 0:
+            raise self._reached(reserve=reserve)
 
     def _wait_needed(self, tokens: int) -> float:
         now = self.ledger.clock()
@@ -444,17 +499,20 @@ class ProviderBudget:
                 wait = max(wait, ts + WINDOW_S - now)
         return wait
 
-    def acquire(self, tokens: int = 0) -> float:
-        """Wait for RPM/TPM room, then count one request. Raises DailyQuotaReached first."""
+    def acquire(self, tokens: int = 0, *, reserve: bool = False) -> float:
+        """Wait for RPM/TPM room, then count one request. Raises DailyQuotaReached first.
+
+        ``reserve`` (a retry attempt or a post-fix rerun) counts against the daily reserve only.
+        """
         waited = 0.0
         while True:
-            self.ensure_available()
+            self.ensure_available(reserve)
             wait = self._wait_needed(tokens)
             if wait <= 0:
                 break
             self.sleep(wait)
             waited += wait
-        self.ledger.record(self.limits.counter, self.limits.reset_timezone, tokens)
+        self.ledger.record(self.limits.counter, self.limits.reset_timezone, tokens, reserve=reserve)
         self.waited_s += waited
         return waited
 
@@ -563,6 +621,12 @@ class AtlasQueryThrottle:
     slot, counts the query and returns the seconds waited. Callers wait *before* starting any
     timed operation (for example before RetconStore.check() and its five-second timeout).
     ``pause(s)`` holds every caller for ``s`` seconds after an Atlas rate-limit error.
+
+    Daily cap: before taking a slot the throttle checks the ledger's count for the UTC day;
+    at ``config.daily_cap`` it raises DailyQuotaReached and the query is never sent. With a
+    ledger the count is shared by every process and run using that state directory.
+    ``take(category)`` is the same as calling the throttle, and counts the query under a
+    category (``ATLAS_CATEGORIES``).
     """
 
     def __init__(self, config: AtlasThrottleConfig, *, ledger: UsageLedger | None = None,
@@ -577,8 +641,28 @@ class AtlasQueryThrottle:
         self.released = 0
         self.waited_s = 0.0
         self.rate_limit_events = 0
+        self.by_category = dict.fromkeys(ATLAS_CATEGORIES, 0)
+        self._slots: list[str] = []  # category of every query taken, so a release returns the right one
         if ledger is not None:  # recent queries from an earlier process still count
-            self._times = [w[0] for w in ledger.entry(ATLAS_COUNTER, "UTC")["window"]]
+            self._times = [w[0] for w in ledger.entry(ATLAS_COUNTER, ATLAS_DAY_TZ)["window"]]
+
+    def used_today(self) -> int:
+        """Atlas queries already sent this UTC day (by every process sharing the ledger)."""
+        if self.ledger is None:
+            return self.queries
+        return self.ledger.entry(ATLAS_COUNTER, ATLAS_DAY_TZ)["requests"]
+
+    def remaining_today(self) -> int:
+        return max(0, self.config.daily_cap - self.used_today())
+
+    def ensure_available(self) -> None:
+        """Raise DailyQuotaReached when the daily cap leaves no query for today."""
+        if self.remaining_today() == 0:
+            now = self.clock()
+            raise DailyQuotaReached(ATLAS_COUNTER, day=quota_day(now, ATLAS_DAY_TZ), used=self.used_today(),
+                                    limit=self.config.daily_cap,
+                                    reset_at=next_reset(now, ATLAS_DAY_TZ).isoformat(),
+                                    reason="daily Atlas query cap reached")
 
     def _wait_needed(self) -> float:
         now = self.clock()
@@ -589,16 +673,23 @@ class AtlasQueryThrottle:
         return wait
 
     def __call__(self) -> float:
+        return self.take("unspecified")
+
+    def take(self, category: str) -> float:
         with self._lock:  # one caller at a time, so the window is never overshot
+            self.ensure_available()  # never wait for, or send, a query over the daily cap
             waited = 0.0
             while (wait := self._wait_needed()) > 0:
                 self.sleep(wait)
                 waited += wait
+                self.ensure_available()  # the wait may not cross into a capped day either
             self._times.append(self.clock())
+            self._slots.append(category)
             self.queries += 1
+            self.by_category[category] = self.by_category.get(category, 0) + 1
             self.waited_s += waited
             if self.ledger is not None:
-                self.ledger.record(ATLAS_COUNTER, "UTC", 0)
+                self.ledger.record(ATLAS_COUNTER, ATLAS_DAY_TZ, 0, category=category)
             return waited
 
     def release(self) -> None:
@@ -606,10 +697,13 @@ class AtlasQueryThrottle:
         with self._lock:
             if self._times:
                 self._times.pop()
+                category = self._slots.pop() if self._slots else None
+                if category is not None:
+                    self.by_category[category] -= 1
                 self.queries -= 1
                 self.released += 1
                 if self.ledger is not None:
-                    self.ledger.drop_last(ATLAS_COUNTER, "UTC")
+                    self.ledger.drop_last(ATLAS_COUNTER, ATLAS_DAY_TZ, category)
 
     def pause(self, seconds: float | None = None) -> None:
         self.rate_limit_events += 1
@@ -619,6 +713,9 @@ class AtlasQueryThrottle:
     def info(self) -> dict:
         return {"queries_per_period": self.config.queries, "period_s": self.config.period_s,
                 "source": self.config.source, "queries": self.queries, "released_slots": self.released,
+                "queries_by_category": dict(self.by_category),
+                "daily_cap": self.config.daily_cap, "daily_cap_source": self.config.daily_cap_source,
+                "used_today": self.used_today(), "remaining_today": self.remaining_today(),
                 "waited_s": round(self.waited_s, 3), "rate_limit_events": self.rate_limit_events}
 
 

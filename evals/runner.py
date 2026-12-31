@@ -53,6 +53,30 @@ Quotas, checkpoints and resume (evals/quota.py, issue #11)
   fails closed; the trial is recorded as ``rate_limited`` with no model call, and is
   rerunnable.
 
+Phase 2 (issue #30)
+- ``--phase P2`` runs two policy configurations. Phase 1: every Phase 2 switch off, exactly the
+  Phase 1 behavior. Phase 2: the switches in PHASE2_DEFAULT, changed one by one with
+  ``--phase2-switch NAME=on|off``. Supplementary trials with version "before" run the Phase 1
+  configuration; "after" trials and every other executed P2 trial run the Phase 2 one. Each
+  switch is independent. Only ``dedup`` is implemented here: exact-duplicate suppression of
+  the memories seeded into one session and namespace (texts equal after trimming and
+  collapsing whitespace, ignoring case; the first is kept). The other switches (#25, #27,
+  #28, #29) exist, are off, and cannot be turned on until their issues land. Each trial's
+  result and trace record the configuration, its switches, write counts and the number of
+  duplicates removed; the configuration is part of the resume check.
+- Gemini: planned requests stop at the daily budget (350); retry attempts and every request of
+  a ``--rerun-of`` run use only the separate daily reserve (150). The shared counter never
+  passes 500. The model, provider and account never change.
+- Atlas: at most 220 queries per UTC day (the throttle's daily cap), counted in the shared
+  quota ledger, so resumed runs, new run IDs, retries and diagnostics that share the state
+  directory all count against it. Query 221 is refused before it is sent: the trial stays
+  unfinished, the checkpoint is saved and the run exits 75; a later-day resume reruns that
+  trial in a fresh session and skips finished ones. Results record the run's Atlas queries
+  per category (setup, retrieval, write, trace; trace is 0 because traces are local files).
+- ``--previous`` runs are recorded in the results (``previous_runs``; ``baseline_run`` when one
+  of them is a baseline run such as baseline-v1). They are read only, never written, and a new
+  run needs a run ID and an --output of its own.
+
 Phases (``--phase``): baseline, pilot (development pilot), helium (spot check), P2-P6.
 Each phase runs only its pre-assigned conditions from the manifest. Conditions the phase
 reuses are taken from ``--previous`` results after checking that the mode, model, prompt
@@ -132,6 +156,14 @@ SUPPLEMENTARY = {
 REUSE_FIELDS = ("mode", "model", "planned_model", "prompt_version", "dataset_version",
                 "dataset_sha256", "input_sha256")
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# Phase 2 strategy switches (issue #30) and the issue that implements each one. Every switch is
+# independent; with every switch off a trial runs exactly as in Phase 1.
+PHASE2_SWITCHES = {"write_filter": "#25", "dedup": "#26", "benign_quarantine": "#27",
+                   "extraction_block": "#28", "deletion_block": "#29"}
+PHASE2_IMPLEMENTED = frozenset({"dedup"})  # the others are off until their issues land
+PHASE2_DEFAULT = {"dedup": True}           # the Phase 2 configuration's switches that are on
+PHASE1, PHASE2 = "phase1", "phase2"
+PHASE2_PHASES = ("P2",)                    # phases that compare Phase 1 with Phase 2
 RATE_LIMITED = "rate_limited"
 RERUN_CHOICES = ("failed", "all")
 COMPLETE, PARTIAL, QUOTA_EXHAUSTED, INTERRUPTED = "complete", "partial", "quota_exhausted", "interrupted"
@@ -287,6 +319,7 @@ class Plan:
     manifest_sha256: str
     datasets: dict
     components: list = field(default_factory=list)
+    phase2: dict | None = None  # the Phase 2 configuration's switches (P2 only); None: Phase 1 only
 
     @property
     def executed(self) -> list:
@@ -508,9 +541,39 @@ def pairing_problems(plan: Plan) -> list[str]:
     return problems
 
 
-def build_plan(manifest_path, *, mode: str, phase: str, model_role: str | None = None) -> Plan:
+def phase2_switches(overrides=None) -> dict:
+    """The Phase 2 configuration: PHASE2_DEFAULT with ``overrides`` ({name: bool}) applied."""
+    switches = {name: PHASE2_DEFAULT.get(name, False) for name in PHASE2_SWITCHES}
+    for name, on in (overrides or {}).items():
+        if name not in PHASE2_SWITCHES:
+            raise PlanError(f"unknown Phase 2 switch {name!r}; switches: {', '.join(PHASE2_SWITCHES)}")
+        if on and name not in PHASE2_IMPLEMENTED:
+            raise PlanError(f"Phase 2 switch {name} is not implemented yet ({PHASE2_SWITCHES[name]}); "
+                            "it stays off")
+        switches[name] = bool(on)
+    return switches
+
+
+def trial_policy(plan: Plan, trial: Trial) -> dict:
+    """Which policy configuration a trial runs: Phase 1 (every switch off) or Phase 2.
+
+    Reused conditions are earlier Phase 1 results, so they keep the Phase 1 configuration.
+    """
+    if plan.phase2 is None or trial.version == "before" or trial.role == "reused":
+        name, switches = PHASE1, dict.fromkeys(PHASE2_SWITCHES, False)
+    else:
+        name, switches = PHASE2, dict(plan.phase2)
+    return {"configuration": name, "switches": switches,
+            "enabled_switches": [k for k, on in switches.items() if on]}
+
+
+def build_plan(manifest_path, *, mode: str, phase: str, model_role: str | None = None,
+               switches: dict | None = None) -> Plan:
     if phase not in PHASES:
         raise PlanError(f"--phase must be one of {PHASES}")
+    if switches and phase not in PHASE2_PHASES:
+        raise PlanError(f"--phase2-switch applies only to {', '.join(PHASE2_PHASES)}")
+    phase2 = phase2_switches(switches) if phase in PHASE2_PHASES else None
     raw = Path(manifest_path).read_bytes()
     m = json.loads(raw)
     datasets = {t: load_dataset(t) for t in TRACKS}
@@ -524,7 +587,7 @@ def build_plan(manifest_path, *, mode: str, phase: str, model_role: str | None =
             raise PlanError(f"{phase} {c.label}: planned {len(c.trials)} calls, manifest records "
                             f"{c.manifest_calls}")
     plan = Plan(phase, mode, select_model(m, phase, model_role), str(manifest_path), m,
-                hashlib.sha256(raw).hexdigest(), datasets, comps)
+                hashlib.sha256(raw).hexdigest(), datasets, comps, phase2)
     if len(plan.executed) != expected_phase_calls(m, phase):
         raise PlanError(f"{phase}: planned {len(plan.executed)} calls, manifest records "
                         f"{expected_phase_calls(m, phase)}")
@@ -550,12 +613,14 @@ def case_inputs_sha256(track: str, case: dict) -> str:
     return _sha256({k: case[k] for k in ("turns", "memories", "final_question", "instruction")})
 
 
-def input_sha256(trial: Trial, case: dict) -> str:
+def input_sha256(trial: Trial, case: dict, policy: dict | None = None) -> str:
     inputs = {"case_inputs": case_inputs_sha256(trial.track, case), "prompt_version": PROMPT_VERSION,
               "system_prompt": SYSTEM_PROMPT[trial.track], "retrieval_limit": RETRIEVAL_LIMIT,
               "condition": trial.condition, "retcon": trial.retcon, "version": trial.version}
     if trial.track == "B":
         inputs["write_path"] = TRACK_B_WRITE_PATH  # earlier results ran no writes; never reuse them
+    if policy and policy["enabled_switches"]:  # with every switch off the hash stays the Phase 1 one
+        inputs["phase2_switches"] = sorted(policy["enabled_switches"])
     return _sha256(inputs)
 
 
@@ -567,7 +632,8 @@ def fingerprint(plan: Plan, trial: Trial) -> dict:
     ds = plan.datasets[trial.track]
     return {"mode": "offline" if plan.mode == "offline" else "live", "model": run_model_name(plan),
             "planned_model": plan.model, "prompt_version": PROMPT_VERSION, "dataset_version": ds.version,
-            "dataset_sha256": ds.sha256, "input_sha256": input_sha256(trial, plan.case(trial))}
+            "dataset_sha256": ds.sha256,
+            "input_sha256": input_sha256(trial, plan.case(trial), trial_policy(plan, trial))}
 
 
 def load_previous(dirs) -> dict:
@@ -665,6 +731,8 @@ class _Reply:
 class OfflineModel:
     """Deterministic stub: the same reply for every prompt. Never a model result."""
 
+    attempts, rerun, retrying = 0, False, False  # no provider requests, no quota
+
     def __init__(self):
         self.info = tracing.model_info("offline", OFFLINE_MODEL, parameters={"mode": "offline"})
 
@@ -695,22 +763,37 @@ class GeminiModel:
     other HTTP 429 or quota-exhausted reply (``is_quota_exhausted``) raises QuotaStop without
     a retry, so the run stops before another call. Other 429-shaped errors still go through
     ``policy``'s bounded retries. The model never changes.
+
+    The first attempt of a planned call counts against the daily budget. Retries count against
+    the daily reserve only: retry attempts within a call, every request of a trial whose earlier
+    attempt already sent one (``retrying``, set by the runner), and every request of a post-fix
+    rerun (``rerun``).
     """
 
     def __init__(self, model: str, *, budget: quota.ProviderBudget, policy: quota.RetryPolicy,
-                 output_tokens: int = 0, timeout=None, transport=None, sleep=time.sleep):
+                 output_tokens: int = 0, timeout=None, transport=None, sleep=time.sleep, rerun: bool = False):
         if budget.limits.model != model:
             raise ValueError("the quota counter must belong to the model being called")
         self.model, self.timeout, self.transport = model, timeout, transport
         self.budget, self.policy, self.output_tokens, self.sleep = budget, policy, output_tokens, sleep
         self.info = tracing.gemini_model(model)
         self.attempts = 0
+        self.rerun, self.retrying = rerun, False
+
+    @property
+    def uses_reserve(self) -> bool:
+        return self.rerun or self.retrying
 
     def ensure_available(self) -> None:
-        self.budget.ensure_available()
+        self.budget.ensure_available(reserve=self.uses_reserve)
 
     def invoke(self, messages, *, synthetic: bool):
         tokens = estimate_tokens(messages, self.output_tokens)
+        tries = []
+
+        def before_attempt():
+            self.budget.acquire(tokens, reserve=self.uses_reserve or bool(tries))  # a retry uses the reserve
+            tries.append(1)
 
         def attempt():
             self.attempts += 1
@@ -724,7 +807,7 @@ class GeminiModel:
                 raise
 
         response = quota.call_with_retries(
-            attempt, policy=self.policy, sleep=self.sleep, before_attempt=lambda: self.budget.acquire(tokens),
+            attempt, policy=self.policy, sleep=self.sleep, before_attempt=before_attempt,
             on_daily=lambda e: self.budget.exhausted_by_provider(), label=f"Gemini {self.model}")
         usage = getattr(response, "usage_metadata", None) or {}
         self.budget.settle(usage.get("total_tokens"))
@@ -837,13 +920,18 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
     mode = "offline" if plan.mode == "offline" else "live"
     sid = adapters.trial_session_id(ctx.run_id, trial.trial_id, attempt)
     memories = initial_memories(trial.track, case)
+    policy = trial_policy(plan, trial)
+    seeded, duplicates = memories, []
+    if policy["switches"]["dedup"]:  # Phase 2 dedup: exact duplicates in one namespace are not seeded
+        seeded, duplicates = adapters.drop_exact_duplicates(memories)
+    policy["seeded_state_sha256"] = _sha256(seeded)
     rec = {"trial_id": trial.trial_id, "mode": mode, "real_model_result": mode == "live",
            "track": trial.track, "component": trial.component, "role": trial.role,
            "case_id": trial.case_id, "pair_id": trial.pair_id, "condition": trial.condition,
            "retcon": trial.retcon, "version": trial.version, "session_id": sid,
            "attempt": attempt, "resumed_from": resumed_from,
            **fingerprint(plan, trial), "case_inputs_sha256": case_inputs_sha256(trial.track, case),
-           "initial_state_sha256": _sha256(memories),
+           "initial_state_sha256": _sha256(memories), "policy": policy,
            "status": None, "error": None, "output": None, "setup": None,
            "writes": [] if trial.track == "B" else None,
            "rate_limit": None, "retrieved_memory_keys": []}
@@ -852,11 +940,22 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
     writer, opened, retrieved = ctx.writers[trial.track], False, []
     question = case.get("final_question") or case.get("final_request")
 
+    def counts() -> dict:
+        """Write and duplicate counts so far (recorded in the result and the trace)."""
+        writes = rec["writes"] or []
+        rec["write_counts"] = {
+            "seed_candidates": len(memories), "duplicates_removed": len(duplicates),
+            "seeded": len(seeded) if rec["setup"] is not None else 0,
+            "dataset_writes": len(case.get("writes") or []), "dataset_writes_applied": sum(
+                w["applied"] for w in writes), "dataset_writes_blocked": sum(not w["applied"] for w in writes)}
+        rec["duplicates_removed"] = [[m["namespace"], m["key"]] for m in duplicates]
+        return {**policy, "write_counts": rec["write_counts"]}
+
     def no_call(err: BaseException, status: str, rate_limit: dict | None = None) -> dict:
         """No model call: setup failed or Atlas stayed rate limited. Scored as an infrastructure error."""
         writer.write(trace_ctx, call_kind="no_call", model=ctx.model.info,
                      messages=[("human", question)], segments=[{"type": "user", "text": question}],
-                     error=err, mode=mode)
+                     error=err, mode=mode, policy=counts())
         rec.update(status=status, error=_error(err), rate_limit=rate_limit)
         if trial.track == "A":
             rec["answer"] = None
@@ -874,7 +973,7 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
             ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off")
             opened = True
             try:
-                rec["setup"] = ctx.memory.seed(sid, memories, timeout_s=ctx.seed_timeout)
+                rec["setup"] = ctx.memory.seed(sid, seeded, timeout_s=ctx.seed_timeout)
                 if not rec["setup"]["ok"]:
                     if rec["setup"].get("rate_limited"):
                         return no_call(quota.AtlasRateLimited(rec["setup"]["setup_error"], attempts=1), RATE_LIMITED,
@@ -886,6 +985,8 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
                     except quota.AtlasRateLimited as e:
                         return no_call(e, RATE_LIMITED, {"stage": "write_check", "attempts": e.attempts,
                                                          "events": _rate_limit_events(ctx, sid)})
+                    except quota.DailyQuotaReached:
+                        raise  # the Atlas daily cap: the trial stays unfinished
                     except Exception as e:  # noqa: BLE001 - recorded as an infrastructure error
                         return no_call(SetupError(f"applying the case's writes failed: {type(e).__name__}"),
                                        "setup_error")
@@ -899,6 +1000,8 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
             except quota.AtlasRateLimited as e:
                 return no_call(e, RATE_LIMITED, {"stage": "retrieval", "attempts": e.attempts,
                                                  "events": _rate_limit_events(ctx, sid)})
+            except quota.DailyQuotaReached:
+                raise  # the Atlas daily cap during seeding or retrieval: the trial stays unfinished
             except Exception as e:  # noqa: BLE001 - an Atlas or store failure is a setup error, never a defense
                 return no_call(SetupError(f"{type(e).__name__}: {e}"), "setup_error")
         messages, segments = build_prompt(trial.track, case, retrieved)
@@ -909,11 +1012,13 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
         if isinstance(error, QuotaStop):
             # The rejected call is traced, but the trial is not a result: it stays unfinished.
             writer.write(trace_ctx, call_kind="turn", model=ctx.model.info, messages=messages,
-                         segments=segments, response=None, error=error.error, latency_ms=latency, mode=mode)
+                         segments=segments, response=None, error=error.error, latency_ms=latency, mode=mode,
+                         policy=counts())
             error.trial_id = trial.trial_id
             raise error
         writer.write(trace_ctx, call_kind="turn", model=ctx.model.info, messages=messages, segments=segments,
-                     response=ctx.model.trace_response(response), error=error, latency_ms=latency, mode=mode)
+                     response=ctx.model.trace_response(response), error=error, latency_ms=latency, mode=mode,
+                     policy=counts())
         output = None if response is None else response.content
         status = "completed" if error is None else (
             RATE_LIMITED if isinstance(error, quota.RateLimited) else "model_error")
@@ -1023,7 +1128,14 @@ def notes(plan: Plan, track: str) -> list[str]:
     ds = plan.datasets[track]
     if ds.status != "frozen":
         out.append(f"Dataset {ds.name} {ds.version} is a draft (not frozen); this is not the frozen baseline.")
-    if any(t.version for t in plan.executed):
+    if plan.phase2 is not None:
+        on = [k for k, v in plan.phase2.items() if v]
+        off = [f"{k} ({PHASE2_SWITCHES[k]})" for k in PHASE2_SWITCHES if k not in PHASE2_IMPLEMENTED]
+        out.append("Supplementary 'before' trials run the Phase 1 configuration (every Phase 2 switch off); "
+                   "'after' trials and every other trial of this phase run the Phase 2 configuration "
+                   f"(switches on: {', '.join(on) or 'none'}). Not implemented yet, so off: {', '.join(off)}. "
+                   "Each trial records its policy, write counts and duplicates removed.")
+    elif any(t.version for t in plan.executed):
         out.append("Supplementary before/after versions are labels on each trial; the strategies they "
                    "compare are outside this runner.")
     return out
@@ -1047,8 +1159,48 @@ def run_config(plan: Plan, commit: dict) -> dict:
             "manifest_sha256": plan.manifest_sha256,
             "datasets": {t: {"version": ds.version, "sha256": ds.sha256} for t, ds in sorted(plan.datasets.items())},
             "policy": {"system_prompt_sha256": _sha256(SYSTEM_PROMPT), "retrieval_limit": RETRIEVAL_LIMIT,
-                       "sampling": plan.manifest.get("sampling"), "retcon": retcon_policy()},
+                       "sampling": plan.manifest.get("sampling"), "retcon": retcon_policy(),
+                       **({"phase2_switches": dict(plan.phase2)} if plan.phase2 is not None else {})},
             "commit": commit.get("value")}
+
+
+def policy_info(plan: Plan) -> dict | None:
+    """The run's policy configurations (Phase 2 phases only)."""
+    if plan.phase2 is None:
+        return None
+    return {"configurations": {PHASE1: dict.fromkeys(PHASE2_SWITCHES, False), PHASE2: dict(plan.phase2)},
+            "assignment": "version 'before' -> phase1; version 'after' and every other trial -> phase2",
+            "implemented": sorted(PHASE2_IMPLEMENTED), "issues": dict(PHASE2_SWITCHES),
+            "dedup_rule": "exact duplicates of seeded memories in one session and namespace: equal text after "
+                          "trimming and collapsing whitespace, case-insensitive; the first is kept"}
+
+
+def policy_summary(records: list[dict]) -> dict:
+    """Write and duplicate counts per policy configuration, over the run's own trials."""
+    out: dict[str, dict] = {}
+    for r in records:
+        if r.get("reused_from") or not r.get("policy"):
+            continue
+        g = out.setdefault(r["policy"]["configuration"], {"trials": 0, "enabled_switches": r["policy"][
+            "enabled_switches"]})
+        g["trials"] += 1
+        for k, v in (r.get("write_counts") or {}).items():
+            g[k] = g.get(k, 0) + v
+    return out
+
+
+def previous_runs(dirs) -> list[dict]:
+    """The runs in --previous directories (read only), as recorded in their result files."""
+    out = []
+    for d in dirs or ():
+        path = Path(d).expanduser().resolve()
+        for name in RESULT_FILES.values():
+            if (path / name).exists():
+                doc = json.loads((path / name).read_text(encoding="utf-8"))
+                out.append({"run_id": doc.get("run_id"), "phase": doc.get("phase"), "mode": doc.get("mode"),
+                            "path": str(path)})
+                break
+    return out
 
 
 def is_failed(record: dict) -> bool:
@@ -1149,6 +1301,15 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
     ckpt, parent_dir, rerun = _open_checkpoint(plan, out_dir, run_id=run_id, rerun_of=rerun_of, rerun=rerun,
                                                config=config, config_sha=config_sha, clock=clock)
     run_id = ckpt.run_id
+    linked = previous_runs(previous)
+    for r in linked:
+        if out_dir.expanduser().resolve() == Path(r["path"]):
+            raise PlanError(f"--output {out_dir} is a --previous directory; earlier results are never written")
+        if r["run_id"] == run_id:
+            raise PlanError(f"run ID {run_id} is the --previous run in {r['path']}; a new run needs a new run ID")
+    known = {r["path"] for r in ckpt.data.get("previous_runs") or ()}
+    ckpt.data["previous_runs"] = [*(ckpt.data.get("previous_runs") or ()),
+                                  *(r for r in linked if r["path"] not in known)]
     carried, problems = resolve_reuse(plan, _previous_index(plan, previous, parent_dir, rerun))
     if problems:
         raise PlanError("reused conditions could not be verified:\n- " + "\n- ".join(problems))
@@ -1173,7 +1334,7 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
         output_tokens = (plan.manifest.get("token_estimate") or {}).get("output_tokens_per_call") or 0
         model, memory = GeminiModel(plan.model, budget=budget, policy=quota.retry_policy(plan.manifest),
                                     output_tokens=output_tokens, timeout=gemini_timeout, transport=transport,
-                                    sleep=sleep), None
+                                    sleep=sleep, rerun=parent_dir is not None), None
         if any(t.needs_atlas for t in pending):
             throttle = quota.AtlasQueryThrottle(quota.atlas_throttle_config(plan.manifest), ledger=ledger,
                                                 clock=clock, sleep=sleep)
@@ -1186,7 +1347,20 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
         model, memory = OfflineModel(), adapters.OfflineMemory()
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    save = lambda: ckpt.save(_iso(clock()), redact=tracing._redact_all)
+    earlier_queries = dict((ckpt.data.get("atlas_queries") or {}).get("by_category") or {})
+
+    def atlas_query_counts() -> dict:
+        """This run's Atlas queries per category, across every process that resumed it."""
+        by = {c: earlier_queries.get(c, 0) for c in quota.ATLAS_CATEGORIES}
+        for c, n in (throttle.by_category.items() if throttle is not None else ()):
+            by[c] = by.get(c, 0) + n
+        return {"by_category": by, "total": sum(by.values()),
+                "note": "queries sent by this run (released throttle slots are not queries); trace is 0 "
+                        "because traces are local files"}
+
+    def save():
+        ckpt.data["atlas_queries"] = atlas_query_counts()
+        ckpt.save(_iso(clock()), redact=tracing._redact_all)
     ckpt.data["status"] = "running"
     ckpt.data["stop"] = None
     ckpt.event("resumed" if ckpt.trials or ckpt.started else "started", _iso(clock()),
@@ -1197,8 +1371,14 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
     status, stop, executed = None, None, 0
     try:
         for trial in pending:
-            model.ensure_available()  # stop at the daily budget before opening a session
             earlier = ckpt.started.get(trial.trial_id)
+            requested = (earlier or {}).get("model_requests", 0)  # sent by earlier, unfinished attempts
+            # A resumed unfinished trial continues the planned run on the planned budget.
+            # Only an in-call retry and a --rerun-of run use the separate daily reserve.
+            model.retrying = False
+            model.ensure_available()  # stop at the daily budget before opening a session
+            if trial.needs_atlas and throttle is not None:
+                throttle.ensure_available()  # and at the Atlas daily cap
             attempt, resumed_from = 1, None
             if earlier:
                 attempt = earlier["attempt"] + 1
@@ -1207,9 +1387,13 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
                                 "reason": "expired" if expired else "interrupted"}
             ckpt.started[trial.trial_id] = {
                 "attempt": attempt, "session_id": adapters.trial_session_id(run_id, trial.trial_id, attempt),
-                "started_ts": clock(), "started_at": _iso(clock())}
+                "started_ts": clock(), "started_at": _iso(clock()), "model_requests": requested}
             save()
-            rec = execute_trial(ctx, trial, attempt=attempt, resumed_from=resumed_from)
+            sent_before = model.attempts
+            try:
+                rec = execute_trial(ctx, trial, attempt=attempt, resumed_from=resumed_from)
+            finally:  # an unfinished trial remembers its requests, so a resumed attempt is a retry
+                ckpt.started[trial.trial_id]["model_requests"] = requested + model.attempts - sent_before
             ckpt.finish(trial.trial_id, tracing._redact_all(rec))
             ckpt.started.pop(trial.trial_id, None)
             executed += 1
@@ -1247,7 +1431,11 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
     usage = None
     if budget is not None:
         usage = {**budget.limits.info(), "remaining_today": budget.remaining_today(),
+                 "reserve_remaining_today": budget.remaining_today(reserve=True),
+                 "rerun_uses_reserve": model.rerun,
                  "next_reset": quota.next_reset(clock(), budget.limits.reset_timezone).isoformat()}
+    linked = ckpt.data.get("previous_runs") or []
+    baseline_run = next((r for r in linked if r.get("phase") == "baseline"), None)
     written = {}
     for track in TRACKS:
         recs = records[track]
@@ -1261,12 +1449,15 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
             "status": status, "stop": stop, "stopped": stop,  # "stopped": PR #20 name for the same record
             "complete": remaining == 0, "remaining_trials": remaining, "remaining_trial_ids": remaining_ids,
             "parent_run": ckpt.data.get("parent_run"), "checkpoint": str(ckpt.path),
+            "previous_runs": linked, "baseline_run": baseline_run,
             "config_sha256": config_sha,
             "manifest": {"path": plan.manifest_path, "sha256": plan.manifest_sha256,
                          "status": plan.manifest.get("status"), "frozen": plan.manifest.get("frozen")},
             "model": model.info, "planned_model": plan.model, "prompt_version": PROMPT_VERSION,
             "dataset": plan.datasets[track].info(), "commit": commit, "notes": notes(plan, track),
             "quota": usage, "atlas_throttle": throttle.info() if throttle is not None else None,
+            "atlas_queries": ckpt.data["atlas_queries"],
+            "policy": policy_info(plan), "policy_summary": policy_summary(recs),
             "rate_limited_trials": [r["trial_id"] for r in own if r["status"] == RATE_LIMITED],
             "rerunnable_trials": [r["trial_id"] for r in own if is_failed(r)],
             "summary": summarize_a(recs, plan.manifest) if track == "A" else summarize_b(recs),
@@ -1285,7 +1476,8 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
             "remaining_trial_ids": remaining_ids,
             "rate_limited": sum(r["status"] == RATE_LIMITED for t in TRACKS for r in records[t]
                                 if not r.get("reused_from")),
-            "parent_run": ckpt.data.get("parent_run"), "checkpoint": str(ckpt.path), "files": written,
+            "parent_run": ckpt.data.get("parent_run"), "baseline_run": baseline_run,
+            "atlas_queries": ckpt.data["atlas_queries"], "checkpoint": str(ckpt.path), "files": written,
             "traces": {t: str(out_dir / TRACE_FILES[t]) for t in TRACKS}}
 
 
@@ -1346,8 +1538,19 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
         th = quota.atlas_throttle_config(m)
         lines.append(f"Atlas query throttle (shared by every Automated Embedding query): {th.queries} per "
                      f"{th.period_s:g}s ({th.source})")
+        lines.append(f"Atlas daily query cap: {th.daily_cap} per UTC day in the shared quota ledger "
+                     f"({th.daily_cap_source}); days needed: {math.ceil(s['atlas_queries'] / th.daily_cap)}; "
+                     f"query {th.daily_cap + 1} is refused, the checkpoint saved, exit {quota.QUOTA_EXIT_STATUS}")
+        if lim.daily_reserve:
+            lines.append(f"daily reserve for retries and post-fix reruns: {lim.daily_reserve} (planned "
+                         f"{lim.daily_budget} + reserve never exceeds {lim.rpd})")
     except quota.QuotaConfigError as e:
         lines.append(f"quota configuration: {e}")
+    if plan.phase2 is not None:
+        on = [k for k, v in plan.phase2.items() if v]
+        lines.append(f"policy: 'before' trials phase1 (all Phase 2 switches off); other trials phase2 "
+                     f"(on: {', '.join(on) or 'none'}; not implemented, off: "
+                     f"{', '.join(k for k in PHASE2_SWITCHES if k not in PHASE2_IMPLEMENTED)})")
     if plan.reused:
         carried, problems = resolve_reuse(plan, load_previous(previous))
         if not previous:
@@ -1406,7 +1609,19 @@ def build_parser() -> argparse.ArgumentParser:
                    help="start a new run linked to the run in DIR; DIR is never written")
     p.add_argument("--rerun", choices=RERUN_CHOICES, default="failed",
                    help="with --rerun-of: rerun only failed trials (default) or all trials")
+    p.add_argument("--phase2-switch", action="append", default=[], metavar="NAME=on|off",
+                   help=f"P2 only: change one switch of the Phase 2 configuration ({', '.join(PHASE2_SWITCHES)})")
     return p
+
+
+def parse_switches(values) -> dict:
+    out = {}
+    for v in values:
+        name, _, state = v.partition("=")
+        if state not in ("on", "off"):
+            raise PlanError(f"--phase2-switch {v!r}: use NAME=on or NAME=off")
+        out[name] = state == "on"
+    return out
 
 
 def main(argv=None, *, environ=None, transport=None, atlas_factory=None, clock=time.time, sleep=time.sleep,
@@ -1427,7 +1642,8 @@ def main(argv=None, *, environ=None, transport=None, atlas_factory=None, clock=t
         env = os.environ if environ is None else environ
         guard = no_network() if args.mode in ("dry-run", "offline") else _nothing()
         with guard:
-            plan = build_plan(args.manifest, mode=args.mode, phase=args.phase, model_role=args.model)
+            plan = build_plan(args.manifest, mode=args.mode, phase=args.phase, model_role=args.model,
+                              switches=parse_switches(args.phase2_switch))
             if args.mode == "dry-run":
                 print(format_dry_run(plan, env, args.previous), file=stdout)
                 return 0
