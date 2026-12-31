@@ -25,3 +25,4 @@ web/*.tsbuildinfo
 
 # Draft evaluation data is generated locally from the generator and checked against dataset_hash.json
 evals/datasets/context_rot/data/
+evals/datasets/memory_integrity/data/

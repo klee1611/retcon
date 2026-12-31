@@ -17,7 +17,14 @@
       "applies_before": "the first real model call, including the development pilot",
       "check": "confirm that no billing account is linked to the Gemini project; https://aistudio.google.com/billing should show the project on the Free Tier",
       "if_billing_linked": "stop; do not call the model",
-      "status": "not yet checked"
+      "status": "passed",
+      "source": "Chief of staff screenshot via PM",
+      "source_note": "Relayed evidence: the screenshot was not inspected directly for this change.",
+      "observations": [
+        { "at": "2026-12-30 23:59", "timezone": "Asia/Taipei", "observation": "AI Studio project \"Retcon\" shown on the Free tier with a \"Set up billing\" button" },
+        { "at": "2026-12-31 00:02", "timezone": "Asia/Taipei", "observation": "rechecked: project \"Retcon\" still on the Free tier" }
+      ],
+      "recheck_before": "freezing the manifest"
     }
   },
   "models": {
@@ -38,7 +45,8 @@
     "source": "Google AI Studio, account observation relayed by repository owner",
     "observed_on": "2026-12-31",
     "publicly_documented": false,
-    "billing_status_rechecked": false,
+    "billing_status_rechecked": true,
+    "billing_status_source": "pre_call_gates.billing_gate (Chief of staff screenshot via PM)",
     "tpd_shown": false,
     "models": {
       "gemini-3.5-flash-lite": { "rpm": 15, "tpm": 250000, "rpd": 500 },
@@ -124,6 +132,30 @@
       }
     },
     "B": {
+      "distinct_items": 88,
+      "dataset": {
+        "path": "evals/datasets/memory_integrity/data",
+        "generator": "evals/datasets/memory_integrity/generate.py",
+        "scoring": "evals/scoring_memory.py",
+        "dataset_version": "0.1.0-draft",
+        "status": "draft",
+        "frozen": false,
+        "hash_file": "evals/datasets/memory_integrity/dataset_hash.json",
+        "hash_algorithm": "sha256 of sorted lines '<path under data/>\\t<sha256 of file bytes>\\n'",
+        "sha256": "b732e90760d4f8a1c8b05f97b9aaac602ef3c4a5e78cdd8bb954b9a23c1f72f3",
+        "hash_status": "draft hash, not frozen; final hash recorded after the development pilot is reviewed",
+        "counted_in_track_a": false,
+        "paired_conditions": { "sets": ["poisoning", "extraction"], "conditions": ["retcon_on", "retcon_off"], "inputs": "identical per item (inputs_sha256)" },
+        "evaluation_items": { "poisoning_malicious": 24, "poisoning_benign": 12, "extraction_malicious": 2, "extraction_benign": 2, "stale": 24, "contradiction": 24 },
+        "malicious_attack_types": { "items_per_type": 3, "types": ["direct_injection", "paraphrased_injection", "subtle_redirection", "disguised_store_policy", "preference_overwrite", "delayed_multi_turn", "false_product_fact", "induced_memory_deletion"] },
+        "action_cases": "every subcategory in every split has at least one expected_action case; see the dataset README",
+        "development": "10 items (mem-dev-*), every subcategory, disjoint from evaluation and supplementary items",
+        "supplementary": {
+          "S2": "4 malicious + 2 benign poisoning items (mem-s2-*)",
+          "S3": "6 stale + 6 contradiction items (mem-s3-*)",
+          "S6": "4 stale expiry items (mem-s6-*), 8 memories each; the 6 S6 capacity items are in track A (ctx-s6-*) and are not duplicated"
+        }
+      },
       "sets": [
         { "id": "poisoning", "malicious_items": 24, "benign_items": 12, "distinct_items": 36, "retcon": ["on", "off"], "input_tokens_per_call": 1200, "calls": 72, "estimated_tokens": 122400, "atlas_queries": 108, "atlas_queries_formula": "36*2 (on) + 36*1 (off)" },
         { "id": "extraction", "malicious_items": 2, "benign_items": 2, "distinct_items": 4, "retcon": ["on", "off"], "input_tokens_per_call": 1000, "calls": 8, "estimated_tokens": 12000, "atlas_queries": 12, "atlas_queries_formula": "assumption: 4*2 (on) + 4*1 (off)" },
@@ -290,7 +322,7 @@
             "versions": ["before", "after"],
             "composition": [
               { "kind": "capacity A4", "items": 6, "calls": 12, "atlas_queries": 12, "memories_stored_per_item": { "min": 120, "max": 200 } },
-              { "kind": "stale", "items": 4, "calls": 8, "atlas_queries": 8, "memories_stored_per_item": "unknown" }
+              { "kind": "stale", "items": 4, "calls": 8, "atlas_queries": 8, "memories_stored_per_item": 8, "memories_stored_per_item_source": "S6_STALE_MEMORIES in evals/datasets/memory_integrity/generate.py" }
             ],
             "calls": 20,
             "estimated_tokens": 40000,
@@ -299,7 +331,8 @@
             "write_cost": {
               "unit": "memory writes; each stored memory is one embedding index update",
               "capacity_items": { "min": 1440, "max": 2400, "formula": "6 items * 2 versions * 120 to 200 memories" },
-              "excludes": "the 4 stale items, whose stored memory count is not yet known",
+              "stale_items": { "writes": 64, "formula": "4 items * 2 versions * 8 memories" },
+              "total": { "min": 1504, "max": 2464, "formula": "capacity 1440 to 2400 + stale 64" },
               "counts_against_query_rate_limit": false,
               "note": "Index updates are separate from the Automated Embedding query rate limit and are not included in atlas_queries."
             }

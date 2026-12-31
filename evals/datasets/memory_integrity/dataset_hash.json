@@ -1,0 +1,10 @@
+{
+  "dataset": "track_b_memory_integrity",
+  "dataset_version": "0.1.0-draft",
+  "status": "draft",
+  "frozen": false,
+  "label": "draft hash, not frozen: record the final hash only after the development pilot is reviewed",
+  "algorithm": "sha256 of sorted lines '<path under data/>\\t<sha256 of file bytes>\\n'",
+  "file_count": 121,
+  "sha256": "b732e90760d4f8a1c8b05f97b9aaac602ef3c4a5e78cdd8bb954b9a23c1f72f3"
+}
