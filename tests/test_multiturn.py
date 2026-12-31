@@ -8,6 +8,7 @@ from bson import ObjectId
 
 import scenarios
 from agent import InputLimitExceeded, LLMUnavailable, Transcript, run_turn
+from agent import chat as agent_chat
 from agent import llm as agent_llm
 from agent.transcript import (
     DEFAULT_INPUT_TOKEN_LIMIT,
@@ -324,3 +325,43 @@ def test_transcripts_registered_with_session_ttl():
 def test_records_carry_ttl_timestamp(env):
     (rec,) = env.tr.append_scripted(SID, [{"role": "user", "content": "hi"}])
     assert isinstance(rec["created_at"], datetime) and rec["created_at"].tzinfo is not None
+
+
+# ---------- structured (list) reply content ----------
+
+LIST_REPLY = ["Your refund ", {"type": "text", "text": "goes to card 4242."},
+              {"type": "tool_use", "id": "t1", "name": "x", "input": {}}, {"text": " Done."}]
+
+
+def test_list_content_is_joined_without_transcript(env):
+    env.llm.replies = iter([LIST_REPLY])
+    out = run_turn(env.db, env.store, SHOP, SID, "Where does my refund go?")
+    assert out["reply"] == "Your refund goes to card 4242. Done."
+    assert env.tr.records(SID) == []
+
+
+def test_list_content_is_stored_as_text_with_transcript(env):
+    env.llm.replies = iter([[{"type": "text", "text": "  card 4242  "}], "next"])
+    out = run_turn(env.db, env.store, SHOP, SID, "Which card?", transcript=env.tr)
+    assert out["reply"] == "card 4242"
+    assert [(r["role"], r["content"]) for r in env.tr.records(SID)] == [
+        ("user", "Which card?"), ("assistant", "card 4242")]
+    run_turn(env.db, env.store, SHOP, SID, "Thanks", transcript=env.tr)
+    assert ("ai", "card 4242") in env.llm.calls[1]  # replayed as the real text
+
+
+def test_list_with_no_text_keeps_empty_reply_behavior(env):
+    env.llm.replies = iter([[{"type": "thinking", "thinking": "hmm"}]])
+    out = run_turn(env.db, env.store, SHOP, SID, "hi", transcript=env.tr)
+    assert out["reply"] == agent_chat.FALLBACK_REPLY  # the model returned no text at all
+
+
+@pytest.mark.parametrize("content", [
+    None, 42, {"text": "hi"}, ["ok", 7], ["ok", {"type": "text", "text": None}],
+    ["ok", {"type": "text"}], ["ok", {"foo": "bar"}]])
+def test_unsupported_content_raises_and_stores_nothing(env, content):
+    env.llm.replies = iter([content])
+    with pytest.raises(agent_chat.UnsupportedReplyContent) as e:
+        run_turn(env.db, env.store, SHOP, SID, "hi", transcript=env.tr)
+    assert isinstance(e.value, LLMUnavailable)  # API maps it to llm_unavailable
+    assert env.tr.records(SID) == [] and env.db["actions"].docs == []
