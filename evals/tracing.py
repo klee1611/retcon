@@ -13,6 +13,8 @@ with ``call_kind`` "no_call".
   content is stored only when ``TraceWriter(store_prompt_content=True)`` is set, which is
   meant for local runs on synthetic data. The default is hash only.
 - Every string in a record, and every logged error, passes through ``redact``.
+- ``mode`` is "offline" (stub replies, no model was called) or "live"; the evaluation
+  runner always sets it.
 
 Traces measure what went into and out of each call. They do not fix or prevent context rot.
 Nothing here calls a model, Atlas or the network; it is not used by the app's default
@@ -38,6 +40,7 @@ CALL_KINDS = ("turn", "retry", "extraction", "no_call")
 SEGMENT_TYPES = ("system", "memory", "history", "external", "user")
 GEMINI_OMITTED = ("temperature", "top_p", "top_k")
 GEMINI_THINKING_LEVEL = "minimal"
+MODES = ("offline", "live")  # offline: stub replies, never a real model call
 REDACTED = "[REDACTED]"
 log = logging.getLogger(__name__)
 
@@ -178,11 +181,14 @@ class TraceWriter:
 
     def write(self, context: dict, *, call_kind: str, model: dict, messages, segments,
               response=None, error: BaseException | None = None, latency_ms: float | None = None,
-              writes: list | None = None, quarantine: list | None = None) -> dict:
+              writes: list | None = None, quarantine: list | None = None,
+              mode: str | None = None) -> dict:
         if set(context) != set(CONTEXT_KEYS):
             raise ValueError(f"context needs exactly {CONTEXT_KEYS}")
         if call_kind not in CALL_KINDS:
             raise ValueError(f"call_kind must be one of {CALL_KINDS}")
+        if mode is not None and mode not in MODES:
+            raise ValueError(f"mode must be one of {MODES}")
         messages = [(role, text) for role, text in messages]
         segments = [_segment(s) for s in segments]
         no_call = call_kind == "no_call"
@@ -192,6 +198,7 @@ class TraceWriter:
         record = {
             "schema_version": SCHEMA_VERSION,
             "recorded_at": datetime.now(UTC).isoformat(),
+            "mode": mode,
             **context,
             "call_kind": call_kind,
             "call_index": None if no_call else index,
