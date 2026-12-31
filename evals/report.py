@@ -675,6 +675,8 @@ def _p2_memories(r: dict):
             removed = wc["duplicates_removed"]
     if track == "B":
         active = r.get("memory_after")
+        if active is None and not scored(r):
+            return None, None, False
     else:
         active = seeded
     return active, removed, True
