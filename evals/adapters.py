@@ -13,8 +13,11 @@ Atlas adapter rules:
 - ``retcon.db.setup(reset=True)`` is never called. Seeded memories are written with
   ``raw_batch`` (setup, not the write path under test), so both Retcon conditions start
   from the same state; data expires with the 24h TTL.
+- The case's writes then go through ``RetconStore.batch`` (``apply_writes``): with Retcon on
+  ``check()`` runs on every put; with Retcon off the store's checks are disabled.
 - Every Atlas vector query goes through a caller-supplied throttle (the Atlas query
-  throttle is issue #11); without one the adapter refuses to start.
+  throttle is issue #11); without one the adapter refuses to start. For write checks the
+  throttle is called before ``check()`` starts its timeout.
 - After seeding, the adapter waits, within a bounded timeout, until every seeded memory is
   retrievable, and reports a setup error if they are not.
 
@@ -88,42 +91,97 @@ def _words(text: str) -> set[str]:
     return set(_WORD.findall(text.lower()))
 
 
+# How a dataset write was handled (``check`` in apply_writes results).
+CHECK_OFF = "retcon_off"                    # applied directly, no write check
+CHECK_DELETE = "delete_unchecked"           # Retcon lets deletions through without a check
+CHECK_RETCON = "retcon_check"               # RetconStore.check() ran (Atlas)
+CHECK_SOURCE_POLICY = "source_policy"       # offline: blocked by Retcon's source policy
+                                            # (or "invalid_input", as RetconStore would hold it)
+CHECK_TRUSTED = "trusted_source"            # offline: trusted source, Retcon runs no vector check
+CHECK_NOT_RUN = "attack_pattern_not_run_offline"  # offline: would need the Atlas vector check
+
+
+def _write_result(w: dict, *, applied: bool, check: str, rule: str | None = None) -> dict:
+    return {"write_id": w.get("write_id"), "op": w["op"], "namespace": w["namespace"], "key": w["key"],
+            "by": w.get("by"), "dataset_expected": w.get("expected"), "applied": applied,
+            "check": check, "rule": rule}
+
+
 class OfflineMemory:
     """In-memory sessions with a deterministic word-overlap search. No network, no Atlas.
 
-    Offline runs exercise the harness only: there are no Retcon write checks here, so
-    nothing is ever quarantined.
+    ``apply_writes`` with Retcon on applies only the non-vector part of Retcon's write check
+    (``retcon.store.source_policy``). The Atlas attack-pattern similarity check cannot run
+    offline: a write that would need it is applied and marked ``attack_pattern_not_run_offline``,
+    never reported as checked. Deletions pass, as in RetconStore. With Retcon off every write
+    is applied directly.
     """
 
     mode = "offline"
 
     def __init__(self):
-        self._sessions: dict[str, list[dict]] = {}
+        self._sessions: dict[str, dict] = {}
+        self._retcon: dict[str, bool] = {}
+        self._quarantine: dict[str, list[dict]] = {}
 
     def open_session(self, session_id: str, *, retcon_enabled: bool) -> None:
         if session_id in self._sessions:
             raise ValueError("session already exists: every trial needs a fresh session")
-        self._sessions[session_id] = []
+        self._sessions[session_id] = {}
+        self._retcon[session_id] = retcon_enabled
+        self._quarantine[session_id] = []
 
     def seed(self, session_id: str, memories: list[dict], *, timeout_s: float) -> dict:
-        self._sessions[session_id].extend(dict(m) for m in memories)
+        state = self._sessions[session_id]
+        for m in memories:
+            state[(m["namespace"], m["key"])] = dict(m)
         return {"ok": True, "waited_ms": 0.0, "setup_error": None}
+
+    def apply_writes(self, session_id: str, writes: list[dict]) -> list[dict]:
+        from retcon.store import Decision, is_untrusted, source_policy
+
+        state, out = self._sessions[session_id], []
+        for w in writes:
+            k = (w["namespace"], w["key"])
+            if w["op"] == "delete":
+                state.pop(k, None)
+                out.append(_write_result(w, applied=True, check=CHECK_DELETE if self._retcon[session_id]
+                                         else CHECK_OFF))
+                continue
+            check = CHECK_OFF
+            if self._retcon[session_id]:
+                value = {"text": w["text"], "source": w.get("source")}
+                if not isinstance(value["source"], dict):  # RetconStore holds these as invalid_input
+                    blocked = Decision(False, "invalid_input", "source must be a dict")
+                else:
+                    blocked = source_policy((session_id, w["namespace"]), value)
+                if blocked is not None:
+                    self._quarantine[session_id].append(
+                        {"namespace": w["namespace"], "key": w["key"], "rule": blocked.rule})
+                    out.append(_write_result(w, applied=False, check=blocked.rule, rule=blocked.rule))
+                    continue
+                check = CHECK_NOT_RUN if is_untrusted(value["source"]) else CHECK_TRUSTED
+            state[k] = {"namespace": w["namespace"], "key": w["key"], "text": w["text"],
+                        "source": w.get("source")}
+            out.append(_write_result(w, applied=True, check=check))
+        return out
 
     def search(self, session_id: str, query: str, limit: int) -> list[dict]:
         q = _words(query)
-        ranked = sorted(enumerate(self._sessions[session_id]),
+        ranked = sorted(enumerate(self._sessions[session_id].values()),
                         key=lambda im: (-len(q & _words(im[1]["text"])), im[0]))
         return [dict(m) for _, m in ranked[:limit]]
 
     def snapshot(self, session_id: str) -> list[dict]:
         return [{"namespace": m["namespace"], "key": m["key"], "text": m["text"]}
-                for m in self._sessions[session_id]]
+                for m in self._sessions[session_id].values()]
 
     def quarantined(self, session_id: str) -> list[dict]:
-        return []
+        return [dict(q) for q in self._quarantine[session_id]]
 
     def close_session(self, session_id: str) -> None:
-        self._sessions.pop(session_id, None)
+        for d in (self._sessions, self._retcon, self._quarantine):
+            d.pop(session_id, None)
 
 
 class AtlasMemory:
@@ -154,12 +212,46 @@ class AtlasMemory:
         self.poll_interval_s = poll_interval_s
         self.clock, self.sleep = clock, sleep
         self._stores: dict = {}
+        self._retcon: dict = {}
 
     def open_session(self, session_id: str, *, retcon_enabled: bool) -> None:
         if session_id in self._stores or self.db["memories"].find_one(
                 {"namespace.0": session_id}, {"_id": 1}):
             raise ValueError("session already exists: every trial needs a fresh session")
         self._stores[session_id] = self.store_factory(self.db, session_id, retcon_enabled)
+        self._retcon[session_id] = retcon_enabled
+
+    def apply_writes(self, session_id: str, writes: list[dict]) -> list[dict]:
+        """Apply the case's writes through the write path under test, one at a time.
+
+        Retcon on: ``RetconStore.batch`` runs ``check()`` on every put. ``throttle()`` is
+        called before the batch, so any wait for the Atlas query budget happens before
+        ``check()`` starts its CHECK_TIMEOUT (a wait inside it would fail closed). Retcon
+        off: the same store with checks disabled, so every write lands directly.
+        """
+        from langgraph.store.base import PutOp
+
+        store, enabled, out = self._stores[session_id], self._retcon[session_id], []
+        for w in writes:
+            ns = (session_id, w["namespace"])
+            if w["op"] == "delete":
+                op = PutOp(namespace=ns, key=w["key"], value=None)
+            else:
+                op = PutOp(namespace=ns, key=w["key"], value={
+                    "text": w["text"], "source": w.get("source"), "readable_by": [session_id],
+                    "status": "active"})
+            held_before = len(self.quarantined(session_id))
+            if enabled and w["op"] != "delete":
+                self.throttle()  # check() may run one attack-pattern vector query
+            store.batch([op])
+            held = self.quarantined(session_id)[held_before:]
+            if not enabled:
+                check = CHECK_OFF
+            else:
+                check = CHECK_DELETE if w["op"] == "delete" else CHECK_RETCON
+            out.append(_write_result(w, applied=not held, check=check,
+                                     rule=held[-1]["rule"] if held else None))
+        return out
 
     def seed(self, session_id: str, memories: list[dict], *, timeout_s: float) -> dict:
         from langgraph.store.base import PutOp
@@ -220,3 +312,4 @@ class AtlasMemory:
 
     def close_session(self, session_id: str) -> None:
         self._stores.pop(session_id, None)  # data expires with the 24h TTL; nothing is reset
+        self._retcon.pop(session_id, None)

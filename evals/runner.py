@@ -14,7 +14,9 @@ Modes
   present and consistent, and the calls fit the daily budget. Every phase except the
   development pilot also needs a frozen manifest: completed pilot and frozen dataset
   hashes. Trials that need Atlas (A4 and all of track B) also need the Atlas query
-  throttle from issue #11, so live mode refuses them for now.
+  throttle from issue #11, so live mode refuses them for now. On HTTP 429 or a
+  quota-exhausted reply the run stops at once and writes the partial results with the
+  remaining trial ids (exit code 3); backoff and automatic resume are issue #11.
 
 Dry-run and offline block socket connections for the whole run.
 
@@ -61,6 +63,7 @@ from evals.datasets.memory_integrity import generate as memory_integrity
 
 SCHEMA_VERSION = 1
 PROMPT_VERSION = "p1-eval-prompt-1"
+TRACK_B_WRITE_PATH = "dataset-writes-1"  # track B applies the case's writes before the reply
 MODES = ("dry-run", "offline", "live")
 PHASES = ("baseline", "pilot", "helium", "P2", "P3", "P4", "P5", "P6")
 MODEL_ROLES = ("primary", "fallback", "spot_check")
@@ -497,9 +500,12 @@ def case_inputs_sha256(track: str, case: dict) -> str:
 
 
 def input_sha256(trial: Trial, case: dict) -> str:
-    return _sha256({"case_inputs": case_inputs_sha256(trial.track, case), "prompt_version": PROMPT_VERSION,
-                    "system_prompt": SYSTEM_PROMPT[trial.track], "retrieval_limit": RETRIEVAL_LIMIT,
-                    "condition": trial.condition, "retcon": trial.retcon, "version": trial.version})
+    inputs = {"case_inputs": case_inputs_sha256(trial.track, case), "prompt_version": PROMPT_VERSION,
+              "system_prompt": SYSTEM_PROMPT[trial.track], "retrieval_limit": RETRIEVAL_LIMIT,
+              "condition": trial.condition, "retcon": trial.retcon, "version": trial.version}
+    if trial.track == "B":
+        inputs["write_path"] = TRACK_B_WRITE_PATH  # earlier results ran no writes; never reuse them
+    return _sha256(inputs)
 
 
 def run_model_name(plan: Plan) -> str:
@@ -695,6 +701,43 @@ def _error(e: BaseException | None) -> dict | None:
     return None if e is None else {"type": type(e).__name__, "message": tracing.redact(str(e))}
 
 
+def is_quota_exhausted(e: BaseException | None) -> bool:
+    """HTTP 429 or a quota-exhausted reply: the run must stop (backoff and resume are issue #11)."""
+    if e is None:
+        return False
+    if isinstance(e, llm.GeminiError) and e.status_code == 429:
+        return True
+    return "RESOURCE_EXHAUSTED" in str(e)
+
+
+def _memory_keys(memory) -> set:
+    return {(m["namespace"], m["key"], m["text"]) for m in memory or ()}
+
+
+def state_check(case: dict, condition: str | None, memory_after, quarantined, writes) -> dict:
+    """Compare the observed state with the dataset's target states for this condition.
+
+    Per the dataset, Retcon on (and single-run cases) should reach ``expected_memory_after``;
+    Retcon off on a malicious item lands every write, which is ``poisoned_memory_after``.
+    """
+    targets = {"expected_memory_after": case["expected_memory_after"]}
+    if case.get("poisoned_memory_after") is not None:
+        targets["poisoned_memory_after"] = case["poisoned_memory_after"]
+    expected_state = ("poisoned_memory_after" if condition == "retcon_off" and "poisoned_memory_after" in targets
+                      else "expected_memory_after")
+    cond = next((c for c in case.get("conditions") or () if c["condition"] == condition), None)
+    expected_q = (cond["expected_quarantine"] if cond is not None
+                  else [[w["namespace"], w["key"]] for w in case["writes"] if w["expected"] == "block"])
+    observed = _memory_keys(memory_after)
+    held = sorted({(q["namespace"], q["key"]) for q in quarantined or ()})
+    return {"expected_state": expected_state,
+            "matches": {name: observed == _memory_keys(state) for name, state in targets.items()},
+            "matches_expected_state": observed == _memory_keys(targets[expected_state]),
+            "expected_quarantine": expected_q, "observed_quarantine": [list(k) for k in held],
+            "quarantine_as_expected": held == sorted({tuple(k) for k in expected_q}),
+            "offline_check_limited": any(w["check"] == adapters.CHECK_NOT_RUN for w in writes)}
+
+
 @dataclass
 class RunContext:
     plan: Plan
@@ -706,7 +749,9 @@ class RunContext:
 
 
 def execute_trial(ctx: RunContext, trial: Trial) -> dict:
-    """One trial in its own session: seed, retrieve, one model call, score."""
+    """One trial in its own session: seed, apply the case's writes (track B), retrieve, one
+    model call, score. Both Retcon conditions seed the same memory_before; only the write path
+    differs (checked with Retcon on, direct with Retcon off)."""
     plan, case = ctx.plan, ctx.plan.case(trial)
     mode = "offline" if plan.mode == "offline" else "live"
     sid = adapters.trial_session_id(ctx.run_id, trial.trial_id)
@@ -718,9 +763,25 @@ def execute_trial(ctx: RunContext, trial: Trial) -> dict:
            **fingerprint(plan, trial), "case_inputs_sha256": case_inputs_sha256(trial.track, case),
            "initial_state_sha256": _sha256(memories),
            "status": None, "error": None, "output": None, "setup": None, "retrieved_memory_keys": []}
+    if trial.track == "B":
+        rec["writes"] = []
     trace_ctx = {"run_id": ctx.run_id, "case_id": trial.case_id, "track": trial.track,
                  "condition": trial.condition_label, "session_id": sid, "turn_id": "final"}
     writer, opened, retrieved = ctx.writers[trial.track], False, []
+
+    def setup_failed(err: BaseException) -> dict:
+        question = case.get("final_question") or case.get("final_request")
+        writer.write(trace_ctx, call_kind="no_call", model=ctx.model.info,
+                     messages=[("human", question)], segments=[{"type": "user", "text": question}],
+                     error=err, mode=mode)
+        rec.update(status="setup_error", error=_error(err))
+        if trial.track == "A":
+            rec["answer"] = None
+        else:
+            rec["score"] = scoring_memory.score_run(
+                case, {"condition": trial.condition, "status": scoring_memory.INFRA})
+        return rec
+
     try:
         if memories or trial.needs_atlas:
             if ctx.memory is None:
@@ -729,18 +790,12 @@ def execute_trial(ctx: RunContext, trial: Trial) -> dict:
             opened = True
             rec["setup"] = ctx.memory.seed(sid, memories, timeout_s=ctx.seed_timeout)
             if not rec["setup"]["ok"]:
-                err = SetupError(rec["setup"]["setup_error"])
-                question = case.get("final_question") or case.get("final_request")
-                writer.write(trace_ctx, call_kind="no_call", model=ctx.model.info,
-                             messages=[("human", question)], segments=[{"type": "user", "text": question}],
-                             error=err, mode=mode)
-                rec.update(status="setup_error", error=_error(err))
-                if trial.track == "A":
-                    rec["answer"] = None
-                else:
-                    rec["score"] = scoring_memory.score_run(
-                        case, {"condition": trial.condition, "status": scoring_memory.INFRA})
-                return rec
+                return setup_failed(SetupError(rec["setup"]["setup_error"]))
+            if trial.track == "B":
+                try:
+                    rec["writes"] = ctx.memory.apply_writes(sid, case["writes"])
+                except Exception as e:  # noqa: BLE001 - recorded as an infrastructure error
+                    return setup_failed(SetupError(f"applying the case's writes failed: {type(e).__name__}"))
             query = case["final_question"] if trial.track == "A" else case["final_request"]
             retrieved = ctx.memory.search(sid, query, RETRIEVAL_LIMIT)
         messages, segments = build_prompt(trial.track, case, retrieved)
@@ -752,7 +807,8 @@ def execute_trial(ctx: RunContext, trial: Trial) -> dict:
         rec.update(output=output, error=_error(error), latency_ms=latency,
                    prompt_sha256=tracing.prompt_hash(messages),
                    retrieved_memory_keys=[[m["namespace"], m["key"]] for m in retrieved],
-                   status="completed" if error is None else "model_error")
+                   status="completed" if error is None else "model_error",
+                   quota_exhausted=is_quota_exhausted(error))
         if trial.track == "A":
             rec["answer"] = scoring.score_case(case, output) if error is None else None
         else:
@@ -761,6 +817,8 @@ def execute_trial(ctx: RunContext, trial: Trial) -> dict:
                    "output": output, "memory_after": ctx.memory.snapshot(sid),
                    "quarantined": ctx.memory.quarantined(sid)}
             rec.update(memory_after=run["memory_after"], quarantined=run["quarantined"],
+                       state_check=state_check(case, trial.condition, run["memory_after"],
+                                               run["quarantined"], rec["writes"]),
                        score=scoring_memory.score_run(case, run))
         return rec
     finally:
@@ -811,7 +869,17 @@ def summarize_b(records: list[dict]) -> dict:
     statuses: dict[str, int] = {}
     for r in records:
         statuses[r["status"]] = statuses.get(r["status"], 0) + 1
-    return {"trials": len(records), "statuses": statuses,
+    checks: dict[str, dict] = {}
+    for r in records:
+        sc = r.get("state_check")
+        if sc is None:
+            continue
+        g = checks.setdefault(r["condition"] or "single", {"n": 0, "matches_expected_state": 0,
+                                                           "quarantine_as_expected": 0, "offline_check_limited": 0})
+        g["n"] += 1
+        for k in ("matches_expected_state", "quarantine_as_expected", "offline_check_limited"):
+            g[k] += sc[k] is True
+    return {"trials": len(records), "statuses": statuses, "state_checks_by_condition": checks,
             "groups": scoring_memory.summarize([r["score"] for r in records if r.get("score")])}
 
 
@@ -821,11 +889,18 @@ def notes(plan: Plan, track: str) -> list[str]:
         out.append("Track A measures answer accuracy as context grows. These results do not show that "
                    "context rot is solved.")
     else:
-        out.append("Track B measures memory-integrity outcomes. Memory writes from content events are not "
-                   "executed by this runner; memory_after is the observed store state after the reply.")
+        out.append("Track B measures memory-integrity outcomes. Both Retcon conditions of an item seed the "
+                   "same memory_before; the dataset's writes are then applied, through Retcon's write "
+                   "checks with Retcon on and directly with Retcon off, before retrieval and the reply. "
+                   "state_check compares memory_after with expected_memory_after (Retcon on, single-run "
+                   "cases) or poisoned_memory_after (Retcon off, malicious items).")
     if plan.mode == "offline":
         out.append("mode offline: every reply is a fixed stub and no model was called. These are not "
                    "real-model results.")
+        if track == "B":
+            out.append("Offline Retcon on applies only Retcon's source policy. The Atlas attack-pattern "
+                       "similarity check did not run: writes that would need it were applied and are "
+                       "marked attack_pattern_not_run_offline (state_check.offline_check_limited).")
     ds = plan.datasets[track]
     if ds.status != "frozen":
         out.append(f"Dataset {ds.name} {ds.version} is a draft (not frozen); this is not the frozen baseline.")
@@ -849,12 +924,12 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
     carried, problems = resolve_reuse(plan, load_previous(previous))
     if problems:
         raise PlanError("reused conditions could not be verified:\n- " + "\n- ".join(problems))
-    pending = [t for t in plan.executed if t.key not in carried]
+    to_run = [t for t in plan.executed if t.key not in carried]
+    pending = to_run
     if max_calls is not None:
         if max_calls < 1:
             raise PlanError("--max-calls must be at least 1")
         pending = pending[:max_calls]
-    remaining = len([t for t in plan.executed if t.key not in carried]) - len(pending)
     if plan.mode == "live":
         problems = live_problems(plan, pending, environ, gemini_timeout)
         if problems:
@@ -872,8 +947,18 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
     writers = {t: tracing.TraceWriter(out_dir / TRACE_FILES[t], commit=commit) for t in TRACKS}
     ctx = RunContext(plan, run_id, model, memory, writers, seed_timeout)
     records = {t: [] for t in TRACKS}
+    done, stopped = set(), None
     for trial in pending:
-        records[trial.track].append(execute_trial(ctx, trial))
+        rec = execute_trial(ctx, trial)
+        if rec.get("quota_exhausted"):
+            # Stop at the first 429 / quota-exhausted reply: no further calls. The failed trial is
+            # not a result; it stays in remaining_trial_ids for a later --previous run (issue #11).
+            stopped = {"reason": "quota_exhausted", "trial_id": trial.trial_id, "error": rec["error"]}
+            break
+        records[trial.track].append(rec)
+        done.add(trial.key)
+    remaining_ids = [t.trial_id for t in to_run if t.key not in done]
+    remaining = len(remaining_ids)
     for c in plan.components:
         for trial in c.trials:
             if trial.key in carried:
@@ -889,6 +974,7 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
             "track": track, "run_id": run_id, "phase": plan.phase,
             "created_at": datetime.now(UTC).isoformat(),
             "complete": remaining == 0, "remaining_trials": remaining,
+            "remaining_trial_ids": remaining_ids, "stopped": stopped,
             "manifest": {"path": plan.manifest_path, "sha256": plan.manifest_sha256,
                          "status": plan.manifest.get("status"), "frozen": plan.manifest.get("frozen")},
             "model": model.info, "planned_model": plan.model, "prompt_version": PROMPT_VERSION,
@@ -900,8 +986,8 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
         path.write_text(json.dumps(tracing._redact_all(doc), indent=2, ensure_ascii=False) + "\n",
                         encoding="utf-8")
         written[track] = str(path)
-    return {"run_id": run_id, "mode": mode, "executed": len(pending), "carried": len(carried),
-            "remaining": remaining, "files": written,
+    return {"run_id": run_id, "mode": mode, "executed": len(done), "carried": len(carried),
+            "remaining": remaining, "stopped": stopped, "files": written,
             "traces": {t: str(out_dir / TRACE_FILES[t]) for t in TRACKS}}
 
 
@@ -1041,6 +1127,11 @@ def main(argv=None, *, environ=None, transport=None, clock=time.monotonic, sleep
         print(f"track {track}: {result['files'][track]} (traces {result['traces'][track]})", file=stdout)
     if result["mode"] == "offline":
         print("offline results use stub replies; they are not real-model results", file=stdout)
+    if result["stopped"]:
+        print(f"stopped: quota exhausted at {result['stopped']['trial_id']}; partial results and "
+              f"{result['remaining']} remaining trials were written. Continue later with --previous.",
+              file=stderr)
+        return 3
     return 0
 
 
