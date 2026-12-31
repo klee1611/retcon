@@ -1,0 +1,135 @@
+{
+  "model_calls_from_traces": [
+    {
+      "run": "baseline-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "completed",
+      "calls": 91
+    },
+    {
+      "run": "baseline-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "failed",
+      "calls": 3
+    },
+    {
+      "run": "baseline-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-31",
+      "status": "completed",
+      "calls": 320
+    },
+    {
+      "run": "baseline-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-31",
+      "status": "failed",
+      "calls": 5
+    },
+    {
+      "run": "helium-spot-v1",
+      "model": "gemini-helium",
+      "quota_day_pacific": "2026-12-31",
+      "status": "failed",
+      "calls": 12
+    },
+    {
+      "run": "pilot-dev-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "completed",
+      "calls": 9
+    },
+    {
+      "run": "pilot-dev-v1",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "failed",
+      "calls": 1
+    },
+    {
+      "run": "pilot-dev-v1-rerun",
+      "model": "gemini-3.5-flash-lite",
+      "quota_day_pacific": "2026-12-30",
+      "status": "completed",
+      "calls": 1
+    }
+  ],
+  "ledger_snapshot_after_run": {
+    "pilot_and_baseline": {
+      "atlas:automated_embedding": {
+        "day": "2026-12-31",
+        "timezone": "UTC",
+        "requests": 415,
+        "tokens": 0,
+        "exhausted": false
+      },
+      "gemini:gemini-3.5-flash-lite": {
+        "day": "2026-12-31",
+        "timezone": "America/Los_Angeles",
+        "requests": 325,
+        "tokens": 3432547,
+        "exhausted": false
+      }
+    },
+    "helium": {
+      "gemini:gemini-helium": {
+        "day": "2026-12-31",
+        "timezone": "America/Los_Angeles",
+        "requests": 12,
+        "tokens": 201808,
+        "exhausted": false
+      }
+    }
+  },
+  "ledger_note": "Model counters in the usage ledger reset at each quota day; earlier days are reconstructed from traces.",
+  "atlas_queries": {
+    "total": 415,
+    "pilot": 7,
+    "baseline": 408
+  },
+  "trace_coverage": {
+    "baseline-v1/a": {
+      "trials": 288,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "baseline-v1/b": {
+      "trials": 128,
+      "missing_local_trace": 48,
+      "missing_local_trace_reused": 0
+    },
+    "helium-spot-v1/a": {
+      "trials": 12,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "helium-spot-v1/b": {
+      "trials": 0,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "pilot-dev-v1/a": {
+      "trials": 8,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "pilot-dev-v1/b": {
+      "trials": 2,
+      "missing_local_trace": 0,
+      "missing_local_trace_reused": 0
+    },
+    "pilot-dev-v1-rerun/a": {
+      "trials": 8,
+      "missing_local_trace": 7,
+      "missing_local_trace_reused": 7
+    },
+    "pilot-dev-v1-rerun/b": {
+      "trials": 2,
+      "missing_local_trace": 2,
+      "missing_local_trace_reused": 2
+    }
+  }
+}
