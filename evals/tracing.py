@@ -182,7 +182,7 @@ class TraceWriter:
     def write(self, context: dict, *, call_kind: str, model: dict, messages, segments,
               response=None, error: BaseException | None = None, latency_ms: float | None = None,
               writes: list | None = None, quarantine: list | None = None,
-              mode: str | None = None) -> dict:
+              mode: str | None = None, policy: dict | None = None) -> dict:
         if set(context) != set(CONTEXT_KEYS):
             raise ValueError(f"context needs exactly {CONTEXT_KEYS}")
         if call_kind not in CALL_KINDS:
@@ -217,6 +217,7 @@ class TraceWriter:
             "truncation": truncation(response),
             "writes": measured(writes, "not recorded for this call"),
             "quarantine": measured(quarantine, "not recorded for this call"),
+            "policy": policy,  # policy configuration, switches, write and duplicate counts (issue #30)
             "error": None if error is None else {"type": type(error).__name__,
                                                  "message": redact(str(error))},
         }

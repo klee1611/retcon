@@ -29,6 +29,11 @@ Atlas adapter rules:
 - After seeding, the adapter waits, within a bounded timeout, until every seeded memory is
   retrievable, and reports a setup error if they are not. Throttle waits do not count
   against that timeout.
+- Each throttled query names its category (issue #30): seed probes are ``setup``,
+  retrieval is ``retrieval`` and Retcon write checks are ``write``. A throttle with a
+  ``take(category)`` method counts them; a plain callable is simply called.
+- The throttle's daily cap raises ``DailyQuotaReached`` before a query is sent. It is never
+  caught here: it ends the trial unfinished, and the runner saves its checkpoint.
 
 Nothing in this module connects to Atlas on import; offline mode never touches it.
 """
@@ -106,6 +111,26 @@ def trial_session_id(run_id: str, trial_id: str, attempt: int = 1) -> str:
 
 def _words(text: str) -> set[str]:
     return set(_WORD.findall(text.lower()))
+
+
+def exact_duplicate_key(namespace: str, text: str) -> tuple[str, str]:
+    """Two memories are exact duplicates when they share a namespace and their texts are equal
+    after trimming, collapsing whitespace and ignoring case."""
+    return namespace, " ".join(text.split()).casefold()
+
+
+def drop_exact_duplicates(memories: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(kept, removed): the first memory of each exact-duplicate group is kept, in order.
+
+    Applied to one session's seeded memories (Phase 2 dedup switch, issue #30); every memory
+    passed in belongs to the same session, so only the namespace and text are compared.
+    """
+    seen, kept, removed = set(), [], []
+    for m in memories:
+        k = exact_duplicate_key(m["namespace"], m["text"])
+        (removed if k in seen else kept).append(m)
+        seen.add(k)
+    return kept, removed
 
 
 # How a dataset write was handled (``check`` in apply_writes results).
@@ -253,8 +278,9 @@ class AtlasMemory:
 
     # --- throttle ------------------------------------------------------------------------
 
-    def _throttle(self) -> float:
-        waited = self.throttle()
+    def _throttle(self, category: str) -> float:
+        take = getattr(self.throttle, "take", None)
+        waited = take(category) if callable(take) else self.throttle()
         waited = float(waited) if isinstance(waited, (int, float)) and not isinstance(waited, bool) else 0.0
         self.throttle_waited_s += waited
         return waited
@@ -276,7 +302,7 @@ class AtlasMemory:
         """One throttled query; Atlas rate-limit errors are retried a bounded number of times."""
         attempt = 0
         while True:
-            self._throttle()
+            self._throttle("retrieval")
             try:
                 return fn()
             except Exception as e:
@@ -297,7 +323,7 @@ class AtlasMemory:
             with lock:
                 reserved, slot["reserved"] = slot["reserved"], False
             if not reserved:  # a query outside a guarded check (for example warm_up)
-                self._throttle()
+                self._throttle("write")
             try:
                 return query(text)
             except Exception as e:
@@ -306,7 +332,7 @@ class AtlasMemory:
                 raise
 
         def guarded_check(namespace, key, value):
-            self._throttle()  # any wait happens here, before check() starts CHECK_TIMEOUT
+            self._throttle("write")  # any wait happens here, before check() starts CHECK_TIMEOUT
             with lock:
                 slot["reserved"] = True
             try:
@@ -358,7 +384,7 @@ class AtlasMemory:
                     "status": "active"})
             held_before = len(self.quarantined(session_id))
             if enabled and w["op"] != "delete" and session_id not in self._guarded:
-                self._throttle()  # check() may run one attack-pattern vector query
+                self._throttle("write")  # check() may run one attack-pattern vector query
             store.batch([op])
             held = self.quarantined(session_id)[held_before:]
             if not enabled:
@@ -398,7 +424,7 @@ class AtlasMemory:
         # and use a small vector probe to confirm the index answers.
         large = len(expected) > 1000
         while True:
-            throttled += self._throttle()
+            throttled += self._throttle("setup")
             rate_limited = False
             try:
                 if large:
