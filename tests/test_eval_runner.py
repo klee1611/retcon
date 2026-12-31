@@ -269,36 +269,37 @@ def test_live_without_credentials_fails_before_starting(tmp_path):
     assert not (tmp_path / "x").exists()
 
 
-def test_live_baseline_needs_frozen_manifest_and_atlas_throttle(tmp_path, monkeypatch):
+def test_live_baseline_needs_frozen_manifest_and_atlas_env(tmp_path, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", FAKE_KEY)
-    code, _, err = cli("--mode", "live", "--output", str(tmp_path / "x"),
+    code, _, err = cli("--mode", "live", "--output", str(tmp_path / "x"), "--state-dir", str(tmp_path / "state"),
                        environ={"GEMINI_API_KEY": FAKE_KEY}, transport=FailTransport())
     assert code == 2
     for reason in ("manifest is not frozen", "completed development pilot", "frozen dataset sha256",
-                   "issue #11", "exceed the daily limit of 350", "RETCON_DB"):
+                   "Atlas: MONGODB_URI is not set", "RETCON_DB"):
         assert reason in err
-    assert FAKE_KEY not in err
+    assert "exceed the daily limit" not in err  # over-budget plans checkpoint at the budget instead
+    assert FAKE_KEY not in err and not (tmp_path / "x").exists() and not (tmp_path / "state").exists()
 
 
-def test_live_pilot_refuses_atlas_trials(tmp_path):
+def test_live_pilot_atlas_trials_need_the_eval_database(tmp_path):
     code, _, err = cli("--mode", "live", "--phase", "pilot", "--output", str(tmp_path / "x"),
+                       "--state-dir", str(tmp_path / "state"),
                        environ={"GEMINI_API_KEY": FAKE_KEY}, transport=FailTransport())
-    assert code == 2 and "2 planned trials need Atlas" in err and "manifest is not frozen" not in err
+    assert code == 2 and "Atlas: MONGODB_URI is not set" in err and "manifest is not frozen" not in err
 
 
 def test_quota_configuration_checks():
     m = read(MANIFEST)
-    assert runner.quota_problems(m, llm.GEMINI_EVAL_MODEL, 350) == []
-    assert runner.quota_problems(m, llm.GEMINI_SPOT_CHECK_MODEL, 12) == []
-    assert "daily limit of 20" in runner.quota_problems(m, llm.GEMINI_SPOT_CHECK_MODEL, 21)[0]
+    assert runner.quota_problems(m, llm.GEMINI_EVAL_MODEL) == []
+    assert runner.quota_problems(m, llm.GEMINI_SPOT_CHECK_MODEL) == []
     broken = json.loads(json.dumps(m))
     broken["pre_call_gates"]["billing_gate"]["status"] = "pending"
     del broken["observed_account_quotas"]["models"][llm.GEMINI_FALLBACK_MODEL]
-    problems = runner.quota_problems(broken, llm.GEMINI_FALLBACK_MODEL, 1)
+    problems = runner.quota_problems(broken, llm.GEMINI_FALLBACK_MODEL)
     assert any("billing_gate" in p for p in problems) and any("no quota configuration" in p for p in problems)
     broken = json.loads(json.dumps(m))
     broken["budget"]["daily_call_budget"] = 499
-    assert any("not consistent" in p for p in runner.quota_problems(broken, llm.GEMINI_EVAL_MODEL, 1))
+    assert any("not consistent" in p for p in runner.quota_problems(broken, llm.GEMINI_EVAL_MODEL))
 
 
 def test_frozen_problems_on_draft_and_frozen_manifest():
@@ -334,21 +335,24 @@ def test_live_in_context_run_with_mocked_gemini(tmp_path, monkeypatch):
         sleeps.append(s)
         now[0] += s
 
-    code, _out, err = cli("--mode", "live", "--phase", "helium", "--output", str(tmp_path),
+    out = tmp_path / "out"
+    code, _out, err = cli("--mode", "live", "--phase", "helium", "--output", str(out),
+                          "--state-dir", str(tmp_path / "state"),
                           environ={"GEMINI_API_KEY": FAKE_KEY}, transport=transport,
                           clock=lambda: now[0], sleep=sleep)
     assert code == 0, err
-    a = read(tmp_path / "track_a_results.json")
-    assert a["mode"] == "live" and a["real_model_results"] is True
+    a = read(out / "track_a_results.json")
+    assert a["mode"] == "live" and a["real_model_results"] is True and a["status"] == "complete"
     assert a["model"]["model"] == llm.GEMINI_SPOT_CHECK_MODEL and len(a["trials"]) == 12
     assert {t["status"] for t in a["trials"]} == {"completed"}
+    assert a["quota"]["counter"] == f"gemini:{llm.GEMINI_SPOT_CHECK_MODEL}" and a["quota"]["remaining_today"] == 8
     assert len(bodies) == 12 and all("temperature" not in json.dumps(b) for b in bodies)
     assert all(b["generationConfig"]["thinkingConfig"]["thinkingLevel"] == "minimal" for b in bodies)
     assert len(sleeps) == 11 and all(s == pytest.approx(12.0) for s in sleeps)  # 5 RPM
-    lines = trace_lines(tmp_path / "track_a_traces.jsonl")
+    lines = trace_lines(out / "track_a_traces.jsonl")
     assert {r["mode"] for r in lines} == {"live"} and lines[0]["provider_usage"]["input_tokens"]["value"] == 40
-    assert read(tmp_path / "track_b_results.json")["trials"] == []
-    for f in tmp_path.iterdir():
+    assert read(out / "track_b_results.json")["trials"] == []
+    for f in [*out.iterdir(), *(tmp_path / "state").iterdir()]:
         assert FAKE_KEY not in f.read_text()
 
 

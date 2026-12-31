@@ -36,10 +36,13 @@ class LLMUnavailable(Exception):
 class GeminiError(LLMUnavailable):
     """A Gemini call failed. The message never contains the API key."""
 
-    def __init__(self, message: str, *, status_code: int | None = None, timeout: bool = False):
+    def __init__(self, message: str, *, status_code: int | None = None, timeout: bool = False,
+                 retry_after: str | float | None = None, daily_quota: bool = False):
         super().__init__(message)
         self.status_code = status_code
         self.timeout = timeout
+        self.retry_after = retry_after    # Retry-After header or RetryInfo.retryDelay, if given
+        self.daily_quota = daily_quota    # a 429 whose QuotaFailure names a per-day quota
 
 
 class GeminiResponse:
@@ -193,13 +196,35 @@ def _scrub(text: str, key: str) -> str:
     return text[:300]
 
 
-def _urllib_transport(url: str, headers: dict, body: bytes, timeout: float) -> tuple[int, bytes]:
+def _urllib_transport(url: str, headers: dict, body: bytes, timeout: float) -> tuple[int, bytes, dict]:
     request = urllib.request.Request(url, data=body, headers=headers, method="POST")
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
-            return response.status, response.read()
+            return response.status, response.read(), dict(getattr(response, "headers", None) or {})
     except urllib.error.HTTPError as e:
-        return e.code, e.read()
+        return e.code, e.read(), dict(getattr(e, "headers", None) or {})
+
+
+def _rate_limit_details(error, headers) -> tuple[str | None, bool]:
+    """(retry-after, per-day quota) from a 429: the Retry-After header, else Gemini's
+    RetryInfo.retryDelay; QuotaFailure violations whose quotaId names a per-day quota."""
+    retry_after = None
+    for k, v in (headers or {}).items():
+        if str(k).lower() == "retry-after":
+            retry_after = str(v)
+    daily = False
+    details = error.get("details") if isinstance(error, dict) else None
+    for d in details if isinstance(details, list) else ():
+        if not isinstance(d, dict):
+            continue
+        kind = str(d.get("@type", ""))
+        if kind.endswith("RetryInfo") and retry_after is None and isinstance(d.get("retryDelay"), str):
+            retry_after = d["retryDelay"]
+        if kind.endswith("QuotaFailure"):
+            for v in d.get("violations") or ():
+                if isinstance(v, dict) and "perday" in str(v.get("quotaId", "")).lower():
+                    daily = True
+    return retry_after, daily
 
 
 def call_gemini(messages, *, synthetic: bool, model: str = GEMINI_EVAL_MODEL, tools=None,
@@ -209,7 +234,9 @@ def call_gemini(messages, *, synthetic: bool, model: str = GEMINI_EVAL_MODEL, to
     synthetic must be True: only synthetic evaluation data may go to a free hosted model.
     The key travels in the x-goog-api-key header (never in the URL) and is never logged,
     returned or included in an error message. `transport(url, headers, body, timeout)`
-    returning (status, body bytes) replaces the HTTP call in tests.
+    returning (status, body bytes) or (status, body bytes, headers) replaces the HTTP call in
+    tests. An HTTP 429 carries ``retry_after`` and ``daily_quota`` on the GeminiError; this
+    function never retries (the evaluation runner does, within its quota).
     """
     if synthetic is not True:
         raise ValueError("only synthetic data may be sent to a free hosted model")
@@ -223,7 +250,7 @@ def call_gemini(messages, *, synthetic: bool, model: str = GEMINI_EVAL_MODEL, to
     url = GEMINI_ENDPOINT.format(model=urllib.parse.quote(model, safe=""))
     headers = {"Content-Type": "application/json", "x-goog-api-key": key}
     try:
-        status, raw = (transport or _urllib_transport)(url, headers, body, seconds)
+        result = (transport or _urllib_transport)(url, headers, body, seconds)
     except TimeoutError:
         raise GeminiError(f"Gemini request timed out after {seconds:g}s", timeout=True) from None
     except urllib.error.URLError as e:
@@ -232,6 +259,8 @@ def call_gemini(messages, *, synthetic: bool, model: str = GEMINI_EVAL_MODEL, to
         raise GeminiError(f"Gemini request failed: {_scrub(e.reason, key)}") from None
     except OSError as e:
         raise GeminiError(f"Gemini request failed: {type(e).__name__}: {_scrub(e, key)}") from None
+    status, raw = result[0], result[1]
+    response_headers = result[2] if len(result) > 2 else None
     try:
         data = json.loads(raw or b"null")
     except ValueError:
@@ -242,7 +271,9 @@ def call_gemini(messages, *, synthetic: bool, model: str = GEMINI_EVAL_MODEL, to
         if isinstance(error, dict):
             words = [str(error[k]) for k in ("status", "message") if error.get(k)]
             detail = (": " + " ".join(words)) if words else ""
-        raise GeminiError(f"Gemini HTTP {status}{_scrub(detail, key)}", status_code=status)
+        retry_after, daily = _rate_limit_details(error, response_headers) if status == 429 else (None, False)
+        raise GeminiError(f"Gemini HTTP {status}{_scrub(detail, key)}", status_code=status,
+                          retry_after=retry_after, daily_quota=daily)
     if data is None:
         raise GeminiError("Gemini returned a response that is not JSON")
     return parse_gemini_response(data)

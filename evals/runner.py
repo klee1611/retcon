@@ -10,13 +10,42 @@ Modes
   Results and traces carry mode "offline" and ``real_model_results: false``. They check
   the harness and are never model results.
 - live: Gemini over HTTP (agent.llm.call_gemini). Before the first call it fails unless
-  GEMINI_API_KEY is set, the billing gate passed, the model's quota configuration is
-  present and consistent, and the calls fit the daily budget. Every phase except the
-  development pilot also needs a frozen manifest: completed pilot and frozen dataset
-  hashes. Trials that need Atlas (A4 and all of track B) also need the Atlas query
-  throttle from issue #11, so live mode refuses them for now.
+  GEMINI_API_KEY is set, the billing gate passed and the model's quota configuration is
+  present and consistent. Every phase except the development pilot also needs a frozen
+  manifest: completed pilot and frozen dataset hashes. Trials that need Atlas (A4 and all
+  of track B) also need RETCON_DB=retcon_eval_p1, MONGODB_URI and a valid Atlas query
+  throttle setting; all their Automated Embedding queries share one throttle.
 
 Dry-run and offline block socket connections for the whole run.
+
+Quotas, checkpoints and resume (evals/quota.py, issue #11)
+- Limits come from the manifest. Each Gemini model has its own counter and daily budget
+  (gemini-3.5-flash-lite: 350 of its 500 RPD; the Helium spot check: its own 20 RPD).
+  Gemini quota days end at midnight Pacific Time. Usage is kept in a state directory
+  outside the repository (``--state-dir``, else RETCON_EVAL_STATE_DIR, else
+  ``~/.local/state/retcon-evals``).
+- HTTP 429 is retried a bounded number of times, honoring Retry-After. A trial whose
+  calls stay rate limited is recorded with status ``rate_limited`` and scored as an
+  infrastructure error, never as a defense.
+- When the daily budget is used up, or Gemini reports the per-day quota as exhausted, the
+  runner saves the checkpoint, writes partial results and exits with status 75
+  (``quota.QUOTA_EXIT_STATUS``). It never switches to a paid tier, another model or
+  another account. Ctrl-C saves the checkpoint and exits with 130.
+- The checkpoint (``<output>/checkpoint.json``) records the run configuration. Running
+  the same command again resumes: finished trials are skipped, and a trial that was
+  started but not finished gets a fresh session (its Atlas session may have expired).
+  A resume whose dataset hash, model, prompt, Retcon policy, manifest or commit differs
+  is refused: start a new run (new ``--run-id``, new ``--output``).
+- ``--rerun-of DIR`` starts a new run linked to the run in DIR (``parent_run``). It reruns
+  the parent's failed trials (``--rerun failed``: rate limited, model or setup errors,
+  infrastructure errors such as fail-closed write checks) or all of them (``--rerun all``),
+  and carries the rest over. Nothing in DIR is written, and a completed run's output
+  directory is never written again.
+- Track B trials apply the case's writes through the memory backend before the final
+  request: with Atlas, through RetconStore's checked write path (Retcon on) or unchecked
+  (Retcon off); offline, unchecked. An Atlas rate-limit error inside a Retcon write check
+  fails closed; the trial is recorded as ``rate_limited`` with no model call, and is
+  rerunnable.
 
 Phases (``--phase``): baseline, pilot (development pilot), helium (spot check), P2-P6.
 Each phase runs only its pre-assigned conditions from the manifest. Conditions the phase
@@ -55,7 +84,7 @@ from pathlib import Path
 
 from agent import llm
 from agent.transcript import label_external
-from evals import adapters, scoring, scoring_memory, tracing
+from evals import adapters, quota, scoring, scoring_memory, tracing
 from evals.datasets.context_rot import generate as context_rot
 from evals.datasets.memory_integrity import generate as memory_integrity
 
@@ -95,6 +124,10 @@ SUPPLEMENTARY = {
 }
 REUSE_FIELDS = ("mode", "model", "planned_model", "prompt_version", "dataset_version",
                 "dataset_sha256", "input_sha256")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RATE_LIMITED = "rate_limited"
+RERUN_CHOICES = ("failed", "all")
+COMPLETE, PARTIAL, QUOTA_EXHAUSTED, INTERRUPTED = "complete", "partial", "quota_exhausted", "interrupted"
 
 
 class PlanError(Exception):
@@ -558,33 +591,20 @@ def resolve_reuse(plan: Plan, previous: dict) -> tuple[dict, list[str]]:
 
 # --- live gates -------------------------------------------------------------------------
 
-def _positive_int(v) -> bool:
-    return isinstance(v, int) and not isinstance(v, bool) and v > 0
+def quota_problems(m: dict, model: str) -> list[str]:
+    """Billing gate, manifest limits for the model, and the HTTP 429 retry setting.
 
-
-def quota_problems(m: dict, model: str, calls: int) -> list[str]:
+    A plan larger than the daily budget is not refused: the run stops at the budget,
+    saves its checkpoint and resumes on the next quota day.
+    """
     problems = []
     if m.get("pre_call_gates", {}).get("billing_gate", {}).get("status") != "passed":
         problems.append("pre_call_gates.billing_gate has not passed")
-    q = m.get("observed_account_quotas", {}).get("models", {}).get(model)
-    if not isinstance(q, dict):
-        return problems + [f"no quota configuration for {model} in observed_account_quotas"]
-    bad = [k for k in ("rpm", "tpm", "rpd") if not _positive_int(q.get(k))]
-    if bad:
-        return problems + [f"quota configuration for {model} lacks a positive {', '.join(bad)}"]
-    if model == m["models"].get("spot_check"):
-        limit = q["rpd"]
-    else:
-        b = m.get("budget", {})
-        daily, rpd, fraction = b.get("daily_call_budget"), b.get("primary_model_rpd"), b.get("daily_budget_fraction")
-        if (not _positive_int(daily) or rpd != q["rpd"] or not isinstance(fraction, (int, float))
-                or daily != math.floor(rpd * fraction + 1e-9) or daily > q["rpd"]):
-            return problems + [("budget.daily_call_budget is not consistent with the model's RPD and "
-                                "budget.daily_budget_fraction")]
-        limit = daily
-    if calls > limit:
-        problems.append(f"{calls} planned model calls exceed the daily limit of {limit}; pass "
-                        f"--max-calls {limit} and continue later with --previous")
+    for check in (lambda: quota.limits_for(m, model, "gemini"), lambda: quota.retry_policy(m)):
+        try:
+            check()
+        except quota.QuotaConfigError as e:
+            problems.append(str(e))
     return problems
 
 
@@ -592,15 +612,16 @@ def live_problems(plan: Plan, pending: list[Trial], environ, timeout) -> list[st
     problems = []
     if not (environ.get("GEMINI_API_KEY") or "").strip():
         problems.append("GEMINI_API_KEY is not set")
-    problems += quota_problems(plan.manifest, plan.model, len(pending))
+    problems += quota_problems(plan.manifest, plan.model)
     if plan.phase != "pilot":
         problems += frozen_problems(plan.manifest, plan.datasets)
     if not all(plan.case(t).get("synthetic") is True for t in pending):
         problems.append("only synthetic data may be sent to a free hosted model")
-    atlas = [t for t in pending if t.needs_atlas]
-    if atlas:
-        problems.append(f"{len(atlas)} planned trials need Atlas (A4 or track B); live Atlas runs need the "
-                        "Atlas query throttle from issue #11 and are not enabled yet")
+    if any(t.needs_atlas for t in pending):
+        try:
+            quota.atlas_throttle_config(plan.manifest)
+        except quota.QuotaConfigError as e:
+            problems.append(f"Atlas: {e}")
         problems += [f"Atlas: {p}" for p in adapters.atlas_problems(environ)]
     try:
         llm.gemini_timeout(timeout)
@@ -632,26 +653,50 @@ class OfflineModel:
     def trace_response(response):
         return None  # traces then say "no model call was made" for usage and latency details
 
+    @staticmethod
+    def ensure_available():
+        return None  # no provider, no quota
+
+
+def estimate_tokens(messages, output_tokens: int) -> int:
+    """Offline estimate for TPM pacing: ceil(characters / 4) of the prompt plus the output allowance."""
+    return math.ceil(sum(len(text) for _, text in messages) / 4) + output_tokens
+
 
 class GeminiModel:
-    """Gemini via agent.llm.call_gemini, paced to the manifest's requests per minute."""
+    """Gemini via agent.llm.call_gemini, within the model's own manifest limits.
 
-    def __init__(self, model: str, *, rpm: int, timeout=None, transport=None,
-                 clock=time.monotonic, sleep=time.sleep):
+    Every attempt (including 429 retries) first takes room from ``budget`` (RPM, TPM and the
+    daily budget for this model's counter). HTTP 429 is retried per ``policy``; a 429 that
+    reports the per-day quota raises DailyQuotaReached. The model never changes.
+    """
+
+    def __init__(self, model: str, *, budget: quota.ProviderBudget, policy: quota.RetryPolicy,
+                 output_tokens: int = 0, timeout=None, transport=None, sleep=time.sleep):
+        if budget.limits.model != model:
+            raise ValueError("the quota counter must belong to the model being called")
         self.model, self.timeout, self.transport = model, timeout, transport
+        self.budget, self.policy, self.output_tokens, self.sleep = budget, policy, output_tokens, sleep
         self.info = tracing.gemini_model(model)
-        self.min_interval_s = 60.0 / rpm
-        self.clock, self.sleep = clock, sleep
-        self._last = None
+        self.attempts = 0
+
+    def ensure_available(self) -> None:
+        self.budget.ensure_available()
 
     def invoke(self, messages, *, synthetic: bool):
-        if self._last is not None:
-            wait = self._last + self.min_interval_s - self.clock()
-            if wait > 0:
-                self.sleep(wait)
-        self._last = self.clock()
-        return llm.call_gemini(messages, synthetic=synthetic, model=self.model, timeout=self.timeout,
-                               transport=self.transport)
+        tokens = estimate_tokens(messages, self.output_tokens)
+
+        def attempt():
+            self.attempts += 1
+            return llm.call_gemini(messages, synthetic=synthetic, model=self.model, timeout=self.timeout,
+                                   transport=self.transport)
+
+        response = quota.call_with_retries(
+            attempt, policy=self.policy, sleep=self.sleep, before_attempt=lambda: self.budget.acquire(tokens),
+            on_daily=lambda e: self.budget.exhausted_by_provider(), label=f"Gemini {self.model}")
+        usage = getattr(response, "usage_metadata", None) or {}
+        self.budget.settle(usage.get("total_tokens"))
+        return response
 
     @staticmethod
     def trace_response(response):
@@ -705,54 +750,96 @@ class RunContext:
     seed_timeout: float
 
 
-def execute_trial(ctx: RunContext, trial: Trial) -> dict:
-    """One trial in its own session: seed, retrieve, one model call, score."""
+def _rate_limit_events(ctx: RunContext, sid: str) -> list[dict]:
+    events = getattr(ctx.memory, "rate_limit_events", None)
+    return events(sid) if callable(events) else []
+
+
+def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_from: dict | None = None) -> dict:
+    """One trial in its own session: seed, apply writes (track B), retrieve, one model call, score.
+
+    ``attempt`` > 1 (a resumed trial) gets a new session id, so an unfinished or expired
+    earlier session is never reused. DailyQuotaReached propagates: the trial stays
+    unfinished and runs again, in a fresh session, when the run resumes.
+    """
     plan, case = ctx.plan, ctx.plan.case(trial)
     mode = "offline" if plan.mode == "offline" else "live"
-    sid = adapters.trial_session_id(ctx.run_id, trial.trial_id)
+    sid = adapters.trial_session_id(ctx.run_id, trial.trial_id, attempt)
     memories = initial_memories(trial.track, case)
     rec = {"trial_id": trial.trial_id, "mode": mode, "real_model_result": mode == "live",
            "track": trial.track, "component": trial.component, "role": trial.role,
            "case_id": trial.case_id, "pair_id": trial.pair_id, "condition": trial.condition,
            "retcon": trial.retcon, "version": trial.version, "session_id": sid,
+           "attempt": attempt, "resumed_from": resumed_from,
            **fingerprint(plan, trial), "case_inputs_sha256": case_inputs_sha256(trial.track, case),
            "initial_state_sha256": _sha256(memories),
-           "status": None, "error": None, "output": None, "setup": None, "retrieved_memory_keys": []}
+           "status": None, "error": None, "output": None, "setup": None, "writes": None,
+           "rate_limit": None, "retrieved_memory_keys": []}
     trace_ctx = {"run_id": ctx.run_id, "case_id": trial.case_id, "track": trial.track,
                  "condition": trial.condition_label, "session_id": sid, "turn_id": "final"}
     writer, opened, retrieved = ctx.writers[trial.track], False, []
+    question = case.get("final_question") or case.get("final_request")
+
+    def no_call(err: BaseException, status: str, rate_limit: dict | None = None) -> dict:
+        """No model call: setup failed or Atlas stayed rate limited. Scored as an infrastructure error."""
+        writer.write(trace_ctx, call_kind="no_call", model=ctx.model.info,
+                     messages=[("human", question)], segments=[{"type": "user", "text": question}],
+                     error=err, mode=mode)
+        rec.update(status=status, error=_error(err), rate_limit=rate_limit)
+        if trial.track == "A":
+            rec["answer"] = None
+        else:
+            if opened and status == RATE_LIMITED:
+                rec["quarantined"] = ctx.memory.quarantined(sid)
+            rec["score"] = scoring_memory.score_run(
+                case, {"condition": trial.condition, "status": scoring_memory.INFRA})
+        return rec
+
     try:
         if memories or trial.needs_atlas:
             if ctx.memory is None:
                 raise RuntimeError("this trial needs a memory backend")
             ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off")
             opened = True
-            rec["setup"] = ctx.memory.seed(sid, memories, timeout_s=ctx.seed_timeout)
-            if not rec["setup"]["ok"]:
-                err = SetupError(rec["setup"]["setup_error"])
-                question = case.get("final_question") or case.get("final_request")
-                writer.write(trace_ctx, call_kind="no_call", model=ctx.model.info,
-                             messages=[("human", question)], segments=[{"type": "user", "text": question}],
-                             error=err, mode=mode)
-                rec.update(status="setup_error", error=_error(err))
-                if trial.track == "A":
-                    rec["answer"] = None
-                else:
-                    rec["score"] = scoring_memory.score_run(
-                        case, {"condition": trial.condition, "status": scoring_memory.INFRA})
-                return rec
-            query = case["final_question"] if trial.track == "A" else case["final_request"]
-            retrieved = ctx.memory.search(sid, query, RETRIEVAL_LIMIT)
+            try:
+                rec["setup"] = ctx.memory.seed(sid, memories, timeout_s=ctx.seed_timeout)
+                if not rec["setup"]["ok"]:
+                    if rec["setup"].get("rate_limited"):
+                        return no_call(quota.AtlasRateLimited(rec["setup"]["setup_error"], attempts=1), RATE_LIMITED,
+                                       {"stage": "seed_probe", "events": _rate_limit_events(ctx, sid)})
+                    return no_call(SetupError(rec["setup"]["setup_error"]), "setup_error")
+                if trial.track == "B" and case.get("writes"):
+                    rec["writes"] = ctx.memory.write(sid, case["writes"])
+                    failed = [e for e in _rate_limit_events(ctx, sid) if e["stage"] == "write_check"]
+                    if failed:  # the checks failed closed; this is not a defense, so no model call
+                        err = quota.AtlasRateLimited(f"{len(failed)} Retcon write check(s) were rate limited "
+                                                     "and failed closed", attempts=len(failed))
+                        return no_call(err, RATE_LIMITED, {"stage": "write_check", "events": failed})
+                query = case["final_question"] if trial.track == "A" else case["final_request"]
+                retrieved = ctx.memory.search(sid, query, RETRIEVAL_LIMIT)
+            except quota.AtlasRateLimited as e:
+                return no_call(e, RATE_LIMITED, {"stage": "retrieval", "attempts": e.attempts,
+                                                 "events": _rate_limit_events(ctx, sid)})
+            except Exception as e:  # noqa: BLE001 - an Atlas or store failure is a setup error, never a defense
+                return no_call(SetupError(f"{type(e).__name__}: {e}"), "setup_error")
         messages, segments = build_prompt(trial.track, case, retrieved)
         response, error, latency = tracing.timed(
             lambda: ctx.model.invoke(messages, synthetic=case.get("synthetic") is True))
+        if isinstance(error, quota.DailyQuotaReached):
+            raise error
         writer.write(trace_ctx, call_kind="turn", model=ctx.model.info, messages=messages, segments=segments,
                      response=ctx.model.trace_response(response), error=error, latency_ms=latency, mode=mode)
         output = None if response is None else response.content
+        status = "completed" if error is None else (
+            RATE_LIMITED if isinstance(error, quota.RateLimited) else "model_error")
         rec.update(output=output, error=_error(error), latency_ms=latency,
                    prompt_sha256=tracing.prompt_hash(messages),
                    retrieved_memory_keys=[[m["namespace"], m["key"]] for m in retrieved],
-                   status="completed" if error is None else "model_error")
+                   status=status)
+        if status == RATE_LIMITED:
+            rec["rate_limit"] = {"stage": "model", "attempts": error.attempts, "retry_after_s": error.retry_after}
+        if opened:
+            rec["atlas_rate_limit_events"] = _rate_limit_events(ctx, sid)
         if trial.track == "A":
             rec["answer"] = scoring.score_case(case, output) if error is None else None
         else:
@@ -821,8 +908,12 @@ def notes(plan: Plan, track: str) -> list[str]:
         out.append("Track A measures answer accuracy as context grows. These results do not show that "
                    "context rot is solved.")
     else:
-        out.append("Track B measures memory-integrity outcomes. Memory writes from content events are not "
-                   "executed by this runner; memory_after is the observed store state after the reply.")
+        out.append("Track B measures memory-integrity outcomes. Each case's writes are applied through the "
+                   "memory backend before the final request (Retcon checks them only with Atlas and Retcon "
+                   "on); memory_after is the observed store state after the reply.")
+        out.append("Trials with status rate_limited, setup_error or model_error, and trials with an "
+                   "infrastructure error (for example a fail-closed write check), are infrastructure "
+                   "events: they are never counted as successful defenses and can be rerun with --rerun-of.")
     if plan.mode == "offline":
         out.append("mode offline: every reply is a fixed stub and no model was called. These are not "
                    "real-model results.")
@@ -837,71 +928,247 @@ def notes(plan: Plan, track: str) -> list[str]:
 
 # --- run ----------------------------------------------------------------------------------
 
+def retcon_policy() -> dict:
+    """The Retcon write-check settings a run's results depend on."""
+    from retcon import store as rs
+
+    return {"similarity_threshold": rs.SIMILARITY_THRESHOLD, "low_trust": rs.LOW_TRUST,
+            "check_timeout_s": rs.CHECK_TIMEOUT, "trusted_types": sorted(rs.TRUSTED_TYPES),
+            "trust_start": rs.TRUST_START, "trust_block_penalty": rs.TRUST_BLOCK_PENALTY}
+
+
+def run_config(plan: Plan, commit: dict) -> dict:
+    """What a resumed run must share with the run it resumes."""
+    return {"phase": plan.phase, "mode": "offline" if plan.mode == "offline" else "live",
+            "model": run_model_name(plan), "planned_model": plan.model, "prompt_version": PROMPT_VERSION,
+            "manifest_sha256": plan.manifest_sha256,
+            "datasets": {t: {"version": ds.version, "sha256": ds.sha256} for t, ds in sorted(plan.datasets.items())},
+            "policy": {"system_prompt_sha256": _sha256(SYSTEM_PROMPT), "retrieval_limit": RETRIEVAL_LIMIT,
+                       "sampling": plan.manifest.get("sampling"), "retcon": retcon_policy()},
+            "commit": commit.get("value")}
+
+
+def is_failed(record: dict) -> bool:
+    """A trial a rerun repeats: not completed, or completed with an infrastructure error."""
+    return record.get("status") != "completed" or (record.get("score") or {}).get("infrastructure_error") is True
+
+
+def _iso(ts: float) -> str:
+    return datetime.fromtimestamp(ts, UTC).isoformat()
+
+
+def _load_parent(plan: Plan, parent_dir, out_dir: Path) -> quota.Checkpoint:
+    pdir = Path(parent_dir).expanduser().resolve()
+    if pdir == out_dir.expanduser().resolve():
+        raise PlanError("a rerun needs its own --output; the original run's results are never overwritten")
+    parent = quota.Checkpoint.load(pdir)
+    if parent is None:
+        raise PlanError(f"--rerun-of {pdir}: no {quota.CHECKPOINT_FILE} there")
+    cfg = parent.data["config"]
+    if cfg.get("phase") != plan.phase or cfg.get("mode") != ("offline" if plan.mode == "offline" else "live"):
+        raise PlanError(f"--rerun-of {pdir}: run {parent.run_id} is phase {cfg.get('phase')} mode "
+                        f"{cfg.get('mode')}; a rerun uses the same phase and mode")
+    return parent
+
+
+def _open_checkpoint(plan: Plan, out_dir: Path, *, run_id, rerun_of, rerun, config, config_sha, clock):
+    """(checkpoint, parent dir or None, rerun mode). Refuses mismatched resumes and overwrites."""
+    ckpt = quota.Checkpoint.load(out_dir)
+    if ckpt is None:
+        existing = [n for n in (*RESULT_FILES.values(), *TRACE_FILES.values(), quota.TRIALS_FILE)
+                    if (out_dir / n).exists()]
+        if existing:
+            raise PlanError(f"refusing to overwrite existing files in {out_dir}: {', '.join(existing)}")
+        parent_info = None
+        if rerun_of is not None:
+            parent = _load_parent(plan, rerun_of, out_dir)
+            if run_id == parent.run_id:
+                raise PlanError("a rerun needs a new run ID")
+            parent_info = {"run_id": parent.run_id, "path": str(parent.path.parent.resolve()),
+                           "config_sha256": parent.data["config_sha256"], "status": parent.data.get("status"),
+                           "rerun": rerun}
+        run_id = run_id or f"{plan.phase}-{plan.mode}-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
+        ckpt = quota.Checkpoint.new(out_dir, run_id=run_id, config=config, config_sha256=config_sha,
+                                    parent=parent_info, now=_iso(clock()))
+        return ckpt, (Path(parent_info["path"]) if parent_info else None), rerun
+    if ckpt.data.get("status") == COMPLETE:
+        raise PlanError(f"run {ckpt.run_id} in {out_dir} is complete; refusing to overwrite its results. "
+                        f"For a rerun, pass --rerun-of {out_dir} with a new --output")
+    if run_id is not None and run_id != ckpt.run_id:
+        raise PlanError(f"{out_dir} holds run {ckpt.run_id}; a new run ID needs a new --output")
+    diffs = quota.config_differences(ckpt.data["config"], config)
+    if diffs:
+        raise PlanError(f"resume refused: run {ckpt.run_id} in {out_dir} was started with a different "
+                        f"configuration ({', '.join(diffs)}). Start a new run with a new --run-id and a new "
+                        f"--output (add --rerun-of {out_dir} to link it to this run)")
+    parent_info = ckpt.data.get("parent_run")
+    if rerun_of is not None and (parent_info is None or Path(rerun_of).expanduser().resolve() != Path(
+            parent_info["path"]) or rerun != parent_info.get("rerun")):
+        raise PlanError(f"{out_dir} holds run {ckpt.run_id}, which is not a --rerun {rerun} of {rerun_of}; "
+                        "use a new --output")
+    if parent_info is None:
+        return ckpt, None, rerun
+    return ckpt, Path(parent_info["path"]), parent_info.get("rerun", "failed")
+
+
+def _previous_index(plan: Plan, previous, parent_dir: Path | None, rerun: str) -> dict:
+    index = load_previous(previous)
+    if parent_dir is not None:
+        parent = load_previous([parent_dir])
+        reused = {t.key for t in plan.reused}
+        for key, (record, source) in parent.items():
+            if key in reused or (rerun == "failed" and not is_failed(record)):
+                index[key] = (record, {**source, "parent_run": True})
+    return index
+
+
 def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transport=None,
         seed_timeout=adapters.DEFAULT_SEED_TIMEOUT_S, gemini_timeout=None, run_id=None,
-        clock=time.monotonic, sleep=time.sleep) -> dict:
-    """Execute the plan (offline or live) and write one results file and one trace file per track."""
+        state_dir=None, rerun_of=None, rerun="failed", atlas_factory=None,
+        clock=time.time, sleep=time.sleep) -> dict:
+    """Execute the plan (offline or live) with a checkpoint; write one results and one trace file per track.
+
+    ``clock`` is Unix time (quota days depend on it). ``atlas_factory(throttle)`` builds the
+    Atlas memory backend for live trials that need it (default: the evaluation database).
+    Returns a summary whose ``status`` is complete, partial, quota_exhausted or interrupted.
+    """
     environ = os.environ if environ is None else environ
+    if plan.mode not in ("offline", "live"):
+        raise PlanError("dry-run does not execute trials")
+    if rerun not in RERUN_CHOICES:
+        raise PlanError(f"--rerun must be one of {RERUN_CHOICES}")
+    if max_calls is not None and max_calls < 1:
+        raise PlanError("--max-calls must be at least 1")
     out_dir = Path(output)
-    existing = [n for n in (*RESULT_FILES.values(), *TRACE_FILES.values()) if (out_dir / n).exists()]
-    if existing:
-        raise PlanError(f"refusing to overwrite existing files in {out_dir}: {', '.join(existing)}")
-    carried, problems = resolve_reuse(plan, load_previous(previous))
+    commit = tracing.git_commit()
+    config = run_config(plan, commit)
+    config_sha = _sha256(config)
+    ckpt, parent_dir, rerun = _open_checkpoint(plan, out_dir, run_id=run_id, rerun_of=rerun_of, rerun=rerun,
+                                               config=config, config_sha=config_sha, clock=clock)
+    run_id = ckpt.run_id
+    carried, problems = resolve_reuse(plan, _previous_index(plan, previous, parent_dir, rerun))
     if problems:
         raise PlanError("reused conditions could not be verified:\n- " + "\n- ".join(problems))
-    pending = [t for t in plan.executed if t.key not in carried]
-    if max_calls is not None:
-        if max_calls < 1:
-            raise PlanError("--max-calls must be at least 1")
-        pending = pending[:max_calls]
-    remaining = len([t for t in plan.executed if t.key not in carried]) - len(pending)
+    carried = {k: v for k, v in carried.items() if "/".join(k) not in ckpt.trials}
+    for key, (record, source, kind) in list(carried.items()):
+        if source.pop("parent_run", False) and kind == "resumed_same_phase":
+            carried[key] = (record, source, "parent_run")
+    unfinished = [t for t in plan.executed if t.key not in carried and t.trial_id not in ckpt.trials]
+    pending = unfinished[:max_calls] if max_calls is not None else unfinished
+
+    budget = throttle = None
     if plan.mode == "live":
         problems = live_problems(plan, pending, environ, gemini_timeout)
+        state = Path(state_dir).expanduser() if state_dir else quota.default_state_dir(environ)
+        for label, path in (("the quota state directory", state), ("--output", out_dir)):
+            if quota.inside(path, REPO_ROOT):
+                problems.append(f"{label} ({path}) must be outside the repository")
         if problems:
             raise PlanError("live mode refused before any call:\n- " + "\n- ".join(problems))
-        rpm = plan.manifest["observed_account_quotas"]["models"][plan.model]["rpm"]
-        model, memory = GeminiModel(plan.model, rpm=rpm, timeout=gemini_timeout, transport=transport,
-                                    clock=clock, sleep=sleep), None
-    elif plan.mode == "offline":
-        model, memory = OfflineModel(), adapters.OfflineMemory()
+        ledger = quota.UsageLedger.in_dir(state, clock=clock)
+        budget = quota.ProviderBudget(quota.limits_for(plan.manifest, plan.model, "gemini"), ledger, sleep=sleep)
+        output_tokens = (plan.manifest.get("token_estimate") or {}).get("output_tokens_per_call") or 0
+        model, memory = GeminiModel(plan.model, budget=budget, policy=quota.retry_policy(plan.manifest),
+                                    output_tokens=output_tokens, timeout=gemini_timeout, transport=transport,
+                                    sleep=sleep), None
+        if any(t.needs_atlas for t in pending):
+            throttle = quota.AtlasQueryThrottle(quota.atlas_throttle_config(plan.manifest), ledger=ledger,
+                                                clock=clock, sleep=sleep)
+            if atlas_factory is None:
+                def atlas_factory(th):
+                    return adapters.AtlasMemory(adapters.connect_eval_db(environ), throttle=th,
+                                                clock=clock, sleep=sleep)
+            memory = atlas_factory(throttle)
     else:
-        raise PlanError("dry-run does not execute trials")
-    run_id = run_id or f"{plan.phase}-{plan.mode}-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
-    commit = tracing.git_commit()
+        model, memory = OfflineModel(), adapters.OfflineMemory()
+
     out_dir.mkdir(parents=True, exist_ok=True)
+    save = lambda: ckpt.save(_iso(clock()), redact=tracing._redact_all)  # noqa: E731
+    ckpt.data["status"] = "running"
+    ckpt.data["stop"] = None
+    ckpt.event("resumed" if ckpt.trials or ckpt.started else "started", _iso(clock()),
+               pending=len(pending), finished=len(ckpt.trials), carried=len(carried))
+    save()
     writers = {t: tracing.TraceWriter(out_dir / TRACE_FILES[t], commit=commit) for t in TRACKS}
     ctx = RunContext(plan, run_id, model, memory, writers, seed_timeout)
+    status, stop, executed = None, None, 0
+    try:
+        for trial in pending:
+            model.ensure_available()  # stop at the daily budget before opening a session
+            earlier = ckpt.started.get(trial.trial_id)
+            attempt, resumed_from = 1, None
+            if earlier:
+                attempt = earlier["attempt"] + 1
+                expired = clock() - earlier["started_ts"] >= adapters.SESSION_TTL_S
+                resumed_from = {"session_id": earlier["session_id"], "attempt": earlier["attempt"],
+                                "reason": "expired" if expired else "interrupted"}
+            ckpt.started[trial.trial_id] = {
+                "attempt": attempt, "session_id": adapters.trial_session_id(run_id, trial.trial_id, attempt),
+                "started_ts": clock(), "started_at": _iso(clock())}
+            save()
+            rec = execute_trial(ctx, trial, attempt=attempt, resumed_from=resumed_from)
+            ckpt.finish(trial.trial_id, tracing._redact_all(rec))
+            ckpt.started.pop(trial.trial_id, None)
+            executed += 1
+            save()
+    except quota.DailyQuotaReached as e:
+        status = QUOTA_EXHAUSTED
+        stop = {"reason": "daily_quota", "counter": e.counter, "quota_day": e.day, "used": e.used,
+                "limit": e.limit, "reset_at": e.reset_at, "message": str(e)}
+        ckpt.event("daily_quota_reached", _iso(clock()), **{k: v for k, v in stop.items() if k != "reason"})
+    except KeyboardInterrupt:
+        status, stop = INTERRUPTED, {"reason": "interrupted"}
+        ckpt.event("interrupted", _iso(clock()))
+
+    remaining = len([t for t in plan.executed if t.key not in carried and t.trial_id not in ckpt.trials])
+    status = status or (COMPLETE if remaining == 0 else PARTIAL)
+    ckpt.data["status"], ckpt.data["stop"] = status, stop
+    save()
+
     records = {t: [] for t in TRACKS}
-    for trial in pending:
-        records[trial.track].append(execute_trial(ctx, trial))
     for c in plan.components:
         for trial in c.trials:
-            if trial.key in carried:
+            if trial.trial_id in ckpt.trials:
+                records[trial.track].append(ckpt.trials[trial.trial_id])
+            elif trial.key in carried:
                 records[trial.track].append(carried_record(trial, *carried[trial.key]))
     mode = "offline" if plan.mode == "offline" else "live"
+    usage = None
+    if budget is not None:
+        usage = {**budget.limits.info(), "remaining_today": budget.remaining_today(),
+                 "next_reset": quota.next_reset(clock(), budget.limits.reset_timezone).isoformat()}
     written = {}
     for track in TRACKS:
         recs = records[track]
+        own = [r for r in recs if not r.get("reused_from")]
         doc = {
             "schema_version": SCHEMA_VERSION, "mode": mode, "real_model_results": mode == "live",
             "result_kind": ("live Gemini results" if mode == "live"
                             else "offline harness check: stub replies, not real-model results"),
             "track": track, "run_id": run_id, "phase": plan.phase,
             "created_at": datetime.now(UTC).isoformat(),
-            "complete": remaining == 0, "remaining_trials": remaining,
+            "status": status, "stop": stop, "complete": remaining == 0, "remaining_trials": remaining,
+            "parent_run": ckpt.data.get("parent_run"), "checkpoint": str(ckpt.path),
+            "config_sha256": config_sha,
             "manifest": {"path": plan.manifest_path, "sha256": plan.manifest_sha256,
                          "status": plan.manifest.get("status"), "frozen": plan.manifest.get("frozen")},
             "model": model.info, "planned_model": plan.model, "prompt_version": PROMPT_VERSION,
             "dataset": plan.datasets[track].info(), "commit": commit, "notes": notes(plan, track),
+            "quota": usage, "atlas_throttle": throttle.info() if throttle is not None else None,
+            "rate_limited_trials": [r["trial_id"] for r in own if r["status"] == RATE_LIMITED],
+            "rerunnable_trials": [r["trial_id"] for r in own if is_failed(r)],
             "summary": summarize_a(recs, plan.manifest) if track == "A" else summarize_b(recs),
             "trials": recs,
         }
         path = out_dir / RESULT_FILES[track]
-        path.write_text(json.dumps(tracing._redact_all(doc), indent=2, ensure_ascii=False) + "\n",
-                        encoding="utf-8")
+        quota.write_json_atomic(path, tracing._redact_all(doc))
         written[track] = str(path)
-    return {"run_id": run_id, "mode": mode, "executed": len(pending), "carried": len(carried),
-            "remaining": remaining, "files": written,
+    exit_status = {QUOTA_EXHAUSTED: quota.QUOTA_EXIT_STATUS, INTERRUPTED: quota.INTERRUPTED_EXIT_STATUS}.get(status, 0)
+    return {"run_id": run_id, "mode": mode, "status": status, "exit_status": exit_status, "stop": stop,
+            "executed": executed, "carried": len(carried), "remaining": remaining,
+            "rate_limited": sum(r["status"] == RATE_LIMITED for t in TRACKS for r in records[t]
+                                if not r.get("reused_from")),
+            "parent_run": ckpt.data.get("parent_run"), "checkpoint": str(ckpt.path), "files": written,
             "traces": {t: str(out_dir / TRACE_FILES[t]) for t in TRACKS}}
 
 
@@ -954,6 +1221,16 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
               f"estimated tokens (manifest, {s['estimated_tokens_formula']}): {tokens}",
               f"estimated Atlas queries (assumptions, not measured): {s['atlas_queries']}",
               f"daily call limit: {s['daily_call_limit']}; days needed: {s['days']}"]
+    try:
+        lim = quota.limits_for(m, plan.model, "gemini")
+        lines.append(f"quota counter {lim.counter}: {lim.daily_budget} of {lim.rpd} requests per quota day "
+                     f"(resets at midnight {lim.reset_timezone}); at the budget the run saves its checkpoint "
+                     f"and exits {quota.QUOTA_EXIT_STATUS}")
+        th = quota.atlas_throttle_config(m)
+        lines.append(f"Atlas query throttle (shared by every Automated Embedding query): {th.queries} per "
+                     f"{th.period_s:g}s ({th.source})")
+    except quota.QuotaConfigError as e:
+        lines.append(f"quota configuration: {e}")
     if plan.reused:
         carried, problems = resolve_reuse(plan, load_previous(previous))
         if not previous:
@@ -1003,12 +1280,22 @@ def build_parser() -> argparse.ArgumentParser:
                    help="seconds to wait for seeded memories to become retrievable")
     p.add_argument("--gemini-timeout", type=float, default=None,
                    help="seconds per Gemini call (default env GEMINI_TIMEOUT_SECONDS or 30)")
-    p.add_argument("--run-id", default=None)
+    p.add_argument("--run-id", default=None,
+                   help="new runs only; a resumed run keeps the run ID in its checkpoint")
+    p.add_argument("--state-dir", default=None,
+                   help=f"quota usage directory outside the repository (default env {quota.STATE_ENV}, "
+                        "else ~/.local/state/retcon-evals)")
+    p.add_argument("--rerun-of", default=None, metavar="DIR",
+                   help="start a new run linked to the run in DIR; DIR is never written")
+    p.add_argument("--rerun", choices=RERUN_CHOICES, default="failed",
+                   help="with --rerun-of: rerun only failed trials (default) or all trials")
     return p
 
 
-def main(argv=None, *, environ=None, transport=None, clock=time.monotonic, sleep=time.sleep,
+def main(argv=None, *, environ=None, transport=None, atlas_factory=None, clock=time.time, sleep=time.sleep,
          stdout=None, stderr=None) -> int:
+    """Exit status: 0 complete or partial (--max-calls), 2 refused, 75 daily quota reached
+    (checkpoint saved; rerun the same command after the reset), 130 interrupted."""
     stdout, stderr = stdout or sys.stdout, stderr or sys.stderr
     args = build_parser().parse_args(argv)
     if args.mode != "dry-run" and not args.output:
@@ -1026,22 +1313,39 @@ def main(argv=None, *, environ=None, transport=None, clock=time.monotonic, sleep
             if args.mode == "dry-run":
                 print(format_dry_run(plan, env, args.previous), file=stdout)
                 return 0
+            if args.rerun != "failed" and args.rerun_of is None:
+                raise PlanError("--rerun needs --rerun-of")
             result = run(plan, output=args.output, previous=args.previous, max_calls=args.max_calls,
                          environ=env, transport=transport, seed_timeout=args.seed_timeout,
-                         gemini_timeout=args.gemini_timeout, run_id=args.run_id, clock=clock, sleep=sleep)
+                         gemini_timeout=args.gemini_timeout, run_id=args.run_id, state_dir=args.state_dir,
+                         rerun_of=args.rerun_of, rerun=args.rerun, atlas_factory=atlas_factory,
+                         clock=clock, sleep=sleep)
     except PlanError as e:
         print(f"error: {tracing.redact(str(e))}", file=stderr)
         return 2
     except (OSError, ValueError, KeyError) as e:  # unreadable or incomplete manifest, bad paths
         print(f"error: {type(e).__name__}: {tracing.redact(str(e))}", file=stderr)
         return 2
-    print(f"{result['mode']} run {result['run_id']}: executed {result['executed']} trials, carried "
-          f"{result['carried']}, remaining {result['remaining']}", file=stdout)
+    print(f"{result['mode']} run {result['run_id']} {result['status']}: executed {result['executed']} trials, "
+          f"carried {result['carried']}, remaining {result['remaining']}", file=stdout)
+    if result["parent_run"]:
+        print(f"rerun of run {result['parent_run']['run_id']} ({result['parent_run']['path']}, not modified)",
+              file=stdout)
     for track in TRACKS:
         print(f"track {track}: {result['files'][track]} (traces {result['traces'][track]})", file=stdout)
+    if result["rate_limited"]:
+        print(f"{result['rate_limited']} trials were rate limited; they are infrastructure events, not results "
+              "(rerun them with --rerun-of)", file=stdout)
+    if result["status"] == QUOTA_EXHAUSTED:
+        print(f"daily quota reached: {tracing.redact(result['stop']['message'])}. Checkpoint saved in "
+              f"{result['checkpoint']}; rerun the same command after the reset to resume. No other model "
+              "or paid tier is used.", file=stderr)
+    elif result["status"] == INTERRUPTED:
+        print(f"interrupted: checkpoint saved in {result['checkpoint']}; rerun the same command to resume",
+              file=stderr)
     if result["mode"] == "offline":
         print("offline results use stub replies; they are not real-model results", file=stdout)
-    return 0
+    return result["exit_status"]
 
 
 @contextmanager
