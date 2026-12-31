@@ -10,9 +10,8 @@ Limits (``limits_for``)
   model's counter. The daily budget keeps the documented safety margin: the primary and the
   fallback get ``floor(rpd * budget.daily_budget_fraction)`` (350 of 500), and the primary's
   value must equal ``budget.daily_call_budget``. The spot-check model's budget is its own
-  RPD (``helium_spot_check.counts_against_primary_budget`` is false). Gemini daily limits
-  reset at midnight Pacific Time (``rate_limits.providers.gemini.daily_reset_timezone``,
-  America/Los_Angeles).
+  RPD (``helium_spot_check.counts_against_primary_budget`` is false). The quota day's time
+  zone is required: ``rate_limits.providers.gemini.daily_reset_timezone``.
 - Groq and the local model: ``rate_limits.providers.<provider>.models[<model>]``. Nothing is
   assumed when an entry is missing: the run is refused. Groq needs positive RPM, TPM and RPD
   and a reset time zone; for the local model a limit may be null (no limit).
@@ -22,13 +21,14 @@ Usage (``UsageLedger``) is persisted as JSON in a state directory outside the re
 ``~/.local/state/retcon-evals``). It holds request and token counts per counter and quota day,
 and the last minute of request timestamps; never prompts, replies or keys.
 
-HTTP 429 (``call_with_retries``): Gemini, Groq and other provider errors with status 429 are
-retried at most ``rate_limits.http_429.max_retries`` times. A ``Retry-After`` value (header,
-or Gemini's ``RetryInfo.retryDelay``) is honored; when it is longer than ``max_delay_s`` the
-call is not retried. A 429 that reports an exhausted per-day quota is never retried: it
-raises ``DailyQuotaReached``, the runner saves a checkpoint and exits with
-``QUOTA_EXIT_STATUS``. Nothing here switches to a paid provider, another model or another
-account.
+HTTP 429 (``call_with_retries``, ``rate_limits.http_429``, required): errors with status 429
+are retried at most ``max_retries`` times. A ``Retry-After`` value (header, or Gemini's
+``RetryInfo.retryDelay``) is honored; when it is longer than ``max_delay_s`` the call is not
+retried. A 429 that reports an exhausted per-day quota is never retried: it raises
+``DailyQuotaReached``, the runner saves a checkpoint and exits with ``QUOTA_EXIT_STATUS``.
+The evaluation runner never retries a Gemini 429 at all (it stops the run); it stores the
+Retry-After in the ledger (``ProviderBudget.defer``) so the next request, even from a resumed
+process, waits for it. Nothing here switches to a paid provider, another model or account.
 
 Atlas (``AtlasQueryThrottle``): every evaluation Automated Embedding query (seed readiness
 probes, retrieval, Retcon write checks) goes through one shared throttle. The evaluation
@@ -210,7 +210,9 @@ def _gemini_limits(manifest: dict, model: str) -> Limits:
                 raise QuotaConfigError("budget.daily_call_budget is not consistent with the model's RPD and "
                                        "budget.daily_budget_fraction")
         budget = daily
-    tz = cfg.get("daily_reset_timezone", PACIFIC)
+    tz = cfg.get("daily_reset_timezone")
+    if not isinstance(tz, str):
+        raise QuotaConfigError("rate_limits.providers.gemini.daily_reset_timezone is required")
     _zone(tz)
     return Limits("gemini", model, f"gemini:{model}", q["rpm"], q["tpm"], q["rpd"], budget, tz, source)
 
@@ -259,8 +261,6 @@ class RetryPolicy:
 
 def retry_policy(manifest: dict) -> RetryPolicy:
     cfg = (manifest.get("rate_limits") or {}).get("http_429")
-    if cfg is None:
-        return RetryPolicy()
     try:
         p = RetryPolicy(int(cfg["max_retries"]), float(cfg["base_delay_s"]), float(cfg["max_delay_s"]))
     except (KeyError, TypeError, ValueError):
@@ -351,7 +351,7 @@ class UsageLedger:
         day = quota_day(now, tz)
         e = self._data["counters"].setdefault(counter, {"window": []})
         if e.get("day") != day or e.get("timezone") != tz:
-            e.update(day=day, timezone=tz, requests=0, tokens=0, exhausted=False)
+            e.update(day=day, timezone=tz, requests=0, tokens=0, exhausted=False, retry_at=0.0)
         e["window"] = [w for w in e.get("window", []) if w[0] > now - WINDOW_S]
         return e
 
@@ -381,6 +381,12 @@ class UsageLedger:
 
     def mark_exhausted(self, counter: str, tz: str) -> None:
         self.entry(counter, tz)["exhausted"] = True
+        self.save()
+
+    def defer(self, counter: str, tz: str, seconds: float) -> None:
+        """No request on this counter before ``seconds`` from now (a provider's Retry-After)."""
+        e = self.entry(counter, tz)
+        e["retry_at"] = max(e.get("retry_at") or 0.0, self.clock() + max(0.0, float(seconds)))
         self.save()
 
     def snapshot(self) -> dict:
@@ -421,8 +427,9 @@ class ProviderBudget:
 
     def _wait_needed(self, tokens: int) -> float:
         now = self.ledger.clock()
-        window = self._entry()["window"]
-        wait = 0.0
+        e = self._entry()
+        window = e["window"]
+        wait = (e.get("retry_at") or 0.0) - now  # Retry-After from an earlier 429, also across processes
         if self.limits.rpm and window:
             wait = max(wait, window[-1][0] + 60.0 / self.limits.rpm - now)
         if self.limits.tpm:
@@ -454,6 +461,10 @@ class ProviderBudget:
     def settle(self, tokens: int | None) -> None:
         if tokens is not None:
             self.ledger.settle_last(self.limits.counter, self.limits.reset_timezone, tokens)
+
+    def defer(self, seconds: float | None) -> None:
+        if seconds is not None:
+            self.ledger.defer(self.limits.counter, self.limits.reset_timezone, seconds)
 
     def exhausted_by_provider(self) -> DailyQuotaReached:
         """The provider said the daily quota is gone: remember it for this quota day."""

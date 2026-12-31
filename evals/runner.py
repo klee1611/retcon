@@ -26,7 +26,8 @@ Quotas, checkpoints and resume (evals/quota.py, issue #11)
   ``~/.local/state/retcon-evals``).
 - A Gemini reply with HTTP 429 or a quota-exhausted status (``RESOURCE_EXHAUSTED``), other
   than a per-day quota (next item), stops the run at once and is not retried: no further
-  call is made, the checkpoint is saved, and the partial
+  call is made, the checkpoint is saved (a Retry-After is kept in the quota ledger, so the
+  first request after resuming waits for it), and the partial
   results are written with ``remaining_trial_ids`` and ``stopped``; exit status 3
   (``QUOTA_STOP_EXIT_STATUS``). The stopped trial is not a result: it stays unfinished and
   runs again, in a fresh session, when the run resumes (or from ``--previous``).
@@ -718,6 +719,7 @@ class GeminiModel:
                                        transport=self.transport)
             except llm.GeminiError as e:
                 if not getattr(e, "daily_quota", False) and is_quota_exhausted(e):
+                    self.budget.defer(quota.retry_after_of(e))  # honored by the next request, not retried
                     raise QuotaStop(e) from e  # carries no status code, so it is not retried
                 raise
 
@@ -881,8 +883,9 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
                 if trial.track == "B":
                     try:
                         rec["writes"] = ctx.memory.apply_writes(sid, case["writes"])
-                    except quota.AtlasRateLimited:
-                        raise
+                    except quota.AtlasRateLimited as e:
+                        return no_call(e, RATE_LIMITED, {"stage": "write_check", "attempts": e.attempts,
+                                                         "events": _rate_limit_events(ctx, sid)})
                     except Exception as e:  # noqa: BLE001 - recorded as an infrastructure error
                         return no_call(SetupError(f"applying the case's writes failed: {type(e).__name__}"),
                                        "setup_error")
@@ -1221,7 +1224,7 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
         # ckpt.started (unfinished), so a resume runs it again in a fresh session.
         status = QUOTA_EXHAUSTED
         stop = {"reason": "quota_exhausted", "trial_id": e.trial_id, "error": _error(e.error),
-                "message": tracing.redact(str(e.error))}
+                "message": tracing.redact(str(e.error)), "retry_after_s": quota.retry_after_of(e.error)}
         ckpt.event("quota_stop", _iso(clock()), trial_id=e.trial_id, error=stop["error"])
     except KeyboardInterrupt:
         status, stop = INTERRUPTED, {"reason": "interrupted"}

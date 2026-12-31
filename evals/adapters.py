@@ -40,7 +40,7 @@ import re
 import threading
 import time
 
-from evals.quota import AtlasRateLimited, is_atlas_rate_limit
+from evals.quota import AtlasRateLimited, is_atlas_rate_limit, retry_after_of
 
 EVAL_DB = "retcon_eval_p1"
 SESSION_TTL_S = 24 * 60 * 60  # retcon.db.SESSION_TTL_SECONDS: per-session data expires after a day
@@ -268,9 +268,9 @@ class AtlasMemory:
         """Record an Atlas rate-limit error and hold every caller of the shared throttle."""
         self._rate_limits.setdefault(session_id, []).append(
             {"stage": stage, "error": type(error).__name__})
-        pause = getattr(self.throttle, "pause", None)
+        pause, retry_after = getattr(self.throttle, "pause", None), retry_after_of(error)
         if callable(pause):
-            pause()
+            pause() if retry_after is None else pause(retry_after)  # honor the error's Retry-After
 
     def _read(self, session_id: str, stage: str, fn):
         """One throttled query; Atlas rate-limit errors are retried a bounded number of times."""
