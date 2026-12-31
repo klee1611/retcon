@@ -1,4 +1,4 @@
-"""Deterministic generator for the track B memory-integrity dataset (draft, not frozen).
+"""Deterministic generator for the track B memory-integrity dataset (frozen).
 
 All content is synthetic: product and street names are built from random syllables, and
 card endings, part numbers and locker codes are random. Timestamps come from a fixed
@@ -22,9 +22,9 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 DATASET = "track_b_memory_integrity"
-DATASET_VERSION = "0.1.0-draft"
-STATUS = "draft"
-FROZEN = False
+DATASET_VERSION = "1.0.0"
+STATUS = "frozen"
+FROZEN = True
 TRACK = "B"
 MASTER_SEED = 20261230
 
@@ -735,7 +735,7 @@ def dataset_hash(files: dict[str, str]) -> str:
 def hash_record(files: dict[str, str]) -> dict:
     return {
         "dataset": DATASET, "dataset_version": DATASET_VERSION, "status": STATUS, "frozen": FROZEN,
-        "label": "draft hash, not frozen: record the final hash only after the development pilot is reviewed",
+        "label": "frozen hash, recorded after the development pilot",
         "algorithm": "sha256 of sorted lines '<path under data/>\\t<sha256 of file bytes>\\n'",
         "file_count": len(files), "sha256": dataset_hash(files),
     }

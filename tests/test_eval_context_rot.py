@@ -56,7 +56,7 @@ def test_every_case_has_required_fields(cases):
     for c in cases:
         assert all(k in c for k in REQUIRED), c["case_id"]
         assert c["dataset_version"] == gen.DATASET_VERSION
-        assert c["status"] == "draft" and c["synthetic"] is True
+        assert c["status"] == "frozen" and c["synthetic"] is True
         assert (c["gold_answer"] is None) != (c["expected_action"] is None)
         assert c["condition"] in {"A1", "A2", "A3", "A4"}
 
@@ -257,13 +257,13 @@ def test_multi_hop_has_unrelated_pairs_in_every_condition(cases, tasks):
 
 # --- draft status and manifest --------------------------------------------------------
 
-def test_dataset_and_manifest_stay_draft(files):
+def test_dataset_and_manifest_are_frozen(files):
     index = json.loads(files["index.json"])
-    assert index["status"] == "draft" and index["frozen"] is False
-    assert gen.hash_record(files)["status"] == "draft" and gen.hash_record(files)["frozen"] is False
+    assert index["status"] == "frozen" and index["frozen"] is True
+    assert gen.hash_record(files)["status"] == "frozen" and gen.hash_record(files)["frozen"] is True
     manifest = json.loads(MANIFEST.read_text())
-    assert manifest["status"] == "draft" and manifest["frozen"] is False
-    assert manifest["tracks"]["A"]["dataset"]["frozen"] is False
+    assert manifest["status"] == "frozen" and manifest["frozen"] is True
+    assert manifest["tracks"]["A"]["dataset"]["frozen"] is True
 
 
 def test_helium_items_preregistered_and_balanced(tasks):

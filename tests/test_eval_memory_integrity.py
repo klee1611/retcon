@@ -270,15 +270,15 @@ def test_check_works_without_data_dir(tmp_path, monkeypatch, files):
     assert gen.check() != []
 
 
-def test_dataset_and_manifest_stay_draft(files):
+def test_dataset_and_manifest_are_frozen(files):
     record = json.loads(gen.HASH_FILE.read_text())
-    assert record["status"] == "draft" and record["frozen"] is False
+    assert record["status"] == "frozen" and record["frozen"] is True
     assert record["algorithm"] == json.loads(track_a.HASH_FILE.read_text())["algorithm"]
     index = json.loads(files["index.json"])
-    assert index["status"] == "draft" and index["frozen"] is False and index["counted_in_track_a"] is False
+    assert index["status"] == "frozen" and index["frozen"] is True and index["counted_in_track_a"] is False
     manifest = json.loads(MANIFEST.read_text())
     dataset = manifest["tracks"]["B"]["dataset"]
-    assert dataset["status"] == "draft" and dataset["frozen"] is False
+    assert dataset["status"] == "frozen" and dataset["frozen"] is True
     assert dataset["dataset_version"] == gen.DATASET_VERSION
     assert dataset["sha256"] == record["sha256"] == gen.dataset_hash(files)
 

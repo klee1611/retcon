@@ -132,7 +132,7 @@ def test_offline_writes_separate_labeled_track_files(baseline):
         assert doc["model"]["provider"] == "offline" and doc["planned_model"] == llm.GEMINI_EVAL_MODEL
         assert len(doc["trials"]) == n and {t["track"] for t in doc["trials"]} == {track}
         assert all(t["mode"] == "offline" and t["real_model_result"] is False for t in doc["trials"])
-        assert doc["dataset"]["status"] == "draft" and doc["complete"] is True
+        assert doc["dataset"]["status"] == "frozen" and doc["complete"] is True
         assert any("separately" in note for note in doc["notes"])
     assert any("do not show that context rot is solved" in note for note in a["notes"])
     assert set(a["summary"]["by_condition"]) == {"A1-600", "A2-8k", "A2-32k", "A3-8k", "A3-32k", "A4-mem32k"}
@@ -271,7 +271,16 @@ def test_live_without_credentials_fails_before_starting(tmp_path):
 
 def test_live_baseline_needs_frozen_manifest_and_atlas_env(tmp_path, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", FAKE_KEY)
-    code, _, err = cli("--mode", "live", "--output", str(tmp_path / "x"), "--state-dir", str(tmp_path / "state"),
+    draft = json.loads(Path(MANIFEST).read_text())
+    draft.update(status="draft", frozen=False)
+    draft["reserves"]["development_pilot"].pop("status", None)
+    for track in ("A", "B"):
+        draft["tracks"][track]["dataset"].update(status="draft", frozen=False)
+        draft["tracks"][track]["dataset"].pop("sha256", None)
+    draft_path = tmp_path / "draft-manifest.json"
+    draft_path.write_text(json.dumps(draft))
+    code, _, err = cli("--manifest", str(draft_path), "--mode", "live", "--output", str(tmp_path / "x"),
+                       "--state-dir", str(tmp_path / "state"),
                        environ={"GEMINI_API_KEY": FAKE_KEY}, transport=FailTransport())
     assert code == 2
     for reason in ("manifest is not frozen", "completed development pilot", "frozen dataset sha256",
@@ -304,7 +313,14 @@ def test_quota_configuration_checks():
 
 def test_frozen_problems_on_draft_and_frozen_manifest():
     plan = runner.build_plan(MANIFEST, mode="live", phase="baseline")
-    assert len(runner.frozen_problems(plan.manifest, plan.datasets)) >= 5
+    draft = json.loads(json.dumps(plan.manifest))
+    draft.update(status="draft", frozen=False)
+    draft["reserves"]["development_pilot"].pop("status", None)
+    datasets = {}
+    for track, ds in plan.datasets.items():
+        draft["tracks"][track]["dataset"].update(status="draft", frozen=False)
+        datasets[track] = runner.Dataset(track, ds.name, ds.version, "draft", False, ds.sha256, ds.committed_sha256, ds.cases)
+    assert len(runner.frozen_problems(draft, datasets)) >= 5
     m = json.loads(json.dumps(plan.manifest))
     m.update(status="frozen", frozen=True)
     m["reserves"]["development_pilot"]["status"] = "completed"
