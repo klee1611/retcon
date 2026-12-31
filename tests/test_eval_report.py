@@ -274,3 +274,23 @@ def test_pre_fix_results_kept_and_labeled(tmp_path):
     assert js["track_a"]["conditions"]["A1-600"]["accuracy"]["numerator"] == 12
     assert md.index("# Post-fix results") < md.index("# Pre-fix results (commit `aaa111`")
     assert "Reason for the fix: scoring normalized whitespace" in md
+
+
+def test_helium_phase_is_supporting_evidence_without_degradation_verdict(tmp_path):
+    trials = [a_trial("A1-600", f"h{i}", correct=True) for i in range(6)]
+    trials += [a_trial("A3-32k", f"h{i}", correct=i != 0) for i in range(6)]
+    run = write_run(tmp_path / "helium", trials, run_id="helium-1")
+    path = run / runner.RESULT_FILES["A"]
+    doc = json.loads(path.read_text())
+    doc["phase"] = "helium"
+    doc["planned_model"] = "gemini-helium"
+    doc["model"] = {**doc["model"], "model": "gemini-helium"}
+    path.write_text(json.dumps(doc))
+    md, js = make_report(run, tmp_path)
+    paired = js["track_a"]["paired_vs_A1-600"]["A3-32k"]
+    assert js["track_a"]["helium_spot_check"] is True
+    assert "degradation" not in paired
+    assert paired["worsened"] == 1 and paired["pairs"] == 6
+    assert "supporting evidence only" in md
+    assert "FLAGGED" not in md
+    assert "degradation flag" not in md

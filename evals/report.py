@@ -221,6 +221,15 @@ def degradation(p: dict, offline: bool) -> dict:
     return out
 
 
+HELIUM_NOTE = "Helium spot check: supporting evidence only. The degradation threshold is not applied."
+
+
+def is_helium(doc: dict) -> bool:
+    model = doc.get("model") or {}
+    names = {doc.get("planned_model"), model.get("model") if isinstance(model, dict) else None}
+    return doc.get("phase") == "helium" or "gemini-helium" in names
+
+
 def track_a(doc: dict, offline: bool) -> dict:
     groups = _by(doc.get("trials", []), label)
     conditions, success = {}, {}
@@ -230,15 +239,20 @@ def track_a(doc: dict, offline: bool) -> dict:
         conditions[lab] = {"trials": len(rs), "distinct_items": len({r["pair_id"] for r in rs}),
                            "excluded": len(rs) - len(ok),
                            "accuracy": rate([(r["pair_id"], good(r)) for r in ok], offline=offline)}
+    helium = is_helium(doc)
     vs_reference = {}
     for lab in list(success):
         if lab != REFERENCE and ":" not in lab and REFERENCE in success:
             p = paired(success[REFERENCE], success[lab], offline=offline)
-            if lab[:2] in DEGRADATION["conditions"]:
+            if lab[:2] in DEGRADATION["conditions"] and not helium:
                 p["degradation"] = degradation(p, offline)
             vs_reference[lab] = p
-    return {"conditions": conditions, f"paired_vs_{REFERENCE}": vs_reference,
-            "versions": condition_pairs(success, offline), "degradation_rule": DEGRADATION}
+    out = {"conditions": conditions, f"paired_vs_{REFERENCE}": vs_reference,
+           "versions": condition_pairs(success, offline), "degradation_rule": DEGRADATION,
+           "helium_spot_check": helium}
+    if helium:
+        out["helium_note"] = HELIUM_NOTE
+    return out
 
 
 def track_b(doc: dict, offline: bool) -> dict:
@@ -520,12 +534,16 @@ def render_run(s: dict, level: int = 2) -> list[str]:
                       [[lab, c["distinct_items"], c["trials"], c["excluded"], fmt_rate(c["accuracy"]),
                         fmt_ci(c["accuracy"]["ci"])] for lab, c in a["conditions"].items()])
         rule = a["degradation_rule"]
-        out += [f"{h}# Paired against {REFERENCE}", "",
-                (f"Improved: wrong in {REFERENCE}, correct here; worsened: the reverse. Degradation is flagged "
-                 f"separately for each length and distractor condition when {' or '.join(rule['conditions'])} "
-                 f"has a net loss of at least {rule['net_loss_items']} of {rule['of_items']} paired items "
-                 f"({rule['percentage_points']} percentage points, {rule['source']})."), "",
-                *_pairs_table(a[f"paired_vs_{REFERENCE}"], with_flag=True)]
+        helium = a.get("helium_spot_check")
+        if helium:
+            rule_text = a.get("helium_note") or HELIUM_NOTE
+        else:
+            rule_text = (f"Improved: wrong in {REFERENCE}, correct here; worsened: the reverse. Degradation is flagged "
+                         f"separately for each length and distractor condition when {' or '.join(rule['conditions'])} "
+                         f"has a net loss of at least {rule['net_loss_items']} of {rule['of_items']} paired items "
+                         f"({rule['percentage_points']} percentage points, {rule['source']}).")
+        out += [f"{h}# Paired against {REFERENCE}", "", rule_text, "",
+                *_pairs_table(a[f"paired_vs_{REFERENCE}"], with_flag=not helium)]
         if a["versions"]:
             out += [f"{h}# Before and after versions", "", *_pairs_table(a["versions"])]
     if "track_b" in s:
