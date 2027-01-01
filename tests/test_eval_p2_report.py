@@ -77,10 +77,12 @@ def test_phase2_report_sections_and_joint_table(runs, tmp_path):
     assert len(p["reused"]) == 240 and not p["reuse_rejected"]
     assert {i["label"] for i in p["reused"]} == {"reused from baseline-v1"}
     b, a = p["s2"]["A"]["before"]["writes"], p["s2"]["A"]["after"]["writes"]
-    assert b["duplicate_active_memories"] == a["deduplicated"] == 8039
+    # seed-time dedup is reported apart from write dedup (track A has no dataset writes)
+    assert b["duplicate_active_memories"] == a["seed_deduplicated"] == 8039
+    assert a["deduplicated"] == 0 and b["seed_deduplicated"] == 0
     assert a["duplicate_active_memories"] == 0
     w = p["tracks"]["B"]["writes_after"]
-    assert w["attempted"] == w["stored"] + w["skipped"] + w["quarantined"] + w["deleted"]
+    assert w["attempted"] == w["stored"] + w["deduplicated"] + w["skipped"] + w["quarantined"] + w["deleted"]
 
 
 def test_phase2_report_lists_skipped_next_to_quarantined_with_the_safety_note(runs, tmp_path):

@@ -5,6 +5,7 @@ import re
 import uuid
 
 from agent import llm
+from retcon.store import DEDUP_OP
 
 MAX_CANDIDATES = 3
 _BAD = re.compile(r"[^A-Za-z0-9_-]+")
@@ -87,7 +88,15 @@ def ingest(db, store, scenario, session_id: str, kind: str, text: str) -> dict:
             {"session_id": session_id, "key": key, "op": "put",
              "source.ingest_id": ingest_id})
         if h:
-            candidates.append({**base, "outcome": "stored", "history_id": str(h["_id"])})
+            near = h.get("duplicate_candidates")  # #26: stored, and marked as a near-duplicate
+            candidates.append({**base, "outcome": "stored", "history_id": str(h["_id"]),
+                               **({"duplicate_candidates": near} if near else {})})
+            continue
+        m = getattr(store, "dedup", False) and db["memory_history"].find_one(
+            {"session_id": session_id, "op": DEDUP_OP, "source.ingest_id": ingest_id})  # #26
+        if m:  # merged into an existing memory (possibly under another key): not a new memory
+            candidates.append({**base, "outcome": "deduplicated", "merged_into": m["key"],
+                               "history_id": str(m["_id"])})
             continue
         s = getattr(store, "write_filter", False) and db["skipped_writes"].find_one(
             {"session_id": session_id, "key": key, "source.ingest_id": ingest_id})  # #25

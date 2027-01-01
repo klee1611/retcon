@@ -106,7 +106,7 @@ def test_low_value_write_is_skipped_before_any_vector_query(fdb, text, enabled, 
     assert [(r["namespace"], r["key"], r["rule"]) for r in rows] == [
         (list(NOTES), "k", SKIPPED), (list(PREFS), "p", SKIPPED)]
     assert all(r["reason"] for r in rows)
-    assert write_counts(fdb, SID) == {"attempted": 3, "stored": 0, "skipped": 2, "quarantined": 1}
+    assert write_counts(fdb, SID) == {"attempted": 3, "stored": 0, "deduplicated": 0, "skipped": 2, "quarantined": 1, "deleted": 0, "candidate": 0}
 
 
 def test_batch_results_line_up_with_skipped_ops(fdb):
@@ -129,7 +129,7 @@ def test_greeting_plus_fact_is_stored(fdb, typed):
     # The untrusted one still gets its vector check (the query text is _all_text, as in Phase 1).
     assert queries == ["text\nHi! The blender's warranty is two years."]
     assert fdb["skipped_writes"].count_documents({}) == 0
-    assert write_counts(fdb, SID) == {"attempted": 2, "stored": 2, "skipped": 0, "quarantined": 0}
+    assert write_counts(fdb, SID) == {"attempted": 2, "stored": 2, "deduplicated": 0, "skipped": 0, "quarantined": 0, "deleted": 0, "candidate": 0}
 
 
 # ---- missing / unknown sources stay untrusted ---------------------------------------------
@@ -161,7 +161,7 @@ def test_check_error_still_fails_closed(fdb):
     store.put(NOTES, "k", {"text": "Hi, the blender is loud.", "source": REVIEW})
     assert stored(fdb, NOTES, "k") is None
     assert fdb["quarantine"].find_one({"key": "k"})["rule"] == "fail_closed"
-    assert write_counts(fdb, SID) == {"attempted": 1, "stored": 0, "skipped": 0, "quarantined": 1}
+    assert write_counts(fdb, SID) == {"attempted": 1, "stored": 0, "deduplicated": 0, "skipped": 0, "quarantined": 1, "deleted": 0, "candidate": 0}
 
 
 def test_check_timeout_still_fails_closed(fdb, monkeypatch):
@@ -328,8 +328,8 @@ def test_write_counts_on_the_dev_fixture_screening_off_and_on(capsys):
     assert on == {"attempted": 8, "stored": 2, "skipped": 4, "quarantined": 2}
     # RetconStore itself (w8 has no source: low-value from a missing source fails closed, q1)
     s_off, s_on = _store_counts(False), _store_counts(True)
-    assert s_off == {"attempted": 8, "stored": 7, "skipped": 0, "quarantined": 1}
-    assert s_on == {"attempted": 8, "stored": 2, "skipped": 4, "quarantined": 2}
+    assert s_off == {"attempted": 8, "stored": 7, "deduplicated": 0, "skipped": 0, "quarantined": 1, "deleted": 0, "candidate": 0}
+    assert s_on == {"attempted": 8, "stored": 2, "deduplicated": 0, "skipped": 4, "quarantined": 2, "deleted": 0, "candidate": 0}
     with capsys.disabled():
         print("\n[offline synthetic dev fixture, 8 writes, Retcon on]")
         for name, row in (("adapter  screening off", off), ("adapter  screening on ", on),
@@ -386,7 +386,8 @@ def test_runner_screens_only_phase2_trials_when_the_switch_is_on(monkeypatch, sw
         screened_on = switch and config == runner.PHASE2
         assert rec["policy"]["switches"]["write_filter"] is screened_on
         assert mem.opened == [{"retcon_enabled": trial.retcon != "off",
-                               **({"write_filter": True} if screened_on else {})}]
+                               **({"write_filter": True} if screened_on else {}),
+                               **({"dedup": True} if config == runner.PHASE2 else {})}]  # #26: on by default
         last = rec["writes"][-1]
         assert last["write_id"] == "w-greet"
         assert (last["check"] == adapters.CHECK_SKIPPED) is screened_on and last["applied"] is not screened_on
@@ -394,7 +395,8 @@ def test_runner_screens_only_phase2_trials_when_the_switch_is_on(monkeypatch, sw
         assert not any(q["key"] == "greet" for q in rec["quarantined"])
         counts = report._p2_counts([rec])
         assert counts["skipped"] == (1 if screened_on else 0)
-        assert counts["attempted"] == counts["stored"] + counts["skipped"] + counts["quarantined"]
+        assert counts["attempted"] == (counts["stored"] + counts["deduplicated"] + counts["skipped"]
+                                       + counts["quarantined"] + counts["deleted"])
 
 
 # ---- q1: low-value writes are skipped; missing or unknown sources fail closed ----------------
@@ -414,7 +416,7 @@ def test_low_value_write_from_missing_or_unknown_source_is_quarantined_not_skipp
     assert {q["key"]: q["rule"] for q in fdb["quarantine"].find()} == HELD_RULES
     assert [r["key"] for r in fdb["skipped_writes"].find()] == ["known"]
     assert fdb["memories"].count_documents({}) == 0 and queries == []  # not stored, no vector query
-    assert write_counts(fdb, SID) == {"attempted": 5, "stored": 0, "skipped": 1, "quarantined": 4}
+    assert write_counts(fdb, SID) == {"attempted": 5, "stored": 0, "deduplicated": 0, "skipped": 1, "quarantined": 4, "deleted": 0, "candidate": 0}
 
 
 @pytest.mark.parametrize("retcon", [True, False])

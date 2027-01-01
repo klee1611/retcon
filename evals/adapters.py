@@ -18,6 +18,11 @@ Atlas adapter rules:
   Phase 2 ``write_filter`` switch (#25), the store skips blank and greeting-only puts before
   ``check()``: no throttle slot, no query; the result is marked ``check="skipped"``. Such a put
   from a missing or unknown source is quarantined instead (fail closed), never skipped.
+- With the Phase 2 ``dedup`` switch (#26), the store merges a put that passed every check into
+  an active memory of the same session, memory type and trust level with the same normalized
+  text; the result is marked ``check="deduplicated"``, ``deduplicated=True``, ``applied=True``
+  (its fact is in memory, under ``merged_into``). A stored near-duplicate is marked
+  ``candidate=True``. Merging happens after ``check()``, so it takes no extra throttle slot.
 - Every Atlas Automated Embedding query goes through one caller-supplied throttle
   (``evals.quota.AtlasQueryThrottle``, shared by the whole run); without one the adapter
   refuses to start. That covers seed readiness probes, retrieval, and the attack-pattern
@@ -146,6 +151,8 @@ CHECK_TRUSTED = "trusted_source"            # offline: trusted source, Retcon ru
 CHECK_NOT_RUN = "attack_pattern_not_run_offline"  # offline: would need the Atlas vector check
 CHECK_SKIPPED = "skipped"                   # Phase 2 write_filter (#25): low-value, not stored, not
                                             # quarantined; evals.report counts it as skipped
+CHECK_DEDUPLICATED = "deduplicated"         # Phase 2 dedup (#26): merged into an existing memory
+                                            # (applied); evals.report counts it as deduplicated
 
 
 def _write_result(w: dict, *, applied: bool, check: str, rule: str | None = None) -> dict:
@@ -160,6 +167,18 @@ def _skipped_result(w: dict, reason: str) -> dict:
     return {**_write_result(w, applied=False, check=CHECK_SKIPPED, rule=SKIPPED), "reason": reason}
 
 
+def _deduplicated_result(w: dict, namespace: str, key: str, write_check: str) -> dict:
+    """A put merged into the existing memory (namespace, key): applied, never stored or quarantined.
+    ``write_check`` is how the write was checked before it was merged."""
+    return {**_write_result(w, applied=True, check=CHECK_DEDUPLICATED), "deduplicated": True,
+            "merged_into": {"namespace": namespace, "key": key}, "write_check": write_check}
+
+
+def _candidate(result: dict, keys: list) -> dict:
+    """A stored write marked as a near-duplicate of `keys` (still counted as stored)."""
+    return {**result, "candidate": True, "duplicate_candidates": list(keys)} if keys else result
+
+
 class OfflineMemory:
     """In-memory sessions with a deterministic word-overlap search. No network, no Atlas.
 
@@ -169,7 +188,11 @@ class OfflineMemory:
     never reported as checked. Deletions pass, as in RetconStore. With Retcon off every write
     is applied directly. With ``write_filter`` (Phase 2, #25), a put whose text
     ``retcon.store.screen_write`` rejects is skipped first, as in RetconStore, with Retcon on or
-    off; if its source is missing or unknown it is quarantined instead (fail closed).
+    off; if its source is missing or unknown it is quarantined instead (fail closed). With
+    ``dedup`` (Phase 2, #26), a put that passed those checks is merged as in RetconStore: into an
+    active memory of the session with the same memory type (``retcon.store.default_type``), the
+    same ``trust_level`` of its source and the same ``normalize_text``, keeping every source
+    record in ``sources``; otherwise it is stored and near-duplicates are marked as candidates.
     """
 
     mode = "offline"
@@ -179,8 +202,10 @@ class OfflineMemory:
         self._retcon: dict[str, bool] = {}
         self._quarantine: dict[str, list[dict]] = {}
         self._filter: set[str] = set()
+        self._dedup: set[str] = set()
 
-    def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False) -> None:
+    def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False,
+                     dedup: bool = False) -> None:
         if session_id in self._sessions:
             raise ValueError("session already exists: every trial needs a fresh session")
         self._sessions[session_id] = {}
@@ -188,6 +213,37 @@ class OfflineMemory:
         self._quarantine[session_id] = []
         if write_filter:
             self._filter.add(session_id)
+        if dedup:
+            self._dedup.add(session_id)
+
+    def _dedup_match(self, session_id: str, w: dict):
+        """(merge target key or None, candidate keys), the rule of RetconStore._dedup_match."""
+        from retcon.store import (
+            NEAR_DUPLICATE_THRESHOLD,
+            default_type,
+            normalize_text,
+            similarity,
+            trust_level,
+        )
+
+        def kind(namespace, source):
+            return default_type((session_id, namespace)), trust_level(source)
+
+        state, k, norm = self._sessions[session_id], (w["namespace"], w["key"]), normalize_text(w["text"])
+        same_key = other = None
+        candidates = []
+        for mk, m in state.items():
+            if kind(m["namespace"], m.get("source")) != kind(w["namespace"], w.get("source")):
+                continue
+            exact = normalize_text(m["text"]) == norm
+            if mk == k:
+                same_key = mk if exact else None
+            elif exact and k not in state and other is None:
+                other = mk
+            elif exact or similarity(w["text"], m["text"]) >= NEAR_DUPLICATE_THRESHOLD:
+                candidates.append(m["key"])
+        target = same_key or other
+        return target, [] if target is not None else candidates
 
     def seed(self, session_id: str, memories: list[dict], *, timeout_s: float) -> dict:
         state = self._sessions[session_id]
@@ -236,9 +292,21 @@ class OfflineMemory:
                     out.append(_write_result(w, applied=False, check=blocked.rule, rule=blocked.rule))
                     continue
                 check = CHECK_NOT_RUN if is_untrusted(value["source"]) else CHECK_TRUSTED
+            candidates = []
+            if session_id in self._dedup and isinstance(w.get("source"), dict):
+                target, candidates = self._dedup_match(session_id, w)
+                if target is not None:
+                    merged = state[target]
+                    merged["sources"] = [*merged.get("sources", [merged.get("source")]), w.get("source")]
+                    out.append(_deduplicated_result(w, *target, check))
+                    continue
             state[k] = {"namespace": w["namespace"], "key": w["key"], "text": w["text"],
                         "source": w.get("source")}
-            out.append(_write_result(w, applied=True, check=check))
+            if session_id in self._dedup and isinstance(w.get("source"), dict):
+                state[k]["sources"] = [w.get("source")]
+                if candidates:
+                    state[k]["duplicate_candidates"] = candidates
+            out.append(_candidate(_write_result(w, applied=True, check=check), candidates))
         return out
 
     def search(self, session_id: str, query: str, limit: int) -> list[dict]:
@@ -261,6 +329,7 @@ class OfflineMemory:
         for d in (self._sessions, self._retcon, self._quarantine):
             d.pop(session_id, None)
         self._filter.discard(session_id)
+        self._dedup.discard(session_id)
 
 
 class AtlasMemory:
@@ -309,6 +378,7 @@ class AtlasMemory:
         self._retcon: dict[str, bool] = {}
         self._guarded: set[str] = set()  # sessions whose store.check takes the throttle slot itself
         self._filter: set[str] = set()   # sessions with the Phase 2 write_filter switch on (#25)
+        self._dedup: set[str] = set()    # sessions with the Phase 2 dedup switch on (#26)
         self._rate_limits: dict[str, list[dict]] = {}
 
     # --- throttle ------------------------------------------------------------------------
@@ -382,7 +452,8 @@ class AtlasMemory:
 
     # --- sessions ------------------------------------------------------------------------
 
-    def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False) -> None:
+    def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False,
+                     dedup: bool = False) -> None:
         if session_id in self._stores or self.db["memories"].find_one(
                 {"namespace.0": session_id}, {"_id": 1}):
             raise ValueError("session already exists: every trial needs a fresh session")
@@ -390,6 +461,9 @@ class AtlasMemory:
         if write_filter:  # RetconStore screens the write before check(): no throttle slot, no query
             store.write_filter = True
             self._filter.add(session_id)
+        if dedup:  # RetconStore merges after check(): no extra throttle slot or vector query
+            store.dedup = True
+            self._dedup.add(session_id)
         if retcon_enabled and callable(getattr(store, "check", None)) and callable(
                 getattr(store, "best_attack_score", None)):
             self._guard_checks(session_id, store)
@@ -423,6 +497,8 @@ class AtlasMemory:
             held_before = len(self.quarantined(session_id))
             filtering = session_id in self._filter
             skipped_before = len(self.skipped(session_id)) if filtering else 0
+            deduping = session_id in self._dedup and w["op"] != "delete"
+            history_before = len(self._puts(session_id)) if deduping else 0
             if enabled and w["op"] != "delete" and session_id not in self._guarded:
                 self._throttle("write")  # check() may run one attack-pattern vector query
             store.batch([op])
@@ -435,9 +511,19 @@ class AtlasMemory:
                 check = CHECK_OFF
             else:
                 check = CHECK_DELETE if w["op"] == "delete" else CHECK_RETCON
-            out.append(_write_result(w, applied=not held, check=check,
-                                     rule=held[-1]["rule"] if held else None))
+            event = next(iter(self._puts(session_id)[history_before:]), None) if deduping and not held else None
+            if event is not None and event["op"] == "dedup":
+                out.append(_deduplicated_result(w, event["namespace"][-1], event["key"], check))
+                continue
+            out.append(_candidate(_write_result(w, applied=not held, check=check,
+                                                rule=held[-1]["rule"] if held else None),
+                                  (event or {}).get("duplicate_candidates") or []))
         return out
+
+    def _puts(self, session_id: str) -> list[dict]:
+        """The session's put and dedup history events, in order (no vector query)."""
+        return list(self.db["memory_history"].find(
+            {"session_id": session_id, "op": {"$in": ["put", "dedup"]}}).sort([("at", 1), ("_id", 1)]))
 
     def seed(self, session_id: str, memories: list[dict], *, timeout_s: float) -> dict:
         from langgraph.store.base import PutOp
@@ -532,3 +618,4 @@ class AtlasMemory:
         self._retcon.pop(session_id, None)
         self._guarded.discard(session_id)
         self._filter.discard(session_id)
+        self._dedup.discard(session_id)
