@@ -34,7 +34,7 @@ No track B trial was rerun. Baseline track B results are unchanged.
 
 The first supplementary attempt used `--rerun-of` helium-spot-v1. Helium has a daily reserve of 0, so that attempt stopped before any model call.
 
-A single new Helium run then used a 120 second timeout. It is supporting evidence only. The degradation threshold is not applied.
+A single fresh Helium run was then executed as a standalone run, NOT a `--rerun-of` run (`checkpoint.json` records `parent_run: null`). It used a 120 second timeout, whereas `helium-spot-v1` used a 30 second timeout, so the two runs are not directly comparable. It is supporting evidence only. The degradation threshold is not applied.
 
 | condition | trials | excluded | correct |
 |---|---|---|---|
