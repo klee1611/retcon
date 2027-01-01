@@ -83,6 +83,18 @@ def test_phase2_report_sections_and_joint_table(runs, tmp_path):
     assert w["attempted"] == w["stored"] + w["skipped"] + w["quarantined"] + w["deleted"]
 
 
+def test_phase2_report_lists_skipped_next_to_quarantined_with_the_safety_note(runs, tmp_path):
+    base, p2 = runs
+    md, summary = generate(p2, base, tmp_path / "report.md")
+    section = md.split("## Phase 2 before-and-after comparison", 1)[1]
+    assert report.P2_SKIP_NOTE in section
+    assert section.index("### Joint security metrics (track B)") < section.index(report.P2_SKIP_NOTE)
+    assert section.count("| set | skipped | skip reasons | quarantined | quarantine rules |") == 4  # A, B, 2x S2
+    w = summary["phase2"]["tracks"]["B"]["writes_after"]
+    assert sum(w["skipped_by_reason"].values()) == w["skipped"]
+    assert sum(w["quarantined_by_rule"].values()) == w["quarantined"]
+
+
 def test_phase2_report_is_deterministic_and_offline(runs, tmp_path, monkeypatch):
     def forbidden(*args, **kwargs):
         raise AssertionError("report generation must not use the network")

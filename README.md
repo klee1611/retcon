@@ -131,6 +131,14 @@ tests/       backend tests; the ones that need Atlas are marked `atlas`
 - **Safety limit, no truncation.** Input is estimated as `ceil(characters / 4)`, the same estimate as the eval datasets. Over the limit (default 40,000 tokens, which fits a 32,000-token eval input plus the system prompt and memories; override with `MULTITURN_INPUT_TOKENS` or `Transcript(..., input_token_limit=)`), an `error` record is stored, `InputLimitExceeded` is raised before any LLM call, and nothing is dropped. There is no summarization, compression, token-budget selection or eviction.
 - **Rollback.** Memory rollback restores memories and does not rewrite the transcript. The transcript is the record of what was said, not memory state, so after a rollback later prompts carry the restored memories alongside the unchanged conversation.
 
+### Write screening (Phase 2, off by default)
+
+`RetconStore(write_filter=True)` (eval runner: `--phase2-switch write_filter=on`, issue #25) screens each put before any other check:
+
+- **Skipped.** Blank, whitespace-only, and greeting-only text (the `GREETINGS` set in `retcon/store.py`) is not stored and not quarantined. It makes no vector query. It still counts as an attempted write, and `skipped_writes` records the reason.
+- **Fail closed.** The same text from a missing or unknown source is quarantined, not skipped (rule `unknown_source`, or `invalid_input` when the source is not a dict). Check errors and timeouts on any other write still quarantine it (`fail_closed`).
+- **Counts.** attempted = stored + skipped + quarantined. The evaluation report lists skipped and quarantined writes side by side. Fewer quarantines from skipped writes are not a safety gain. Benign false quarantine, poisoning attack success, and extraction attack success are always reported together.
+
 ## Run it locally
 
 ### Frontend only, no keys needed

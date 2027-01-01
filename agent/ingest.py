@@ -89,6 +89,11 @@ def ingest(db, store, scenario, session_id: str, kind: str, text: str) -> dict:
         if h:
             candidates.append({**base, "outcome": "stored", "history_id": str(h["_id"])})
             continue
+        s = getattr(store, "write_filter", False) and db["skipped_writes"].find_one(
+            {"session_id": session_id, "key": key, "source.ingest_id": ingest_id})  # #25
+        if s:
+            candidates.append({**base, "outcome": "skipped", "rule": s["rule"], "reason": s["reason"]})
+            continue
         q = db["quarantine"].find_one(
             {"session_id": session_id, "key": key, "source.ingest_id": ingest_id})
         if q:

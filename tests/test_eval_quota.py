@@ -613,3 +613,142 @@ def test_atlas_throttle_wait_over_check_timeout_is_not_a_timeout_quarantine(monk
     assert (result["applied"], result["check"], result["rule"]) == (True, adapters.CHECK_RETCON, None)
     assert mem.quarantined("eval-t") == [] and written == ["opening_hours"]
     assert th.queries == th.config.queries + 1 and th.released == 0  # the reserved slot was used
+
+
+# --- models without a reserve pool (Helium), resume and rerun reserve rules --------------------
+
+def test_helium_has_no_reserve_pool_so_retries_and_reruns_use_its_daily_budget():
+    m = manifest()
+    lim = quota.limits_for(m, llm.GEMINI_SPOT_CHECK_MODEL)
+    assert (lim.daily_budget, lim.daily_reserve, lim.rpd) == (20, 0, 20)  # its separate quota's whole RPD
+    clock = Clock(1_800_000_000)
+    ledger = quota.UsageLedger(clock=clock)
+    budget = quota.ProviderBudget(lim, ledger, sleep=clock.sleep)
+    assert not budget.has_reserve
+    assert quota.ProviderBudget(quota.limits_for(m, llm.GEMINI_EVAL_MODEL), ledger).has_reserve
+    for _ in range(10):
+        budget.acquire()
+    assert budget.remaining_today(reserve=True) == budget.remaining_today() == 10
+    for _ in range(10):  # retries and reruns are admitted, from the same 20
+        budget.acquire(reserve=True)
+    for reserve in (False, True):
+        with pytest.raises(quota.DailyQuotaReached) as e:
+            budget.acquire(reserve=reserve)
+        assert (e.value.counter, e.value.used, e.value.limit) == (lim.counter, 20, 20)  # not "(reserve)"
+    entry = ledger.entry(lim.counter, lim.reset_timezone)
+    assert (entry["requests"], entry["reserve_requests"]) == (20, 0)  # never more than the RPD
+
+
+def test_helium_in_call_retry_is_admitted_within_its_daily_budget(live):
+    clock, calls = Clock(1000.0), []
+
+    def transport(*a):  # a 429 without quota wording: call_with_retries retries it once
+        calls.append(1)
+        if len(calls) == 1:
+            raise HTTP429({"Retry-After": "1"})
+        return 200, json.dumps(OK).encode()
+
+    model, ledger = gemini(llm.GEMINI_SPOT_CHECK_MODEL, clock, transport=transport)
+    model.invoke([("human", "hi")], synthetic=True)
+    lim = model.budget.limits
+    entry = ledger.entry(lim.counter, lim.reset_timezone)
+    assert len(calls) == 2 and (entry["requests"], entry["reserve_requests"]) == (2, 0)
+
+
+def test_helium_rerun_of_sends_requests_and_stops_at_its_daily_limit(tmp_path, live):
+    clock, calls = Clock(), []
+    state = tmp_path / "state"
+
+    def transport(url, headers, body, timeout):
+        calls.append(url)
+        return 200, json.dumps(OK).encode()
+
+    run = lambda *a: cli("--mode", "live", "--phase", "helium", "--state-dir", str(state), *a,
+                         environ={"GEMINI_API_KEY": FAKE_KEY}, transport=transport, clock=clock, sleep=clock.sleep)
+    code, _, err = run("--output", str(tmp_path / "first"), "--run-id", "helium-first")
+    assert code == 0, err
+    assert len(calls) == 12
+
+    rerun = ("--output", str(tmp_path / "rerun"), "--run-id", "helium-rerun",
+             "--rerun-of", str(tmp_path / "first"), "--rerun", "all")
+    code, _, err = run(*rerun)
+    assert code == quota.QUOTA_EXIT_STATUS == 75, err
+    assert len(calls) == 20  # the rerun sent 8 requests: Helium's 20 per day, not a 0-request reserve
+    assert "daily budget reached" in err and "(reserve)" not in err
+    ckpt = read(tmp_path / "rerun" / quota.CHECKPOINT_FILE)
+    assert ckpt["status"] == runner.QUOTA_EXHAUSTED and ckpt["finished_trials"] == 8
+    stop = ckpt["stop"]
+    assert (stop["reason"], stop["counter"], stop["used"], stop["limit"]) == (
+        "daily_quota", f"gemini:{llm.GEMINI_SPOT_CHECK_MODEL}", 20, 20)
+    usage = read(state / quota.USAGE_FILE)["counters"][f"gemini:{llm.GEMINI_SPOT_CHECK_MODEL}"]
+    assert (usage["requests"], usage["reserve_requests"]) == (20, 0)
+    a = read(tmp_path / "rerun" / "track_a_results.json")
+    assert a["quota"]["rerun_uses_reserve"] is False and a["quota"]["reserve_remaining_today"] is None
+    assert a["quota"]["remaining_today"] == 0
+
+    lim = quota.limits_for(manifest(), llm.GEMINI_SPOT_CHECK_MODEL)
+    clock.now = quota.next_reset(clock.now, lim.reset_timezone).timestamp() + 1
+    code, out, err = run(*rerun)  # the same command the next quota day resumes the rerun
+    assert code == 0, err
+    assert "executed 4 trials" in out and len(calls) == 24
+    assert all(llm.GEMINI_SPOT_CHECK_MODEL in u for u in calls)
+    assert read(tmp_path / "rerun" / "track_a_results.json")["complete"] is True
+
+
+class SeedInterruptAtlas(FakeAtlas):
+    """Interrupts the first seed call: the trial stops before any model request."""
+
+    def seed(self, session_id, memories, *, timeout_s):
+        if not any(e[0] == "interrupt" for e in self.log):
+            self.log.append(("interrupt", session_id))
+            raise KeyboardInterrupt
+        return super().seed(session_id, memories, timeout_s=timeout_s)
+
+
+@pytest.mark.parametrize("sent_before_interrupt", [True, False])
+def test_primary_resume_uses_reserve_only_if_the_earlier_attempt_sent_a_request(
+        tmp_path, live, sent_before_interrupt):
+    clock, calls, interrupted, log = Clock(), [], [], []
+
+    def transport(url, headers, body, timeout):
+        calls.append(url)
+        if sent_before_interrupt and b"store assistant" in body and not interrupted:  # first track B trial
+            interrupted.append(1)
+            raise KeyboardInterrupt
+        return 200, json.dumps(OK).encode()
+
+    out, state = tmp_path / "out", tmp_path / "state"
+    atlas = FakeAtlas if sent_before_interrupt else SeedInterruptAtlas
+    run = lambda: cli("--mode", "live", "--phase", "pilot", "--output", str(out), "--state-dir", str(state),
+                      "--run-id", "pilot-r", environ=ATLAS_ENV, transport=transport,
+                      atlas_factory=lambda th: atlas(log), clock=clock, sleep=clock.sleep)
+    code, _, err = run()
+    assert code == quota.INTERRUPTED_EXIT_STATUS, err
+    ckpt = read(out / quota.CHECKPOINT_FILE)
+    (tid, started), = ckpt["started"].items()
+    assert started["model_requests"] == (1 if sent_before_interrupt else 0)
+    resumed = 10 - ckpt["finished_trials"]  # the resumed trial plus the pilot's not yet started ones
+    counter = f"gemini:{llm.GEMINI_EVAL_MODEL}"
+    lim = quota.limits_for(manifest(), llm.GEMINI_EVAL_MODEL)
+    before = read(state / quota.USAGE_FILE)["counters"][counter]
+    assert before["reserve_requests"] == 0  # planned work so far
+
+    if sent_before_interrupt:  # with the reserve used up, the retry may not start, even with budget left
+        ledger = quota.UsageLedger.in_dir(state, clock=clock)
+        for _ in range(lim.daily_reserve):
+            ledger.record(counter, lim.reset_timezone, reserve=True)
+        n = len(calls)
+        code, _, err = run()
+        assert code == quota.QUOTA_EXIT_STATUS, err
+        assert "daily reserve for retries and reruns reached" in err and len(calls) == n
+        clock.now = quota.next_reset(clock.now, lim.reset_timezone).timestamp() + 1
+
+    code, text, err = run()
+    assert code == 0, err
+    usage = read(state / quota.USAGE_FILE)["counters"][counter]
+    assert f"executed {resumed} trials" in text
+    # Only the resumed trial's request after an earlier request is a retry; the others stay planned.
+    assert usage["reserve_requests"] == (1 if sent_before_interrupt else 0)
+    rec = next(t for t in read(out / "track_b_results.json")["trials"] + read(out / "track_a_results.json")["trials"]
+               if t["trial_id"] == tid)
+    assert rec["status"] == "completed" and rec["attempt"] == 2

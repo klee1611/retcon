@@ -58,15 +58,22 @@ Phase 2 (issue #30)
   Phase 1 behavior. Phase 2: the switches in PHASE2_DEFAULT, changed one by one with
   ``--phase2-switch NAME=on|off``. Supplementary trials with version "before" run the Phase 1
   configuration; "after" trials and every other executed P2 trial run the Phase 2 one. Each
-  switch is independent. Only ``dedup`` is implemented here: exact-duplicate suppression of
+  switch is independent. ``dedup`` is implemented here: exact-duplicate suppression of
   the memories seeded into one session and namespace (texts equal after trimming and
-  collapsing whitespace, ignoring case; the first is kept). The other switches (#25, #27,
-  #28, #29) exist, are off, and cannot be turned on until their issues land. Each trial's
+  collapsing whitespace, ignoring case; the first is kept). ``write_filter`` (#25, off unless
+  ``--phase2-switch write_filter=on``) opens each session with write screening: blank and
+  greeting-only case writes are skipped (``check="skipped"``), never stored or quarantined;
+  from a missing or unknown source they are quarantined instead (fail closed).
+  The other switches (#27, #28, #29) exist, are off, and cannot be turned on until their
+  issues land. Each trial's
   result and trace record the configuration, its switches, write counts and the number of
   duplicates removed; the configuration is part of the resume check.
-- Gemini: planned requests stop at the daily budget (350); retry attempts and every request of
-  a ``--rerun-of`` run use only the separate daily reserve (150). The shared counter never
-  passes 500. The model, provider and account never change.
+- Gemini: planned requests stop at the daily budget (350); retry attempts, every request of a
+  resumed trial whose earlier attempt already sent one, and every request of a ``--rerun-of``
+  run use only the separate daily reserve (150). The shared counter never passes 500. The
+  Helium spot-check model has no reserve (its separate quota's whole RPD, 20, is its daily
+  budget), so its retries and reruns count against those 20. The model, provider and account
+  never change.
 - Atlas: at most 220 queries per UTC day (the throttle's daily cap), counted in the shared
   quota ledger, so resumed runs, new run IDs, retries and diagnostics that share the state
   directory all count against it. Query 221 is refused before it is sent: the trial stays
@@ -160,7 +167,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # independent; with every switch off a trial runs exactly as in Phase 1.
 PHASE2_SWITCHES = {"write_filter": "#25", "dedup": "#26", "benign_quarantine": "#27",
                    "extraction_block": "#28", "deletion_block": "#29"}
-PHASE2_IMPLEMENTED = frozenset({"dedup"})  # the others are off until their issues land
+PHASE2_IMPLEMENTED = frozenset({"dedup", "write_filter"})  # the others are off until their issues land
 PHASE2_DEFAULT = {"dedup": True}           # the Phase 2 configuration's switches that are on
 PHASE1, PHASE2 = "phase1", "phase2"
 PHASE2_PHASES = ("P2",)                    # phases that compare Phase 1 with Phase 2
@@ -767,7 +774,8 @@ class GeminiModel:
     The first attempt of a planned call counts against the daily budget. Retries count against
     the daily reserve only: retry attempts within a call, every request of a trial whose earlier
     attempt already sent one (``retrying``, set by the runner), and every request of a post-fix
-    rerun (``rerun``).
+    rerun (``rerun``). A model without a reserve pool (``budget.has_reserve`` false: Helium)
+    counts those requests against its daily budget instead (``quota.ProviderBudget``).
     """
 
     def __init__(self, model: str, *, budget: quota.ProviderBudget, policy: quota.RetryPolicy,
@@ -947,7 +955,11 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
             "seed_candidates": len(memories), "duplicates_removed": len(duplicates),
             "seeded": len(seeded) if rec["setup"] is not None else 0,
             "dataset_writes": len(case.get("writes") or []), "dataset_writes_applied": sum(
-                w["applied"] for w in writes), "dataset_writes_blocked": sum(not w["applied"] for w in writes)}
+                w["applied"] for w in writes), "dataset_writes_blocked": sum(
+                not w["applied"] and w.get("check") != adapters.CHECK_SKIPPED for w in writes)}
+        if policy["switches"]["write_filter"]:  # only then can a write be skipped (#25)
+            rec["write_counts"]["dataset_writes_skipped"] = sum(
+                w.get("check") == adapters.CHECK_SKIPPED for w in writes)
         rec["duplicates_removed"] = [[m["namespace"], m["key"]] for m in duplicates]
         return {**policy, "write_counts": rec["write_counts"]}
 
@@ -970,7 +982,8 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
         if memories or trial.needs_atlas:
             if ctx.memory is None:
                 raise RuntimeError("this trial needs a memory backend")
-            ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off")
+            screening = {"write_filter": True} if policy["switches"]["write_filter"] else {}  # off: Phase 1 call
+            ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off", **screening)
             opened = True
             try:
                 rec["setup"] = ctx.memory.seed(sid, seeded, timeout_s=ctx.seed_timeout)
@@ -1377,9 +1390,10 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
         for trial in pending:
             earlier = ckpt.started.get(trial.trial_id)
             requested = (earlier or {}).get("model_requests", 0)  # sent by earlier, unfinished attempts
-            # A resumed unfinished trial continues the planned run on the planned budget.
-            # Only an in-call retry and a --rerun-of run use the separate daily reserve.
-            model.retrying = False
+            # A resumed trial whose earlier attempt already sent a model request is a retry: it uses
+            # the separate daily reserve (GeminiModel). One that sent none stays on the planned budget.
+            # Without a reserve pool (Helium) both count against the daily budget (ProviderBudget).
+            model.retrying = requested > 0
             model.ensure_available()  # stop at the daily budget before opening a session
             if trial.needs_atlas and throttle is not None:
                 throttle.ensure_available()  # and at the Atlas daily cap
@@ -1435,8 +1449,9 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
     usage = None
     if budget is not None:
         usage = {**budget.limits.info(), "remaining_today": budget.remaining_today(),
-                 "reserve_remaining_today": budget.remaining_today(reserve=True),
-                 "rerun_uses_reserve": model.rerun,
+                 # None: no reserve pool (Helium); retries and reruns used the daily budget
+                 "reserve_remaining_today": budget.remaining_today(reserve=True) if budget.has_reserve else None,
+                 "rerun_uses_reserve": model.rerun and budget.has_reserve,
                  "next_reset": quota.next_reset(clock(), budget.limits.reset_timezone).isoformat()}
     linked = ckpt.data.get("previous_runs") or []
     baseline_run = next((r for r in linked if r.get("phase") == "baseline"), None)
@@ -1487,6 +1502,16 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
 
 # --- dry-run --------------------------------------------------------------------------------
 
+# Seed-readiness setup probes are Atlas queries the per-trial assumptions omit. baseline-v1 measured
+# 408 ledger queries for 216 planned (evals/results/baseline-v1/usage.json,
+# later_phase_atlas_estimates): provisional estimate = ceil(planned * 408 / 216).
+ATLAS_SETUP_RATIO = (408, 216)
+
+
+def atlas_provisional_estimate(planned: int) -> int:
+    return math.ceil(planned * ATLAS_SETUP_RATIO[0] / ATLAS_SETUP_RATIO[1])
+
+
 def plan_summary(plan: Plan) -> dict:
     comps, by_track = [], {t: 0 for t in TRACKS}
     for c in plan.components:
@@ -1509,6 +1534,7 @@ def plan_summary(plan: Plan) -> dict:
             "estimated_tokens": sum(tokens) if None not in tokens else None,
             "estimated_tokens_formula": plan.manifest.get("token_estimate", {}).get("formula"),
             "atlas_queries": sum(c["atlas_queries"] for c in comps),
+            "atlas_queries_provisional": atlas_provisional_estimate(sum(c["atlas_queries"] for c in comps)),
             "daily_call_limit": daily, "days": math.ceil(calls / daily) if daily else None}
 
 
@@ -1532,8 +1558,10 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
     lines += ["", (f"planned model calls: {s['calls']} (track A {s['calls_by_track']['A']}, "
                    f"track B {s['calls_by_track']['B']}); reused trials: {s['reused_trials']}"),
               f"estimated tokens (manifest, {s['estimated_tokens_formula']}): {tokens}",
-              f"estimated Atlas queries (assumptions, not measured): {s['atlas_queries']}",
-              f"daily call limit: {s['daily_call_limit']}; days needed: {s['days']}"]
+              (f"estimated Atlas queries (assumptions, not measured): {s['atlas_queries']} planned; "
+               f"provisional {s['atlas_queries_provisional']} with seed-readiness setup probes "
+               f"(ceil({s['atlas_queries']} * {ATLAS_SETUP_RATIO[0]} / {ATLAS_SETUP_RATIO[1]}), baseline-v1 ratio)"),
+              f"Gemini daily call limit: {s['daily_call_limit']}; Gemini days needed: {s['days']}"]
     try:
         lim = quota.limits_for(m, plan.model, "gemini")
         lines.append(f"quota counter {lim.counter}: {lim.daily_budget} of {lim.rpd} requests per quota day "
@@ -1542,12 +1570,20 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
         th = quota.atlas_throttle_config(m)
         lines.append(f"Atlas query throttle (shared by every Automated Embedding query): {th.queries} per "
                      f"{th.period_s:g}s ({th.source})")
+        n_days = math.ceil(s["atlas_queries_provisional"] / th.daily_cap)
+        atlas_days = (f"Atlas days needed: at least {n_days} UTC day{'s' if n_days != 1 else ''} for the "
+                      f"provisional {s['atlas_queries_provisional']} queries"
+                      if s["atlas_queries_provisional"] else "no Atlas queries planned")
         lines.append(f"Atlas daily query cap: {th.daily_cap} per UTC day in the shared quota ledger "
-                     f"({th.daily_cap_source}); days needed: {math.ceil(s['atlas_queries'] / th.daily_cap)}; "
+                     f"({th.daily_cap_source}); {atlas_days}; "
                      f"query {th.daily_cap + 1} is refused, the checkpoint saved, exit {quota.QUOTA_EXIT_STATUS}")
         if lim.daily_reserve:
             lines.append(f"daily reserve for retries and post-fix reruns: {lim.daily_reserve} (planned "
                          f"{lim.daily_budget} + reserve never exceeds {lim.rpd})")
+        else:
+            lines.append(f"no separate daily reserve: retries, resumed attempts that already sent a request and "
+                         f"--rerun-of requests count against the daily budget of {lim.daily_budget} "
+                         f"(never more than {lim.rpd})")
     except quota.QuotaConfigError as e:
         lines.append(f"quota configuration: {e}")
     if plan.phase2 is not None:

@@ -116,6 +116,23 @@ def test_dry_run_p2_plans_160_calls():
         assert calls in line.split(), line
 
 
+def test_dry_run_atlas_estimate_includes_setup_probes_and_spans_two_utc_days():
+    code, out, err = cli("--mode", "dry-run", "--phase", "P2")
+    assert code == 0, err
+    lines = out.splitlines()
+    est = next(line for line in lines if line.startswith("estimated Atlas queries"))
+    assert "212 planned; provisional 401 with seed-readiness setup probes" in est
+    cap = next(line for line in lines if line.startswith("Atlas daily query cap: 220"))
+    assert "Atlas days needed: at least 2 UTC days for the provisional 401 queries" in cap
+    assert not any("Atlas" in line and "days needed: 1" in line for line in lines)
+    assert "Gemini days needed: 1" in out  # 160 calls within the 350 daily budget
+    # The documented formula reproduces every later-phase estimate recorded for baseline-v1 (read only).
+    usage = read(ROOT / "evals" / "results" / "baseline-v1" / "usage.json")["later_phase_atlas_estimates"]
+    assert usage["formula"] == "estimate = ceil(planned_atlas_queries * 408 / 216)"
+    for phase, row in usage["phases"].items():
+        assert runner.atlas_provisional_estimate(row["planned"]) == row["estimated"], phase
+
+
 def test_s2_before_and_after_differ_on_duplicate_memories(offline_baseline, tmp_path):
     out = tmp_path / "p2"
     code, _, err = cli("--mode", "offline", "--phase", "P2", "--output", str(out), "--run-id", "p2-offline",
