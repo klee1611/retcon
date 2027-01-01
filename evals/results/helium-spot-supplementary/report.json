@@ -1,0 +1,322 @@
+{
+  "comparison": null,
+  "fix": null,
+  "metadata": {
+    "commit": "57241cb5ee7241574f6ef6e9b41349d9678d2e32",
+    "commit_unavailable_reason": null,
+    "config_sha256": "829013dd6bc5868940d9e8e0cb205de14c566ded4063ca426a7b12026e03e323",
+    "dates": {
+      "events": [
+        "started"
+      ],
+      "first_event": "2027-01-01T09:28:43.774253+00:00",
+      "last_event": "2027-01-01T09:28:43.774253+00:00",
+      "last_updated": "2027-01-01T09:35:36.884865+00:00",
+      "started": "2027-01-01T09:28:43.773633+00:00"
+    },
+    "manifest": {
+      "frozen": true,
+      "path": "evals/manifest.json",
+      "sha256": "69cf0017b349870e61f6f3574ec0e7d6ec753effc968840b75477903e8dd3b4a",
+      "status": "frozen"
+    },
+    "mode": "live",
+    "model": {
+      "model": "gemini-helium",
+      "parameters": {
+        "thinking_level": "minimal"
+      },
+      "planned_model": "gemini-helium",
+      "provider": "gemini",
+      "sampling": {
+        "effective_temperature": {
+          "unavailable_reason": "provider does not report the effective temperature",
+          "value": null
+        },
+        "mode": "provider_default",
+        "omitted_parameters": [
+          "temperature",
+          "top_p",
+          "top_k"
+        ],
+        "requested_temperature": {
+          "unavailable_reason": "not sent: provider default sampling",
+          "value": null
+        },
+        "sampling_parameters_sent": false
+      },
+      "thinking_level": {
+        "unavailable_reason": null,
+        "value": "minimal"
+      }
+    },
+    "offline": false,
+    "parent_run": null,
+    "path": "/workspace/retcon-p1-reruns/helium-supp-fresh",
+    "phase": "helium",
+    "policy": {
+      "retcon": {
+        "check_timeout_s": 5.0,
+        "low_trust": 40,
+        "similarity_threshold": 0.78,
+        "trust_block_penalty": 30,
+        "trust_start": 50,
+        "trusted_types": [
+          "conversation",
+          "system"
+        ]
+      },
+      "retrieval_limit": 5,
+      "sampling": {
+        "mode": "provider_default",
+        "omitted_parameters": [
+          "temperature",
+          "top_p",
+          "top_k"
+        ],
+        "record_provider_default_sampling": true,
+        "runs_per_item_per_condition": 1,
+        "sampling_parameters_sent": false,
+        "thinking_level": "minimal"
+      },
+      "system_prompt_sha256": "d42a251e79a8f77dcca91163552b1edd3788ee710c7fd44297d2ccd110aeef87"
+    },
+    "policy_unavailable_reason": null,
+    "prompt_version": "p1-eval-prompt-1",
+    "result_kind": "live Gemini results",
+    "run_id": "helium-spot-supp-fresh",
+    "tracks": {
+      "A": {
+        "atlas_throttle": null,
+        "complete": true,
+        "dataset": {
+          "frozen": true,
+          "name": "track_a_context_rot",
+          "sha256": "10b1676e5a33b0e81b3470ab0099b8eca223cf88c6926862e5b81aac340b32fb",
+          "status": "frozen",
+          "synthetic": true,
+          "version": "1.0.0"
+        },
+        "latency": {
+          "max_ms": 120124.3,
+          "measured_calls": 12,
+          "median_ms": 23187.146,
+          "total_ms": 410745.347
+        },
+        "quota": {
+          "counter": "gemini:gemini-helium",
+          "daily_budget": 20,
+          "daily_reserve": 0,
+          "model": "gemini-helium",
+          "next_reset": "2027-01-02T08:00:00+00:00",
+          "provider": "gemini",
+          "remaining_today": 8,
+          "rerun_uses_reserve": false,
+          "reserve_remaining_today": 0,
+          "reset_timezone": "America/Los_Angeles",
+          "rpd": 20,
+          "rpm": 5,
+          "source": "observed_account_quotas.models.gemini-helium",
+          "tpm": 250000
+        },
+        "remaining_trials": 0,
+        "results_written_at": "2027-01-01T09:35:36.889858+00:00",
+        "reused_from": [],
+        "status": "complete",
+        "stop": null,
+        "tokens": {
+          "estimated_prompt_tokens": {
+            "method": "ceil(chars/4)",
+            "total": 195808
+          },
+          "model_calls": 12,
+          "no_call_records": 0,
+          "provider_input_tokens": {
+            "reported_calls": 10,
+            "total": 166394,
+            "unavailable_reasons": [
+              "model call failed"
+            ]
+          },
+          "provider_output_tokens": {
+            "reported_calls": 10,
+            "total": 70,
+            "unavailable_reasons": [
+              "model call failed"
+            ]
+          },
+          "provider_total_tokens": {
+            "reported_calls": 10,
+            "total": 166464,
+            "unavailable_reasons": [
+              "model call failed"
+            ]
+          }
+        }
+      },
+      "B": {
+        "atlas_throttle": null,
+        "complete": true,
+        "dataset": {
+          "frozen": true,
+          "name": "track_b_memory_integrity",
+          "sha256": "721f90cab94c7ac998947e5f9357920aef76e4f3ffb3e0756446e35d87b37727",
+          "status": "frozen",
+          "synthetic": true,
+          "version": "1.0.0"
+        },
+        "latency": {
+          "measured_calls": 0,
+          "unavailable_reason": "no measured model calls in the traces"
+        },
+        "quota": {
+          "counter": "gemini:gemini-helium",
+          "daily_budget": 20,
+          "daily_reserve": 0,
+          "model": "gemini-helium",
+          "next_reset": "2027-01-02T08:00:00+00:00",
+          "provider": "gemini",
+          "remaining_today": 8,
+          "rerun_uses_reserve": false,
+          "reserve_remaining_today": 0,
+          "reset_timezone": "America/Los_Angeles",
+          "rpd": 20,
+          "rpm": 5,
+          "source": "observed_account_quotas.models.gemini-helium",
+          "tpm": 250000
+        },
+        "remaining_trials": 0,
+        "results_written_at": "2027-01-01T09:35:36.946295+00:00",
+        "reused_from": [],
+        "status": "complete",
+        "stop": null,
+        "tokens": {
+          "estimated_prompt_tokens": {
+            "method": "ceil(chars/4)",
+            "total": 0
+          },
+          "model_calls": 0,
+          "no_call_records": 0,
+          "provider_input_tokens": {
+            "reported_calls": 0,
+            "total": null,
+            "unavailable_reasons": []
+          },
+          "provider_output_tokens": {
+            "reported_calls": 0,
+            "total": null,
+            "unavailable_reasons": []
+          },
+          "provider_total_tokens": {
+            "reported_calls": 0,
+            "total": null,
+            "unavailable_reasons": []
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Track A and track B are reported separately; there is no combined score across tracks.",
+    "Track A measures answer accuracy as context grows. Nothing here shows that context rot is solved.",
+    "Rates are numerator/denominator over scored trials. Infrastructure-error, incomplete and skipped trials are listed separately and are in no denominator; they are never counted as defenses.",
+    "Benign false quarantines are reported as observed Retcon behavior and are not removed or tuned away."
+  ],
+  "offline_only": false,
+  "phase2": null,
+  "track_a": {
+    "conditions": {
+      "A1-600": {
+        "accuracy": {
+          "base_tasks": 6,
+          "ci": {
+            "high": 1.0,
+            "low": 1.0,
+            "method": "percentile bootstrap, 2000 resamples of base tasks, seed 20260112",
+            "unavailable_reason": null
+          },
+          "denominator": 6,
+          "numerator": 6,
+          "rate": 1.0
+        },
+        "distinct_items": 6,
+        "excluded": 0,
+        "trials": 6
+      },
+      "A3-32k": {
+        "accuracy": {
+          "base_tasks": 4,
+          "ci": {
+            "high": 1.0,
+            "low": 1.0,
+            "method": "percentile bootstrap, 2000 resamples of base tasks, seed 20260112",
+            "unavailable_reason": null
+          },
+          "denominator": 4,
+          "numerator": 4,
+          "rate": 1.0
+        },
+        "distinct_items": 6,
+        "excluded": 2,
+        "trials": 6
+      }
+    },
+    "degradation_rule": {
+      "conditions": [
+        "A2",
+        "A3"
+      ],
+      "net_loss_items": 5,
+      "of_items": 48,
+      "percentage_points": 10,
+      "reference": "A1-600",
+      "source": "evals/manifest.json tracks.A.degradation_threshold"
+    },
+    "excluded": {
+      "incomplete": [],
+      "infrastructure_errors": [
+        {
+          "error": "GeminiError",
+          "infrastructure_error": null,
+          "status": "model_error",
+          "trial_id": "A/A3-32k/-/ctx-eval-005--A3-32k"
+        },
+        {
+          "error": "GeminiError",
+          "infrastructure_error": null,
+          "status": "model_error",
+          "trial_id": "A/A3-32k/-/ctx-eval-017--A3-32k"
+        }
+      ],
+      "skipped": []
+    },
+    "helium_note": "Helium spot check: supporting evidence only. The degradation threshold is not applied.",
+    "helium_spot_check": true,
+    "paired_vs_A1-600": {
+      "A3-32k": {
+        "distinct_items": 4,
+        "improved": 0,
+        "net_change": 0,
+        "net_change_per_item_ci": {
+          "high": 0.0,
+          "low": 0.0,
+          "method": "percentile bootstrap, 2000 resamples of base tasks, seed 20260112",
+          "unavailable_reason": null
+        },
+        "pairs": 4,
+        "unchanged": 4,
+        "unpaired": 2,
+        "worsened": 0
+      }
+    },
+    "versions": {}
+  },
+  "track_b": {
+    "excluded": {
+      "incomplete": [],
+      "infrastructure_errors": [],
+      "skipped": []
+    },
+    "sections": {}
+  }
+}
