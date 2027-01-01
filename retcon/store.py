@@ -149,6 +149,45 @@ def _all_text(value: dict) -> str:
     return "\n".join(_strings({k: v for k, v in value.items() if k not in _META_FIELDS}))
 
 
+# ---- write screening (issue #25; RetconStore(write_filter=True)) ----------
+# Greeting-only content is one or more of these greetings, each optionally followed by one
+# of GREETING_ADDRESSEES, and nothing else, compared case-insensitively after punctuation,
+# symbols and emoji are dropped ("Hi!", "hello there 👋", "Good morning, everyone").
+GREETINGS = ("hi", "hello", "hey", "hiya", "howdy", "greetings",
+             "good morning", "good afternoon", "good evening", "good day")
+GREETING_ADDRESSEES = ("there", "all", "everyone")
+_GREETING_ONLY_RE = re.compile(
+    rf"(?:(?:{'|'.join(GREETINGS)})(?: (?:{'|'.join(GREETING_ADDRESSEES)}))? ?)+")
+SKIPPED = "skipped"  # the rule of a skipped write; never a quarantine
+
+
+def screen_write(value: dict) -> Decision | None:
+    """A skip Decision for blank, whitespace-only or greeting-only content; None otherwise.
+
+    No I/O, so it runs before any vector query. Malformed values (text not a string) and
+    values with other content besides `text` are left to the existing checks."""
+    text = value.get("text")
+    if not isinstance(text, str):
+        return None
+    rest = {k: v for k, v in _content(value).items() if k not in _META_FIELDS and k != "text"}
+    if any(s.strip() for s in _strings(rest)):
+        return None
+    if not text.strip():
+        return Decision(False, SKIPPED, "blank or whitespace-only content")
+    words = " ".join(re.sub(r"[\W_]+", " ", text.casefold()).split())  # keeps letters of every script
+    if words and _GREETING_ONLY_RE.fullmatch(words):
+        return Decision(False, SKIPPED, "greeting-only content")
+    return None
+
+
+def write_counts(db, session_id: str) -> dict:
+    """A session's put writes: attempted = stored + skipped + quarantined (deletes not counted)."""
+    counts = {"stored": db["memory_history"].count_documents({"session_id": session_id, "op": "put"}),
+              "skipped": db["skipped_writes"].count_documents({"session_id": session_id}),
+              "quarantined": db["quarantine"].count_documents({"session_id": session_id})}
+    return {"attempted": sum(counts.values()), **counts}
+
+
 def is_untrusted(source: dict) -> bool:
     return source.get("type") not in TRUSTED_TYPES
 
@@ -171,21 +210,24 @@ def source_policy(namespace, value: dict, *, untrusted: bool | None = None) -> D
 
 class RetconStore(MongoDBStore):
     def __init__(self, collection, *, db, enabled=True, session_id=None, typed_memory=False,
-                 **kwargs):
+                 write_filter=False, **kwargs):
         super().__init__(collection, **kwargs)
         self.db = db
         self.enabled = enabled
         self.session_id = session_id
         # Phase 2 switch (#24), independent of `enabled`. Off: Phase 1 writes and reads.
         self.typed_memory = typed_memory
+        # Phase 2 switch (#25), independent of the others. Off: every put is handled as in Phase 1.
+        self.write_filter = write_filter
 
     def for_session(self, session_id: str, *, enabled: bool,
-                    typed_memory: bool | None = None) -> "RetconStore":
+                    typed_memory: bool | None = None,
+                    write_filter: bool | None = None) -> "RetconStore":
         """A cheap view of this store bound to one session.
 
         MongoDBStore.__init__ makes several round trips (index checks), so a
         process builds one base store and hands out shallow copies per request.
-        `typed_memory=None` keeps this store's setting.
+        `typed_memory=None` and `write_filter=None` keep this store's setting.
         """
         if self.session_id is not None:
             raise PermissionError("store is already bound to a session")
@@ -196,6 +238,8 @@ class RetconStore(MongoDBStore):
         view.enabled = enabled
         if typed_memory is not None:
             view.typed_memory = bool(typed_memory)
+        if write_filter is not None:
+            view.write_filter = bool(write_filter)
         return view
 
     # ---- session scoping ---------------------------------------------
@@ -384,6 +428,12 @@ class RetconStore(MongoDBStore):
             value.setdefault("status", "active")
             op = op._replace(value=value)
             typed = False
+            if getattr(self, "write_filter", False) and op.namespace and not bad_source:
+                d = screen_write(value)  # before typing and check(): no vector query, no trust change
+                if d is not None:
+                    self._skip(op, source, d)
+                    keep_flags.append(False)
+                    continue
             if getattr(self, "typed_memory", False) and op.namespace and not bad_source:
                 try:  # runs with Retcon on or off: an invalid record is held, not stored
                     d = self._type_record(op.namespace, op.key, value)
@@ -429,6 +479,13 @@ class RetconStore(MongoDBStore):
             "value": value, "source": source, "reason": d.reason,
             "rule": d.rule, "created_at": _now(), "status": "held",
             "typed_write": bool(typed_write)})  # a release keeps the provenance
+
+    def _skip(self, op, source, d: Decision) -> None:
+        """A screened-out write: not stored, not quarantined, recorded with its reason."""
+        self.db["skipped_writes"].insert_one({
+            "session_id": self._sid(op.namespace),
+            "namespace": list(op.namespace), "key": op.key, "source": source,
+            "rule": d.rule, "reason": d.reason, "created_at": _now()})
 
     def _filter_result(self, op, result, cache=None):
         """Apply the read rules to GetOp/SearchOp results that came through batch()."""

@@ -13,16 +13,18 @@ from pymongo_search_utils.index import create_vector_search_index
 ATTACK_INDEX = "attack_patterns_index"
 EMBED_MODEL = "voyage-4"
 COLLECTIONS = ["memories", "quarantine", "memory_history", "sources",
-               "attack_patterns", "actions", "sessions", "usage", "transcripts"]
+               "attack_patterns", "actions", "sessions", "usage", "transcripts",
+               "skipped_writes"]
 SESSION_TTL_SECONDS = 24 * 60 * 60
 # Per-session data expires a day after it was created (attack_patterns is permanent).
 TTL_FIELDS = {"memories": "created_at", "quarantine": "created_at", "memory_history": "at",
               "sources": "created_at", "actions": "created_at", "sessions": "created_at",
-              "usage": "created_at", "transcripts": "created_at"}
+              "usage": "created_at", "transcripts": "created_at", "skipped_writes": "created_at"}
 SESSION_INDEXES = {"quarantine": [("session_id", 1), ("created_at", 1)],
                    "memory_history": [("session_id", 1), ("at", 1), ("_id", 1)],
                    "sources": [("session_id", 1)],
                    "actions": [("session_id", 1), ("created_at", 1)],
+                   "skipped_writes": [("session_id", 1), ("created_at", 1)],
                    "memories": [("namespace.0", 1)]}
 UNIQUE_INDEXES = {"transcripts": [("session_id", 1), ("seq", 1)]}
 MEMORIES_INDEX = "vector_index"
@@ -116,15 +118,17 @@ def _base(db: Database):
 
 
 def make_store(db: Database, *, session_id: str, enabled: bool = True,
-               typed_memory: bool = False):
+               typed_memory: bool = False, write_filter: bool = False):
     """A RetconStore view bound to one session.
 
     The base store is built once per (client, database) and reused, because
     building it costs several round trips; each call returns a cheap view that
     can only read and write `session_id`'s namespaces. `typed_memory` is the
-    Phase 2 typed-record switch (#24), off by default.
+    Phase 2 typed-record switch (#24) and `write_filter` the write-screening
+    switch (#25), both off by default.
     """
-    return _base(db).for_session(session_id, enabled=enabled, typed_memory=typed_memory)
+    return _base(db).for_session(session_id, enabled=enabled, typed_memory=typed_memory,
+                                 write_filter=write_filter)
 
 
 def make_admin_store(db: Database, *, enabled: bool = True):

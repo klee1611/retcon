@@ -16,7 +16,8 @@ class SessionStartError(Exception):
     """A session could not be created (duplicate id or seeding failed); nothing is left behind."""
 
 
-_SESSION_DATA = ("memories", "memory_history", "quarantine", "sources", "actions", "transcripts")
+_SESSION_DATA = ("memories", "memory_history", "quarantine", "sources", "actions", "transcripts",
+                 "skipped_writes")
 
 
 def _cleanup(db, session_id: str) -> None:
