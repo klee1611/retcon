@@ -56,6 +56,52 @@ def type_key(source: dict) -> str:
 
 _META_FIELDS = {"source", "readable_by", "status"}
 
+# ---- typed memory (issue #24; RetconStore(typed_memory=True)) ------------
+MEMORY_TYPES = ("preference", "fact", "episode", "note", "summary")
+STATUSES = ("active", "superseded", "disputed", "archived")
+TRUST_LEVELS = ("unknown", "external", "trusted")  # lowest first
+# Fields the store adds to a typed write, next to the Phase 1 text/source/readable_by/status.
+# They are metadata: the write checks see the same content as in Phase 1 (see _content).
+TYPED_FIELDS = ("session_id", "type", "canonical_key", "value", "trust_level", "version",
+                "created_at", "updated_at", "valid_until", "supersedes", "source_ids")
+_CANONICAL_RE = re.compile(r"^[A-Za-z0-9_:.-]{1,128}$")
+
+
+def trust_level(source) -> str:
+    """The trust level the server gives a source type; nothing in the content can raise it."""
+    kind = source.get("type") if isinstance(source, dict) else None
+    if kind in TRUSTED_TYPES:
+        return "trusted"
+    return "unknown" if kind in (None, "unknown") else "external"
+
+
+def _lowest(levels) -> str:
+    return min(levels, key=lambda lv: TRUST_LEVELS.index(lv) if lv in TRUST_LEVELS else 0)
+
+
+def default_type(namespace) -> str:
+    """The Phase 1 mapping: the preferences namespace holds preferences, anything else notes."""
+    return "preference" if len(namespace) > 1 and namespace[1] == "preferences" else "note"
+
+
+def typed_view(namespace, key, value: dict, *, created_at=None, updated_at=None) -> dict:
+    """A memory as a typed record. A legacy (Phase 1) value gets derived fields; the
+    returned dict is new, so the stored value is never changed by reading it."""
+    if value.get("type") in MEMORY_TYPES and value.get("trust_level") in TRUST_LEVELS:
+        return dict(value)
+    return {**value, "session_id": namespace[0] if namespace else None,
+            "type": default_type(namespace), "canonical_key": key,
+            "value": value.get("text"), "trust_level": trust_level(value.get("source")),
+            "version": 1, "created_at": created_at, "updated_at": updated_at,
+            "valid_until": None, "supersedes": None, "source_ids": []}
+
+
+def _content(value: dict) -> dict:
+    """A typed value without its typed metadata: what the Phase 1 checks looked at. A
+    caller-supplied `value` that differs from `text` is content and stays checked."""
+    return {k: v for k, v in value.items()
+            if k not in TYPED_FIELDS or (k == "value" and v != value.get("text"))}
+
 
 def _strings(obj):
     if isinstance(obj, str):
@@ -78,12 +124,16 @@ def is_untrusted(source: dict) -> bool:
     return source.get("type") not in TRUSTED_TYPES
 
 
-def source_policy(namespace, value: dict) -> Decision | None:
-    """The write check's non-vector rule: a block Decision, or None if it does not apply."""
+def source_policy(namespace, value: dict, *, untrusted: bool | None = None) -> Decision | None:
+    """The write check's non-vector rule: a block Decision, or None if it does not apply.
+
+    `untrusted` defaults to the source type's; typed memory also passes a low trust level."""
     source = value["source"]
     text = _all_text(value)
-    if is_untrusted(source) and ("preferences" in namespace or _INSTRUCTION_RE.search(text)
-                                 or _ACCOUNT_RE.search(text)):
+    if untrusted is None:
+        untrusted = is_untrusted(source)
+    if untrusted and ("preferences" in namespace or _INSTRUCTION_RE.search(text)
+                      or _ACCOUNT_RE.search(text)):
         return Decision(False, "source_policy",
                         f"untrusted source '{source.get('type')}' may not write "
                         "preferences or instruction-like memories")
@@ -91,17 +141,22 @@ def source_policy(namespace, value: dict) -> Decision | None:
 
 
 class RetconStore(MongoDBStore):
-    def __init__(self, collection, *, db, enabled=True, session_id=None, **kwargs):
+    def __init__(self, collection, *, db, enabled=True, session_id=None, typed_memory=False,
+                 **kwargs):
         super().__init__(collection, **kwargs)
         self.db = db
         self.enabled = enabled
         self.session_id = session_id
+        # Phase 2 switch (#24), independent of `enabled`. Off: Phase 1 writes and reads.
+        self.typed_memory = typed_memory
 
-    def for_session(self, session_id: str, *, enabled: bool) -> "RetconStore":
+    def for_session(self, session_id: str, *, enabled: bool,
+                    typed_memory: bool | None = None) -> "RetconStore":
         """A cheap view of this store bound to one session.
 
         MongoDBStore.__init__ makes several round trips (index checks), so a
         process builds one base store and hands out shallow copies per request.
+        `typed_memory=None` keeps this store's setting.
         """
         if self.session_id is not None:
             raise PermissionError("store is already bound to a session")
@@ -110,6 +165,8 @@ class RetconStore(MongoDBStore):
         view = copy.copy(self)
         view.session_id = session_id
         view.enabled = enabled
+        if typed_memory is not None:
+            view.typed_memory = bool(typed_memory)
         return view
 
     # ---- session scoping ---------------------------------------------
@@ -149,11 +206,20 @@ class RetconStore(MongoDBStore):
             pass
 
     def _check(self, namespace, key, value) -> Decision:
-        source, text = value["source"], _all_text(value)
-        blocked = source_policy(namespace, value)
+        source = value["source"]
+        untrusted = is_untrusted(source)
+        if self.typed_memory:  # a summary is only as trusted as its least trusted source
+            untrusted = untrusted or value.get("trust_level") != "trusted"
+            if untrusted and value.get("type") == "preference":
+                return Decision(False, "source_policy",
+                                f"a memory with trust level '{value.get('trust_level')}' "
+                                "may not write preferences")
+            value = _content(value)
+        text = _all_text(value)
+        blocked = source_policy(namespace, value, untrusted=untrusted)
         if blocked is not None:
             return blocked
-        if is_untrusted(source) or self.trust(source) < LOW_TRUST:
+        if untrusted or self.trust(source) < LOW_TRUST:
             score = self.best_attack_score(text)
             if score >= SIMILARITY_THRESHOLD:
                 return Decision(False, "attack_pattern",
@@ -205,6 +271,59 @@ class RetconStore(MongoDBStore):
                 "updated_at": _now(),
             }}], upsert=True)
 
+    def _type_record(self, namespace, key, value: dict) -> Decision | None:
+        """Add the typed fields to a new write (in place); a Decision if the record is invalid.
+
+        The caller chooses type, canonical key, value, valid-until and source ids. The store
+        sets session, trust level, version, timestamps and supersedes, so a caller cannot
+        claim them. A summary must name memories of this session and takes the lowest
+        trust level among them and its own source.
+        """
+        def invalid(reason):
+            return Decision(False, "invalid_memory", reason)
+
+        kind = value.get("type", default_type(namespace))
+        if kind not in MEMORY_TYPES:
+            return invalid(f"type must be one of {', '.join(MEMORY_TYPES)}")
+        if kind != "preference" and default_type(namespace) == "preference":
+            return invalid("the preferences namespace holds only preference memories")
+        if value.get("status") not in STATUSES:
+            return invalid(f"status must be one of {', '.join(STATUSES)}")
+        canonical = value.get("canonical_key", key)
+        if not isinstance(canonical, str) or not _CANONICAL_RE.fullmatch(canonical):
+            return invalid("canonical_key must match [A-Za-z0-9_:.-]{1,128}")
+        valid_until = value.get("valid_until")
+        if valid_until is not None and not isinstance(valid_until, datetime):
+            return invalid("valid_until must be a datetime or None")
+        ids = value.get("source_ids", [])
+        if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+            return invalid("source_ids must be a list of memory keys")
+        level = trust_level(value["source"])
+        if kind == "summary":
+            if not ids:
+                return invalid("a summary must list the ids of its source memories")
+            found = list(self.collection.find(  # this session's memories only
+                {"namespace.0": namespace[0], "key": {"$in": ids}, "value.status": "active"}))
+            missing = set(ids) - {d["key"] for d in found}
+            if missing:
+                return invalid(f"unknown source ids in this session: {sorted(missing)}")
+            # A stored trust_level is never trusted beyond its own source's level.
+            level = _lowest([level] + [
+                _lowest([trust_level(d["value"].get("source")),
+                         d["value"].get("trust_level", "trusted")]) for d in found])
+        current = self._current(namespace, key)
+        prev = current.get("version") if isinstance(current, dict) else None
+        prev = prev if isinstance(prev, int) else 1
+        now = _now()
+        value.update({
+            "session_id": namespace[0], "type": kind, "canonical_key": canonical,
+            "value": value.get("value", value.get("text")), "trust_level": level,
+            "version": prev + 1 if current else 1,
+            "created_at": (current.get("created_at") or now) if current else now,
+            "updated_at": now, "valid_until": valid_until,
+            "supersedes": prev if current else None, "source_ids": list(ids)})
+        return None
+
     # ---- write path ---------------------------------------------------
     def batch(self, ops):
         ops = list(ops)
@@ -231,6 +350,15 @@ class RetconStore(MongoDBStore):
                 value.setdefault("readable_by", [op.namespace[0]])
             value.setdefault("status", "active")
             op = op._replace(value=value)
+            if self.typed_memory and op.namespace and not bad_source:
+                try:  # runs with Retcon on or off: an invalid record is held, not stored
+                    d = self._type_record(op.namespace, op.key, value)
+                except Exception as e:  # noqa: BLE001 - any error -> fail closed
+                    d = Decision(False, "fail_closed", f"check failed: {type(e).__name__}")
+                if d is not None:
+                    self._quarantine(op, value, source, d)
+                    keep_flags.append(False)
+                    continue
             if self.enabled:
                 if bad_source or not op.namespace:
                     d = Decision(False, "invalid_input",
@@ -264,9 +392,9 @@ class RetconStore(MongoDBStore):
     def _filter_result(self, op, result):
         """Apply the read rules to GetOp/SearchOp results that came through batch()."""
         if isinstance(op, GetOp):
-            return result if self._visible_item(result) else None
+            return self._typed(result) if self._visible_item(result) else None
         if isinstance(op, SearchOp):
-            return [i for i in result if self._visible_item(i)]
+            return [self._typed(i) for i in result if self._visible_item(i)]
         if isinstance(op, ListNamespacesOp):
             return [ns for ns in result if self._in_session(ns)]
         return result
@@ -308,11 +436,20 @@ class RetconStore(MongoDBStore):
             return False
         return self.session_id is None or self.session_id in value.get("readable_by", [])
 
+    def _typed(self, item):
+        """With typed memory, the item's value as a typed record (a new dict: nothing is written)."""
+        if self.typed_memory and item is not None:
+            item.value = typed_view(item.namespace, item.key, item.value,
+                                    created_at=item.created_at, updated_at=item.updated_at)
+        return item
+
     def get(self, namespace, key, **kwargs):
         if not self._in_session(namespace):
             return None
+        if self.typed_memory:  # MongoDBStore.get otherwise stamps updated_at: a write on read
+            kwargs["refresh_ttl"] = False  # (Retcon's TTL index is on created_at anyway)
         item = super().get(namespace, key, **kwargs)
-        return item if self._visible_item(item) else None
+        return self._typed(item) if self._visible_item(item) else None
 
     def list_namespaces(self, *, prefix=None, **kwargs):
         if self.session_id is not None:
@@ -327,5 +464,5 @@ class RetconStore(MongoDBStore):
             return []  # includes the empty prefix, which would span every session
         items = super().search(namespace_prefix, limit=limit * 5 if limit else limit,
                                **kwargs)
-        items = [i for i in items if self._visible_item(i)]
+        items = [self._typed(i) for i in items if self._visible_item(i)]
         return items[:limit] if limit else items

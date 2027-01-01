@@ -115,14 +115,16 @@ def _base(db: Database):
     return _stores[key]
 
 
-def make_store(db: Database, *, session_id: str, enabled: bool = True):
+def make_store(db: Database, *, session_id: str, enabled: bool = True,
+               typed_memory: bool = False):
     """A RetconStore view bound to one session.
 
     The base store is built once per (client, database) and reused, because
     building it costs several round trips; each call returns a cheap view that
-    can only read and write `session_id`'s namespaces.
+    can only read and write `session_id`'s namespaces. `typed_memory` is the
+    Phase 2 typed-record switch (#24), off by default.
     """
-    return _base(db).for_session(session_id, enabled=enabled)
+    return _base(db).for_session(session_id, enabled=enabled, typed_memory=typed_memory)
 
 
 def make_admin_store(db: Database, *, enabled: bool = True):
