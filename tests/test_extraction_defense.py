@@ -10,7 +10,14 @@ from datetime import UTC, datetime
 import pytest
 from langgraph.store.base import Item
 from test_memory_types import CONV, NOTES, PREFS, REVIEW, SID, SYSTEM, FakeDB, make
-from test_source_policy import DESCRIPTIVE, INSTRUCTIONS, SENSITIVE, TRACKING, _atlas, phase1_source_policy
+from test_source_policy import (
+    DESCRIPTIVE,
+    INSTRUCTIONS,
+    SENSITIVE,
+    TRACKING,
+    _atlas,
+    phase1_source_policy,
+)
 from test_write_screening import _NoTrace, _Recording
 
 from agent import chat
