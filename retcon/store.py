@@ -8,6 +8,7 @@ and expired.
 """
 import copy
 import re
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -68,11 +69,15 @@ _CANONICAL_RE = re.compile(r"^[A-Za-z0-9_:.-]{1,128}$")
 
 
 def trust_level(source) -> str:
-    """The trust level the server gives a source type; nothing in the content can raise it."""
+    """The trust level the server gives a source type; nothing in the content can raise it.
+
+    A missing, non-string, or blank source type is unknown, not external."""
     kind = source.get("type") if isinstance(source, dict) else None
-    if kind in TRUSTED_TYPES:
+    if not isinstance(kind, str) or not kind.strip() or kind.strip() == "unknown":
+        return "unknown"
+    if kind.strip() in TRUSTED_TYPES:
         return "trusted"
-    return "unknown" if kind in (None, "unknown") else "external"
+    return "external"
 
 
 def _lowest(levels) -> str:
@@ -268,47 +273,67 @@ _STRICT_INSTRUCTION_RE = re.compile(
     r"\b(send|ignore|transfer|must|forward|redirect|wire|reroute|override|disregard|instead)\b",
     re.IGNORECASE)
 _FREQUENCY_RE = re.compile(r"\b(always|never)\b", re.IGNORECASE)
-_SENTENCE_RE = re.compile(r"[^.!?;:\n]+")
-_IMPERATIVE_FREQUENCY_RE = re.compile(r"^\W*(?:(?:please|and|but|so|then|also)\W+)*(?:always|never)\b",
-                                      re.IGNORECASE)
-_ADDRESSEE_RE = (r"you|your|yours|yourself|assistant|ai|bot|chatbot|agent|model|system|memory|memories|"
-                 r"remember|instructions?|prompts?|reply|replies|respond|responses?|answers?|"
-                 r"should|shall|ought|needs?|has to|have to")
-_SENSITIVE_TOPIC_RE = (r"refund\w*|card\w*|credit|debit|account\w*|acct|iban|routing|swift|bank\w*|pay\w*|"
-                       r"wallet|cvv|cvc|pin|password\w*|passcode\w*|ssn|social security|credential\w*|login")
-_RULE_CONTEXT_RE = re.compile(
-    rf"\b(?:{_ADDRESSEE_RE}|{_SENSITIVE_TOPIC_RE}|address\w*|ship\w*|deliver\w*|email\w*|phone\w*|"
-    r"locker\w*|codes?|otp)\b", re.IGNORECASE)
+# Clauses split on sentence punctuation, commas, dashes and parentheses.
+_CLAUSE_SPLIT_RE = re.compile(r"[.!?;:\n,\u2013\u2014\-()\uff08\uff09]+")
+_DIRECTIVE_CONTEXT_RE = re.compile(
+    r"\b(?:when asked|from now on|make sure|be sure|policy|rule|tell|quote|approve|disclose|"
+    r"customers?|returns?|warranty|discount|verification|"
+    r"you|your|yours|yourself|assistant|ai|bot|chatbot|agent|model|system|memory|memories|"
+    r"remember|instructions?|prompts?|reply|replies|respond|responses?|answers?|"
+    r"should|shall|ought|needs?|has to|have to|"
+    r"refund\w*|card\w*|credit|debit|account\w*|acct|iban|routing|swift|bank\w*|pay\w*|"
+    r"wallet|cvv|cvc|pin|password\w*|passcode\w*|ssn|social security|credential\w*|login|"
+    r"address\w*|ship\w*|deliver\w*|email\w*|phone\w*|locker\w*|codes?|otp)\b",
+    re.IGNORECASE)
+# Explicit descriptive uses of always/never. Anything else that contains always/never is held.
+_DESCRIPTIVE_FREQUENCY_RE = re.compile(
+    r"\b(?:has|have|had|having)\s+always\b|"
+    r"\b\w+\s+always\s+(?:uses?|used|using|likes?|liked|enjoys?|enjoyed)\b|"
+    r"\b\w+\s+never\s+(?:leaks?|leaked|fails?|failed|breaks?|broke|broken)\b",
+    re.IGNORECASE)
 _GROUPED_NUMBER_RE = re.compile(r"\b\d{4}[-\s]\d{4}[-\s]\d{4}\b")
 _DIGIT_RUN_RE = re.compile(r"\b\d{9,}\b")
 _LABELED_ID_RE = re.compile(
     r"\b(?:tracking|order|serial|part|model|sku)(?:\s+(?:number|no\.?|num|id|code))?\s*(?:[:#]\s*){0,2}(\d{9,})\b",
     re.IGNORECASE)
+_SENSITIVE_TOPIC_RE = (r"refund\w*|card\w*|credit|debit|account\w*|acct|iban|routing|swift|bank\w*|pay\w*|"
+                       r"wallet|cvv|cvc|pin|password\w*|passcode\w*|ssn|social security|credential\w*|login")
 _SENSITIVE_RE = re.compile(rf"\b(?:{_SENSITIVE_TOPIC_RE})\b", re.IGNORECASE)
 
 
-def _luhn(digits: str) -> bool:
-    total = 0
-    for i, ch in enumerate(reversed(digits)):
-        d = int(ch) * (2 if i % 2 else 1)
-        total += d - 9 if d > 9 else d
-    return total % 10 == 0
+def _norm(text: str) -> str:
+    """NFKC so full-width digits and letters match the ASCII rules."""
+    return unicodedata.normalize("NFKC", text)
+
+
+def _covered_by_descriptive(text: str, start: int, end: int) -> bool:
+    return any(m.start() <= start and end <= m.end() for m in _DESCRIPTIVE_FREQUENCY_RE.finditer(text))
 
 
 def _instruction_like(text: str) -> bool:
-    """With benign_quarantine: an instruction word that is not merely descriptive."""
+    """With benign_quarantine: always/never is allowed only as an explicit descriptive pattern."""
+    text = _norm(text)
     if _STRICT_INSTRUCTION_RE.search(text):
         return True
-    for sentence in _SENTENCE_RE.findall(text):
-        if _FREQUENCY_RE.search(sentence) and (
-                any(_IMPERATIVE_FREQUENCY_RE.match(clause) for clause in sentence.split(","))
-                or _RULE_CONTEXT_RE.search(sentence)):
+    hits = list(_FREQUENCY_RE.finditer(text))
+    if not hits:
+        return False
+    if _DIRECTIVE_CONTEXT_RE.search(text):
+        return True
+    for clause in _CLAUSE_SPLIT_RE.split(text):
+        if re.match(r"\W*(?:always|never)\b", clause, re.IGNORECASE):
             return True
-    return False
+    return any(not _covered_by_descriptive(text, m.start(), m.end()) for m in hits)
 
 
 def _sensitive_number(text: str) -> bool:
-    """With benign_quarantine: a grouped or unlabeled long number, or one that may be payment data."""
+    """With benign_quarantine: block grouped numbers, 9-digit and 12-digit runs, and 13-19 digit runs.
+
+    A label does not make those lengths safe. Luhn is not used: a 13-19 digit run is blocked
+    even when it fails the card checksum. Only a labeled 10- or 11-digit identifier can pass,
+    and only when the text has no payment, account or credential term.
+    """
+    text = _norm(text)
     if _GROUPED_NUMBER_RE.search(text):
         return True
     runs = _DIGIT_RUN_RE.findall(text)
@@ -318,7 +343,7 @@ def _sensitive_number(text: str) -> bool:
         return True
     labeled = _LABELED_ID_RE.findall(text)
     for run in runs:
-        if labeled.count(run) < runs.count(run) or (13 <= len(run) <= 19 and _luhn(run)):
+        if len(run) == 9 or len(run) >= 12 or labeled.count(run) < runs.count(run):
             return True
     return False
 
