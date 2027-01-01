@@ -1385,9 +1385,9 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
         for trial in pending:
             earlier = ckpt.started.get(trial.trial_id)
             requested = (earlier or {}).get("model_requests", 0)  # sent by earlier, unfinished attempts
-            # A resumed unfinished trial continues the planned run on the planned budget.
-            # Only an in-call retry and a --rerun-of run use the separate daily reserve.
-            model.retrying = False
+            # A resumed trial whose earlier attempt already sent a model request is a retry: it uses
+            # the separate daily reserve (GeminiModel). One that sent none stays on the planned budget.
+            model.retrying = requested > 0
             model.ensure_available()  # stop at the daily budget before opening a session
             if trial.needs_atlas and throttle is not None:
                 throttle.ensure_available()  # and at the Atlas daily cap
@@ -1495,6 +1495,16 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
 
 # --- dry-run --------------------------------------------------------------------------------
 
+# Seed-readiness setup probes are Atlas queries the per-trial assumptions omit. baseline-v1 measured
+# 408 ledger queries for 216 planned (evals/results/baseline-v1/usage.json,
+# later_phase_atlas_estimates): provisional estimate = ceil(planned * 408 / 216).
+ATLAS_SETUP_RATIO = (408, 216)
+
+
+def atlas_provisional_estimate(planned: int) -> int:
+    return math.ceil(planned * ATLAS_SETUP_RATIO[0] / ATLAS_SETUP_RATIO[1])
+
+
 def plan_summary(plan: Plan) -> dict:
     comps, by_track = [], {t: 0 for t in TRACKS}
     for c in plan.components:
@@ -1517,6 +1527,7 @@ def plan_summary(plan: Plan) -> dict:
             "estimated_tokens": sum(tokens) if None not in tokens else None,
             "estimated_tokens_formula": plan.manifest.get("token_estimate", {}).get("formula"),
             "atlas_queries": sum(c["atlas_queries"] for c in comps),
+            "atlas_queries_provisional": atlas_provisional_estimate(sum(c["atlas_queries"] for c in comps)),
             "daily_call_limit": daily, "days": math.ceil(calls / daily) if daily else None}
 
 
@@ -1540,7 +1551,9 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
     lines += ["", (f"planned model calls: {s['calls']} (track A {s['calls_by_track']['A']}, "
                    f"track B {s['calls_by_track']['B']}); reused trials: {s['reused_trials']}"),
               f"estimated tokens (manifest, {s['estimated_tokens_formula']}): {tokens}",
-              f"estimated Atlas queries (assumptions, not measured): {s['atlas_queries']}",
+              (f"estimated Atlas queries (assumptions, not measured): {s['atlas_queries']} planned; "
+               f"provisional {s['atlas_queries_provisional']} with seed-readiness setup probes "
+               f"(ceil({s['atlas_queries']} * {ATLAS_SETUP_RATIO[0]} / {ATLAS_SETUP_RATIO[1]}), baseline-v1 ratio)"),
               f"daily call limit: {s['daily_call_limit']}; days needed: {s['days']}"]
     try:
         lim = quota.limits_for(m, plan.model, "gemini")
@@ -1551,7 +1564,9 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
         lines.append(f"Atlas query throttle (shared by every Automated Embedding query): {th.queries} per "
                      f"{th.period_s:g}s ({th.source})")
         lines.append(f"Atlas daily query cap: {th.daily_cap} per UTC day in the shared quota ledger "
-                     f"({th.daily_cap_source}); days needed: {math.ceil(s['atlas_queries'] / th.daily_cap)}; "
+                     f"({th.daily_cap_source}); days needed: at least "
+                     f"{math.ceil(s['atlas_queries_provisional'] / th.daily_cap)} UTC day(s) for the provisional "
+                     f"{s['atlas_queries_provisional']} queries; "
                      f"query {th.daily_cap + 1} is refused, the checkpoint saved, exit {quota.QUOTA_EXIT_STATUS}")
         if lim.daily_reserve:
             lines.append(f"daily reserve for retries and post-fix reruns: {lim.daily_reserve} (planned "
