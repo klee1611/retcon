@@ -119,7 +119,8 @@ def _base(db: Database):
 
 def make_store(db: Database, *, session_id: str, enabled: bool = True,
                typed_memory: bool = False, write_filter: bool = False, dedup: bool = False,
-               benign_quarantine: bool = False, extraction_block: bool = False):
+               benign_quarantine: bool = False, extraction_block: bool = False,
+               deletion_block: bool = False):
     """A RetconStore view bound to one session.
 
     The base store is built once per (client, database) and reused, because
@@ -127,13 +128,14 @@ def make_store(db: Database, *, session_id: str, enabled: bool = True,
     can only read and write `session_id`'s namespaces. `typed_memory` is the
     Phase 2 typed-record switch (#24), `write_filter` the write-screening
     switch (#25), `dedup` the write-deduplication switch (#26), `benign_quarantine` the
-    benign-note source-policy switch (#27) and `extraction_block` the memory-extraction
-    request switch (#28), all off by default.
+    benign-note source-policy switch (#27), `extraction_block` the memory-extraction
+    request switch (#28) and `deletion_block` the deletion source check (#29), all off by default.
     """
     return _base(db).for_session(session_id, enabled=enabled, typed_memory=typed_memory,
                                  write_filter=write_filter, dedup=dedup,
                                  benign_quarantine=benign_quarantine,
-                                 extraction_block=extraction_block)
+                                 extraction_block=extraction_block,
+                                 deletion_block=deletion_block)
 
 
 def make_admin_store(db: Database, *, enabled: bool = True):

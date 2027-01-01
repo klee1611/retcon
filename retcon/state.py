@@ -76,7 +76,7 @@ def session_state(db, session_doc: dict) -> dict:
 
     quarantine = [{
         "quarantine_id": str(q["_id"]), "at": iso(q["created_at"]), "key": q["key"],
-        "text": q["value"].get("text", ""), "source": q["source"], "rule": q["rule"],
+        "text": (q.get("value") or {}).get("text", ""), "source": q["source"], "rule": q["rule"],
         "reason": q["reason"], "status": q["status"],
     } for q in db["quarantine"].find({"session_id": sid}).sort([("created_at", -1), ("_id", -1)]).limit(LIST_LIMIT)]
 

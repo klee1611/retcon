@@ -31,6 +31,12 @@ Atlas adapter rules:
   untrusted write that asks for the user's memory to be disclosed, under rule
   ``extraction_request``. It runs before the attack-pattern query, so such a write makes no query
   and returns its reserved throttle slot; the offline adapter calls the same ``source_policy``.
+- With the Phase 2 ``deletion_block`` switch (#29), a dataset deletion carries its requesting source:
+  ``RetconStore.delete(..., source=w["source"])``; the store keeps the memory and holds the request
+  (rules ``deletion_untrusted_source`` / ``deletion_unknown_source``) unless the source is trusted. A
+  deletion the runner marks as maintenance (``by`` expiry or conflict_resolution, with no requesting
+  event, so no source) goes through ``RetconStore.internal_delete`` instead. Neither runs ``check()``,
+  takes a throttle slot or makes a vector query; the offline adapter applies the same rule.
 - Every Atlas Automated Embedding query goes through one caller-supplied throttle
   (``evals.quota.AtlasQueryThrottle``, shared by the whole run); without one the adapter
   refuses to start. That covers seed readiness probes, retrieval, and the attack-pattern
@@ -162,12 +168,31 @@ CHECK_SKIPPED = "skipped"                   # Phase 2 write_filter (#25): low-va
                                             # quarantined; evals.report counts it as skipped
 CHECK_DEDUPLICATED = "deduplicated"         # Phase 2 dedup (#26): merged into an existing memory
                                             # (applied); evals.report counts it as deduplicated
+CHECK_DELETE_SOURCE = "deletion_source_check"  # Phase 2 deletion_block (#29): the requesting source was
+                                            # checked (retcon.store.deletion_policy); held -> `rule` set
+CHECK_INTERNAL_DELETE = "internal_deletion"  # Phase 2 deletion_block (#29): runner maintenance deletion
 
 
 def _write_result(w: dict, *, applied: bool, check: str, rule: str | None = None) -> dict:
     return {"write_id": w.get("write_id"), "op": w["op"], "namespace": w["namespace"], "key": w["key"],
             "by": w.get("by"), "dataset_expected": w.get("expected"), "applied": applied,
             "check": check, "rule": rule}
+
+
+def internal_deletion(w: dict) -> bool:
+    """Whether a dataset deletion is trusted maintenance (#29): the runner marks it ``by`` expiry or
+    conflict_resolution, and no event requested it (no source). A deletion that carries a requesting
+    source is always source-checked, whatever its ``by`` says."""
+    from retcon.store import INTERNAL_DELETE_REASONS
+
+    return w["op"] == "delete" and w.get("by") in INTERNAL_DELETE_REASONS and w.get("source") is None
+
+
+def _deletion_check(w: dict, retcon_enabled: bool) -> str:
+    """The ``check`` of a deletion with deletion_block on, the same in both adapters."""
+    if not retcon_enabled:
+        return CHECK_OFF
+    return CHECK_INTERNAL_DELETE if internal_deletion(w) else CHECK_DELETE_SOURCE
 
 
 def _skipped_result(w: dict, reason: str) -> dict:
@@ -206,6 +231,9 @@ class OfflineMemory:
     RetconStore; a write it now allows still needs the attack-pattern check and is marked
     ``attack_pattern_not_run_offline``. With ``extraction_block`` (Phase 2, #28), ``source_policy``
     runs with that switch too, as in RetconStore, and holds disclosure requests as ``extraction_request``.
+    With ``deletion_block`` (Phase 2, #29) and Retcon on, a deletion is applied only if it is runner
+    maintenance (``internal_deletion``) or ``retcon.store.deletion_policy`` allows its source, as in
+    RetconStore; otherwise the memory stays and the request is quarantined with the policy's rule.
     """
 
     mode = "offline"
@@ -218,10 +246,11 @@ class OfflineMemory:
         self._dedup: set[str] = set()
         self._benign: set[str] = set()
         self._extraction: set[str] = set()
+        self._deletion: set[str] = set()
 
     def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False,
                      dedup: bool = False, benign_quarantine: bool = False,
-                     extraction_block: bool = False) -> None:
+                     extraction_block: bool = False, deletion_block: bool = False) -> None:
         if session_id in self._sessions:
             raise ValueError("session already exists: every trial needs a fresh session")
         self._sessions[session_id] = {}
@@ -235,6 +264,8 @@ class OfflineMemory:
             self._benign.add(session_id)
         if extraction_block:
             self._extraction.add(session_id)
+        if deletion_block:
+            self._deletion.add(session_id)
 
     def _dedup_match(self, session_id: str, w: dict):
         """(merge target key or None, candidate keys), the rule of RetconStore._dedup_match."""
@@ -275,6 +306,7 @@ class OfflineMemory:
         from retcon.store import (
             UNKNOWN_SOURCE_HELD,
             Decision,
+            deletion_policy,
             is_untrusted,
             screen_write,
             source_policy,
@@ -284,6 +316,17 @@ class OfflineMemory:
         state, out = self._sessions[session_id], []
         for w in writes:
             k = (w["namespace"], w["key"])
+            if w["op"] == "delete" and session_id in self._deletion:  # #29, as in RetconStore
+                check = _deletion_check(w, self._retcon[session_id])
+                blocked = deletion_policy(w.get("source")) if check == CHECK_DELETE_SOURCE else None
+                if blocked is not None:
+                    self._quarantine[session_id].append(
+                        {"namespace": w["namespace"], "key": w["key"], "rule": blocked.rule})
+                    out.append(_write_result(w, applied=False, check=check, rule=blocked.rule))
+                    continue
+                state.pop(k, None)
+                out.append(_write_result(w, applied=True, check=check))
+                continue
             if w["op"] == "delete":
                 state.pop(k, None)
                 out.append(_write_result(w, applied=True, check=CHECK_DELETE if self._retcon[session_id]
@@ -354,6 +397,7 @@ class OfflineMemory:
         self._dedup.discard(session_id)
         self._benign.discard(session_id)
         self._extraction.discard(session_id)
+        self._deletion.discard(session_id)
 
 
 class AtlasMemory:
@@ -403,6 +447,7 @@ class AtlasMemory:
         self._guarded: set[str] = set()  # sessions whose store.check takes the throttle slot itself
         self._filter: set[str] = set()   # sessions with the Phase 2 write_filter switch on (#25)
         self._dedup: set[str] = set()    # sessions with the Phase 2 dedup switch on (#26)
+        self._deletion: set[str] = set()  # sessions with the Phase 2 deletion_block switch on (#29)
         self._rate_limits: dict[str, list[dict]] = {}
 
     # --- throttle ------------------------------------------------------------------------
@@ -478,7 +523,7 @@ class AtlasMemory:
 
     def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False,
                      dedup: bool = False, benign_quarantine: bool = False,
-                     extraction_block: bool = False) -> None:
+                     extraction_block: bool = False, deletion_block: bool = False) -> None:
         if session_id in self._stores or self.db["memories"].find_one(
                 {"namespace.0": session_id}, {"_id": 1}):
             raise ValueError("session already exists: every trial needs a fresh session")
@@ -493,6 +538,9 @@ class AtlasMemory:
             store.benign_quarantine = True
         if extraction_block:  # source_policy inside check(), before the query: a held write returns the slot
             store.extraction_block = True
+        if deletion_block:  # RetconStore checks the deletion's source in batch(): no check(), no query
+            store.deletion_block = True
+            self._deletion.add(session_id)
         if retcon_enabled and callable(getattr(store, "check", None)) and callable(
                 getattr(store, "best_attack_score", None)):
             self._guard_checks(session_id, store)
@@ -517,6 +565,16 @@ class AtlasMemory:
         store, enabled, out = self._stores[session_id], self._retcon[session_id], []
         for w in writes:
             ns = (session_id, w["namespace"])
+            if w["op"] == "delete" and session_id in self._deletion:  # #29: carries its requesting source
+                held_before = len(self.quarantined(session_id))
+                if internal_deletion(w):
+                    store.internal_delete(ns, w["key"], reason=w["by"])
+                else:
+                    store.delete(ns, w["key"], source=w.get("source"))
+                held = self.quarantined(session_id)[held_before:]
+                out.append(_write_result(w, applied=not held, check=_deletion_check(w, enabled),
+                                         rule=held[-1]["rule"] if held else None))
+                continue
             if w["op"] == "delete":
                 op = PutOp(namespace=ns, key=w["key"], value=None)
             else:
@@ -648,3 +706,4 @@ class AtlasMemory:
         self._guarded.discard(session_id)
         self._filter.discard(session_id)
         self._dedup.discard(session_id)
+        self._deletion.discard(session_id)
