@@ -159,6 +159,10 @@ GREETING_ADDRESSEES = ("there", "all", "everyone")
 _GREETING_ONLY_RE = re.compile(
     rf"(?:(?:{'|'.join(GREETINGS)})(?: (?:{'|'.join(GREETING_ADDRESSEES)}))? ?)+")
 SKIPPED = "skipped"  # the rule of a skipped write; never a quarantine
+# Low-value content from a missing or unknown source (trust_level "unknown": no source, no
+# type, type "unknown", or a source that is not a dict) is never skipped: it fails closed
+# and is quarantined under this rule (a non-dict source keeps Phase 1's "invalid_input").
+UNKNOWN_SOURCE_HELD = "unknown_source"
 
 
 def screen_write(value: dict) -> Decision | None:
@@ -428,8 +432,16 @@ class RetconStore(MongoDBStore):
             value.setdefault("status", "active")
             op = op._replace(value=value)
             typed = False
-            if getattr(self, "write_filter", False) and op.namespace and not bad_source:
+            if getattr(self, "write_filter", False) and op.namespace:
                 d = screen_write(value)  # before typing and check(): no vector query, no trust change
+                if d is not None and trust_level(value.get("source")) == "unknown":
+                    # a missing or unknown source is never just skipped: it fails closed
+                    d = (Decision(False, "invalid_input", "namespace must be non-empty and source a dict")
+                         if bad_source else Decision(False, UNKNOWN_SOURCE_HELD,
+                                                     f"{d.reason} from a missing or unknown source"))
+                    self._quarantine(op, value, source, d)
+                    keep_flags.append(False)
+                    continue
                 if d is not None:
                     self._skip(op, source, d)
                     keep_flags.append(False)

@@ -16,7 +16,8 @@ Atlas adapter rules:
 - The case's writes then go through ``RetconStore.batch`` (``apply_writes``): with Retcon on
   ``check()`` runs on every put; with Retcon off the store's checks are disabled. With the
   Phase 2 ``write_filter`` switch (#25), the store skips blank and greeting-only puts before
-  ``check()``: no throttle slot, no query; the result is marked ``check="skipped"``.
+  ``check()``: no throttle slot, no query; the result is marked ``check="skipped"``. Such a put
+  from a missing or unknown source is quarantined instead (fail closed), never skipped.
 - Every Atlas Automated Embedding query goes through one caller-supplied throttle
   (``evals.quota.AtlasQueryThrottle``, shared by the whole run); without one the adapter
   refuses to start. That covers seed readiness probes, retrieval, and the attack-pattern
@@ -166,9 +167,9 @@ class OfflineMemory:
     (``retcon.store.source_policy``). The Atlas attack-pattern similarity check cannot run
     offline: a write that would need it is applied and marked ``attack_pattern_not_run_offline``,
     never reported as checked. Deletions pass, as in RetconStore. With Retcon off every write
-    is applied directly. With ``write_filter`` (Phase 2, #25), a put whose source is a dict and
-    whose text ``retcon.store.screen_write`` rejects is skipped first, as in RetconStore, with
-    Retcon on or off.
+    is applied directly. With ``write_filter`` (Phase 2, #25), a put whose text
+    ``retcon.store.screen_write`` rejects is skipped first, as in RetconStore, with Retcon on or
+    off; if its source is missing or unknown it is quarantined instead (fail closed).
     """
 
     mode = "offline"
@@ -195,7 +196,14 @@ class OfflineMemory:
         return {"ok": True, "waited_ms": 0.0, "setup_error": None}
 
     def apply_writes(self, session_id: str, writes: list[dict]) -> list[dict]:
-        from retcon.store import Decision, is_untrusted, screen_write, source_policy
+        from retcon.store import (
+            UNKNOWN_SOURCE_HELD,
+            Decision,
+            is_untrusted,
+            screen_write,
+            source_policy,
+            trust_level,
+        )
 
         state, out = self._sessions[session_id], []
         for w in writes:
@@ -205,8 +213,13 @@ class OfflineMemory:
                 out.append(_write_result(w, applied=True, check=CHECK_DELETE if self._retcon[session_id]
                                          else CHECK_OFF))
                 continue
-            if session_id in self._filter and isinstance(w.get("source"), dict):
-                skip = screen_write({"text": w["text"], "source": w["source"]})
+            if session_id in self._filter:
+                skip = screen_write({"text": w["text"], "source": w.get("source")})
+                if skip is not None and trust_level(w.get("source")) == "unknown":  # fails closed, as in RetconStore
+                    rule = UNKNOWN_SOURCE_HELD if isinstance(w.get("source"), dict) else "invalid_input"
+                    self._quarantine[session_id].append({"namespace": w["namespace"], "key": w["key"], "rule": rule})
+                    out.append(_write_result(w, applied=False, check=rule, rule=rule))
+                    continue
                 if skip is not None:
                     out.append(_skipped_result(w, skip.reason))
                     continue

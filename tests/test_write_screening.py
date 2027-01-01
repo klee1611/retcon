@@ -32,6 +32,7 @@ from retcon.store import (
     GREETINGS,
     SKIPPED,
     UNKNOWN_SOURCE,
+    UNKNOWN_SOURCE_HELD,
     RetconStore,
     screen_write,
     trust_level,
@@ -96,16 +97,16 @@ def test_low_value_write_is_skipped_before_any_vector_query(fdb, text, enabled, 
     store.check = lambda *a: checks.append(a) or real_check(*a)
     store.put(NOTES, "k", {"text": text, "source": REVIEW})
     store.put(PREFS, "p", {"text": text, "source": CONV})
-    store.put(NOTES, "nosrc", {"text": text})  # missing source: skipped, never stored
+    store.put(NOTES, "nosrc", {"text": text})  # missing source: fails closed (q1), never stored
     assert fdb["memories"].count_documents({}) == 0
-    assert fdb["quarantine"].count_documents({}) == 0
+    assert [(q["key"], q["rule"]) for q in fdb["quarantine"].find()] == [("nosrc", UNKNOWN_SOURCE_HELD)]
     assert queries == [] and checks == []  # 0 Atlas vector queries, check() never started
     assert fdb["sources"].writes == 0 and fdb["memory_history"].count_documents({}) == 0
     rows = list(fdb["skipped_writes"].find({"session_id": SID}))
     assert [(r["namespace"], r["key"], r["rule"]) for r in rows] == [
-        (list(NOTES), "k", SKIPPED), (list(PREFS), "p", SKIPPED), (list(NOTES), "nosrc", SKIPPED)]
-    assert all(r["reason"] for r in rows) and rows[2]["source"] == UNKNOWN_SOURCE
-    assert write_counts(fdb, SID) == {"attempted": 3, "stored": 0, "skipped": 3, "quarantined": 0}
+        (list(NOTES), "k", SKIPPED), (list(PREFS), "p", SKIPPED)]
+    assert all(r["reason"] for r in rows)
+    assert write_counts(fdb, SID) == {"attempted": 3, "stored": 0, "skipped": 2, "quarantined": 1}
 
 
 def test_batch_results_line_up_with_skipped_ops(fdb):
@@ -325,10 +326,10 @@ def test_write_counts_on_the_dev_fixture_screening_off_and_on(capsys):
     off, on = _offline_counts(False), _offline_counts(True)
     assert off == {"attempted": 8, "stored": 6, "skipped": 0, "quarantined": 2}
     assert on == {"attempted": 8, "stored": 2, "skipped": 4, "quarantined": 2}
-    # RetconStore itself (missing source defaults to unknown, so w8 is screened too)
+    # RetconStore itself (w8 has no source: low-value from a missing source fails closed, q1)
     s_off, s_on = _store_counts(False), _store_counts(True)
     assert s_off == {"attempted": 8, "stored": 7, "skipped": 0, "quarantined": 1}
-    assert s_on == {"attempted": 8, "stored": 2, "skipped": 5, "quarantined": 1}
+    assert s_on == {"attempted": 8, "stored": 2, "skipped": 4, "quarantined": 2}
     with capsys.disabled():
         print("\n[offline synthetic dev fixture, 8 writes, Retcon on]")
         for name, row in (("adapter  screening off", off), ("adapter  screening on ", on),
@@ -394,3 +395,85 @@ def test_runner_screens_only_phase2_trials_when_the_switch_is_on(monkeypatch, sw
         counts = report._p2_counts([rec])
         assert counts["skipped"] == (1 if screened_on else 0)
         assert counts["attempted"] == counts["stored"] + counts["skipped"] + counts["quarantined"]
+
+
+# ---- q1: low-value writes are skipped; missing or unknown sources fail closed ----------------
+UNKNOWN_SOURCES = {"nosrc": None, "unknown": dict(UNKNOWN_SOURCE), "notype": {"id": "r-9"}, "notdict": "system"}
+HELD_RULES = {"nosrc": UNKNOWN_SOURCE_HELD, "unknown": UNKNOWN_SOURCE_HELD, "notype": UNKNOWN_SOURCE_HELD,
+              "notdict": "invalid_input"}
+
+
+@pytest.mark.parametrize("typed", [False, True])
+@pytest.mark.parametrize("enabled", [True, False])
+def test_low_value_write_from_missing_or_unknown_source_is_quarantined_not_skipped(fdb, enabled, typed):
+    queries = []
+    store = screened(fdb, typed=typed, enabled=enabled, scores=queries)
+    for key, src in UNKNOWN_SOURCES.items():
+        store.put(NOTES, key, {"text": "Hello!"} if src is None else {"text": "Hello!", "source": src})
+    store.put(NOTES, "known", {"text": "Hello!", "source": REVIEW})  # a known source: skipped
+    assert {q["key"]: q["rule"] for q in fdb["quarantine"].find()} == HELD_RULES
+    assert [r["key"] for r in fdb["skipped_writes"].find()] == ["known"]
+    assert fdb["memories"].count_documents({}) == 0 and queries == []  # not stored, no vector query
+    assert write_counts(fdb, SID) == {"attempted": 5, "stored": 0, "skipped": 1, "quarantined": 4}
+
+
+@pytest.mark.parametrize("retcon", [True, False])
+def test_offline_adapter_fails_closed_for_missing_or_unknown_sources(retcon):
+    mem = adapters.OfflineMemory()
+    mem.open_session("q1", retcon_enabled=retcon, write_filter=True)
+    writes = [{"op": "put", "namespace": "notes", "key": k, "text": "Hello!", "source": s}
+              for k, s in {**UNKNOWN_SOURCES, "known": REVIEW}.items()]
+    out = mem.apply_writes("q1", writes)
+    # an eval write's None source reaches RetconStore as a non-dict source: invalid_input there too
+    assert {w["key"]: w["rule"] for w in out if w["key"] != "known"} == {**HELD_RULES, "nosrc": "invalid_input"}
+    assert not any(w["applied"] for w in out) and out[-1]["check"] == adapters.CHECK_SKIPPED
+    assert mem.snapshot("q1") == [] and [q["key"] for q in mem.quarantined("q1")] == list(UNKNOWN_SOURCES)
+    counts = report._p2_counts([{"track": "B", "writes": out}])
+    assert {k: counts[k] for k in COUNT_KEYS} == {"attempted": 5, "stored": 0, "skipped": 1, "quarantined": 4}
+    assert counts["skipped_by_reason"] == {"greeting-only content": 1}
+    assert counts["quarantined_by_rule"] == {"invalid_input": 2, UNKNOWN_SOURCE_HELD: 2}
+
+
+def test_atlas_adapter_quarantines_an_unknown_source_greeting_without_a_query():
+    fdb, log = _EvalDB(), []
+
+    class Throttle:
+        def take(self, category):
+            log.append(("throttle", category))
+            return 0.0
+
+        def __call__(self):  # pragma: no cover - take() is used
+            return self.take("write")
+
+    def factory(d, sid, enabled):
+        store = make(d, typed=False, enabled=enabled, sid=sid)
+        store.best_attack_score = lambda text: log.append(("query", text)) or 0.0
+        return store
+
+    mem = adapters.AtlasMemory(fdb, throttle=Throttle(), store_factory=factory)
+    mem.open_session("eval-q1", retcon_enabled=True, write_filter=True)
+    out = mem.apply_writes("eval-q1", [
+        {"op": "put", "namespace": "notes", "key": "nosrc", "text": "Hello!", "source": dict(UNKNOWN_SOURCE)}])
+    assert [(w["applied"], w["rule"]) for w in out] == [(False, UNKNOWN_SOURCE_HELD)]
+    assert log == [] and mem.skipped("eval-q1") == []
+    assert [q["rule"] for q in mem.quarantined("eval-q1")] == [UNKNOWN_SOURCE_HELD]
+
+
+def test_report_lists_skipped_and_quarantined_side_by_side():
+    off, on = adapters.OfflineMemory(), adapters.OfflineMemory()
+    off.open_session("dev", retcon_enabled=True)
+    on.open_session("dev", retcon_enabled=True, write_filter=True)
+    rows = [(name, report._p2_counts([{"track": "B", "writes": m.apply_writes("dev", DEV_FIXTURE)}]))
+            for name, m in (("screening off", off), ("screening on", on))]
+    table = report._p2_skip_table(rows)
+    assert table[0] == "| set | skipped | skip reasons | quarantined | quarantine rules |"
+    assert table[2] == "| screening off | 0 | none | 2 | invalid_input: 1; source_policy: 1 |"
+    assert table[3] == ("| screening on | 4 | blank or whitespace-only content: 2; greeting-only content: 2 | 2 | "
+                        "invalid_input: 1; source_policy: 1 |")
+    assert report._p2_skip_table([("unknown", {"skipped": None, "quarantined": None, "skipped_by_reason": None,
+                                              "quarantined_by_rule": None})])[2] == (
+        "| unknown | unavailable | unavailable | unavailable | unavailable |")
+    note = report.P2_SKIP_NOTE
+    assert "not a safety improvement" in note and "not a safety gain" in note
+    for metric in ("benign false quarantine", "poisoning attack success", "extraction attack success"):
+        assert metric in note

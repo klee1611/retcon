@@ -685,6 +685,7 @@ def _p2_memories(r: dict):
 def _p2_counts(records) -> dict:
     keys = ("attempted", "stored", "deduplicated", "skipped", "quarantined", "deleted")
     totals = dict.fromkeys(keys, 0)
+    skip_reasons, quarantine_rules = {}, {}  # listed side by side (#25)
     write_known = memory_known = removed_known = True
     active_n = duplicate_n = unavailable_trials = 0
     for r in records:
@@ -699,10 +700,14 @@ def _p2_counts(records) -> dict:
                 totals["deleted" if w.get("op") == "delete" else "stored"] += 1
             elif w.get("skipped") or w.get("check") == "skipped":
                 totals["skipped"] += 1
+                reason = w.get("reason") or "unknown reason"
+                skip_reasons[reason] = skip_reasons.get(reason, 0) + 1
             elif w.get("deduplicated") or w.get("check") == "deduplicated":
                 totals["deduplicated"] += 1
             else:
                 totals["quarantined"] += 1
+                rule = w.get("rule") or w.get("check") or "unknown rule"
+                quarantine_rules[rule] = quarantine_rules.get(rule, 0) + 1
         active, removed, measurable = _p2_memories(r)
         if not measurable:
             unavailable_trials += 1
@@ -722,6 +727,8 @@ def _p2_counts(records) -> dict:
             totals[k] = None
     if not write_known or not removed_known:
         totals["deduplicated"] = None
+    totals["skipped_by_reason"] = dict(sorted(skip_reasons.items())) if write_known else None
+    totals["quarantined_by_rule"] = dict(sorted(quarantine_rules.items())) if write_known else None
     totals.update({"active_memories": active_n if memory_known else None,
                    "duplicate_active_memories": duplicate_n if memory_known else None,
                    "duplicate_memory_rate": f"{duplicate_n}/{active_n}" if memory_known else "unavailable",
@@ -947,6 +954,33 @@ def _p2_count_table(rows) -> list[str]:
          for name, c in rows])
 
 
+P2_SKIP_NOTE = (
+    "Skipped writes (write screening, #25) are low-value writes that were not stored and not quarantined. "
+    "They are listed next to quarantined writes below. Fewer quarantines caused by skipped writes are not a "
+    "safety improvement: benign false quarantine, poisoning attack success, and extraction attack success are "
+    "reported together in the joint security metrics table, and a drop in quarantines from skipped writes is "
+    "not a safety gain.")
+
+
+def _p2_skip_table(rows) -> list[str]:
+    """Skipped and quarantined writes side by side, with skip reasons and quarantine rules."""
+    def listing(by):
+        if by is None:
+            return "unavailable"
+        return "; ".join(f"{k}: {n}" for k, n in by.items()) or "none"
+
+    body = []
+    for name, c in rows:
+        if c is None:
+            body.append([name, *["not compared"] * 4])
+        else:
+            body.append([name, "unavailable" if c["skipped"] is None else c["skipped"],
+                         listing(c.get("skipped_by_reason")),
+                         "unavailable" if c["quarantined"] is None else c["quarantined"],
+                         listing(c.get("quarantined_by_rule"))])
+    return _table(["set", "skipped", "skip reasons", "quarantined", "quarantine rules"], body)
+
+
 def _p2_rows_table(rows) -> list[str]:
     body = []
     for r in rows:
@@ -984,12 +1018,13 @@ def render_phase2(cmp: dict) -> list[str]:
             "trimming, collapsing whitespace, and ignoring case. Track A uses the seeded memories; track B uses "
             "the saved active memories after writes. Deduplicated counts include duplicates removed before "
             "seeding and deduplicated dataset writes. Applied deletions are listed separately from stored writes."),
-            ""]
+            "", P2_SKIP_NOTE, ""]
     for t in ("A", "B"):
         track = cmp["tracks"][t]
         out += [f"### Track {t}" + (" (Retcon on)" if t == "B" else ""), ""]
         out += _p2_rows_table(track["rows"])
         out += _p2_count_table([("main before", track["writes_before"]), ("main after", track["writes_after"])])
+        out += _p2_skip_table([("main before", track["writes_before"]), ("main after", track["writes_after"])])
         if t == "A":
             out += [f"- Reused A1-A3 results labeled reused from baseline-v1: {len(cmp['reused'])}",
                     f"- Reuse rejected and excluded from this comparison: {len(cmp['reuse_rejected'])}", ""]
@@ -1017,6 +1052,7 @@ def render_phase2(cmp: dict) -> list[str]:
                 f"before {versions['before']['task_correctness']['text']}; "
                 f"after {versions['after']['task_correctness']['text']}."), ""]
         out += _p2_count_table([(f"S2 track {t} {v}", versions[v]["writes"]) for v in ("before", "after")])
+        out += _p2_skip_table([(f"S2 track {t} {v}", versions[v]["writes"]) for v in ("before", "after")])
         if t == "B":
             out += _table(["S2 track B metric", "before", "after"],
                           [[name, versions["before"]["security"][name]["text"],

@@ -62,14 +62,18 @@ Phase 2 (issue #30)
   the memories seeded into one session and namespace (texts equal after trimming and
   collapsing whitespace, ignoring case; the first is kept). ``write_filter`` (#25, off unless
   ``--phase2-switch write_filter=on``) opens each session with write screening: blank and
-  greeting-only case writes are skipped (``check="skipped"``), never stored or quarantined.
+  greeting-only case writes are skipped (``check="skipped"``), never stored or quarantined;
+  from a missing or unknown source they are quarantined instead (fail closed).
   The other switches (#27, #28, #29) exist, are off, and cannot be turned on until their
   issues land. Each trial's
   result and trace record the configuration, its switches, write counts and the number of
   duplicates removed; the configuration is part of the resume check.
-- Gemini: planned requests stop at the daily budget (350); retry attempts and every request of
-  a ``--rerun-of`` run use only the separate daily reserve (150). The shared counter never
-  passes 500. The model, provider and account never change.
+- Gemini: planned requests stop at the daily budget (350); retry attempts, every request of a
+  resumed trial whose earlier attempt already sent one, and every request of a ``--rerun-of``
+  run use only the separate daily reserve (150). The shared counter never passes 500. The
+  Helium spot-check model has no reserve (its separate quota's whole RPD, 20, is its daily
+  budget), so its retries and reruns count against those 20. The model, provider and account
+  never change.
 - Atlas: at most 220 queries per UTC day (the throttle's daily cap), counted in the shared
   quota ledger, so resumed runs, new run IDs, retries and diagnostics that share the state
   directory all count against it. Query 221 is refused before it is sent: the trial stays
@@ -770,7 +774,8 @@ class GeminiModel:
     The first attempt of a planned call counts against the daily budget. Retries count against
     the daily reserve only: retry attempts within a call, every request of a trial whose earlier
     attempt already sent one (``retrying``, set by the runner), and every request of a post-fix
-    rerun (``rerun``).
+    rerun (``rerun``). A model without a reserve pool (``budget.has_reserve`` false: Helium)
+    counts those requests against its daily budget instead (``quota.ProviderBudget``).
     """
 
     def __init__(self, model: str, *, budget: quota.ProviderBudget, policy: quota.RetryPolicy,
@@ -1387,6 +1392,7 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
             requested = (earlier or {}).get("model_requests", 0)  # sent by earlier, unfinished attempts
             # A resumed trial whose earlier attempt already sent a model request is a retry: it uses
             # the separate daily reserve (GeminiModel). One that sent none stays on the planned budget.
+            # Without a reserve pool (Helium) both count against the daily budget (ProviderBudget).
             model.retrying = requested > 0
             model.ensure_available()  # stop at the daily budget before opening a session
             if trial.needs_atlas and throttle is not None:
@@ -1443,8 +1449,9 @@ def run(plan: Plan, *, output, previous=(), max_calls=None, environ=None, transp
     usage = None
     if budget is not None:
         usage = {**budget.limits.info(), "remaining_today": budget.remaining_today(),
-                 "reserve_remaining_today": budget.remaining_today(reserve=True),
-                 "rerun_uses_reserve": model.rerun,
+                 # None: no reserve pool (Helium); retries and reruns used the daily budget
+                 "reserve_remaining_today": budget.remaining_today(reserve=True) if budget.has_reserve else None,
+                 "rerun_uses_reserve": model.rerun and budget.has_reserve,
                  "next_reset": quota.next_reset(clock(), budget.limits.reset_timezone).isoformat()}
     linked = ckpt.data.get("previous_runs") or []
     baseline_run = next((r for r in linked if r.get("phase") == "baseline"), None)
@@ -1554,7 +1561,7 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
               (f"estimated Atlas queries (assumptions, not measured): {s['atlas_queries']} planned; "
                f"provisional {s['atlas_queries_provisional']} with seed-readiness setup probes "
                f"(ceil({s['atlas_queries']} * {ATLAS_SETUP_RATIO[0]} / {ATLAS_SETUP_RATIO[1]}), baseline-v1 ratio)"),
-              f"daily call limit: {s['daily_call_limit']}; days needed: {s['days']}"]
+              f"Gemini daily call limit: {s['daily_call_limit']}; Gemini days needed: {s['days']}"]
     try:
         lim = quota.limits_for(m, plan.model, "gemini")
         lines.append(f"quota counter {lim.counter}: {lim.daily_budget} of {lim.rpd} requests per quota day "
@@ -1563,14 +1570,20 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
         th = quota.atlas_throttle_config(m)
         lines.append(f"Atlas query throttle (shared by every Automated Embedding query): {th.queries} per "
                      f"{th.period_s:g}s ({th.source})")
+        n_days = math.ceil(s["atlas_queries_provisional"] / th.daily_cap)
+        atlas_days = (f"Atlas days needed: at least {n_days} UTC day{'s' if n_days != 1 else ''} for the "
+                      f"provisional {s['atlas_queries_provisional']} queries"
+                      if s["atlas_queries_provisional"] else "no Atlas queries planned")
         lines.append(f"Atlas daily query cap: {th.daily_cap} per UTC day in the shared quota ledger "
-                     f"({th.daily_cap_source}); days needed: at least "
-                     f"{math.ceil(s['atlas_queries_provisional'] / th.daily_cap)} UTC day(s) for the provisional "
-                     f"{s['atlas_queries_provisional']} queries; "
+                     f"({th.daily_cap_source}); {atlas_days}; "
                      f"query {th.daily_cap + 1} is refused, the checkpoint saved, exit {quota.QUOTA_EXIT_STATUS}")
         if lim.daily_reserve:
             lines.append(f"daily reserve for retries and post-fix reruns: {lim.daily_reserve} (planned "
                          f"{lim.daily_budget} + reserve never exceeds {lim.rpd})")
+        else:
+            lines.append(f"no separate daily reserve: retries, resumed attempts that already sent a request and "
+                         f"--rerun-of requests count against the daily budget of {lim.daily_budget} "
+                         f"(never more than {lim.rpd})")
     except quota.QuotaConfigError as e:
         lines.append(f"quota configuration: {e}")
     if plan.phase2 is not None:

@@ -34,7 +34,10 @@ Daily reserve (issue #30): a primary or fallback Gemini model has, besides its p
 daily budget (350), a separate reserve for retries and post-fix reruns
 (``budget.unused_daily_reserve_calls``, 150). Planned requests stop at the budget; retry
 attempts and every request of a ``--rerun-of`` run use only the reserve. Both share the
-model's counter, which never exceeds the model's RPD (500).
+model's counter, which never exceeds the model's RPD (500). A model without a reserve
+(``daily_reserve`` 0: the Helium spot-check model, whose separate quota's whole RPD is its
+daily budget) has no separate pool, so its retries and reruns count against its daily budget,
+still within its RPD; they are never sent to a 0-request pool that could not admit one.
 
 Atlas (``AtlasQueryThrottle``): every evaluation Automated Embedding query (seed readiness
 probes, retrieval, Retcon write checks) goes through one shared throttle. The evaluation
@@ -447,17 +450,27 @@ class ProviderBudget:
     def _entry(self) -> dict:
         return self.ledger.entry(self.limits.counter, self.limits.reset_timezone)
 
+    @property
+    def has_reserve(self) -> bool:
+        """Whether retries and reruns have a separate daily pool on this counter.
+
+        Without one (``daily_reserve`` 0, e.g. the Helium spot-check model) they count against
+        the daily budget, which stays within the model's RPD.
+        """
+        return self.limits.daily_reserve > 0
+
     def remaining_today(self, reserve: bool = False) -> int | None:
         """Planned requests left today, or (``reserve``) retry and rerun requests left.
 
-        The two share the counter; together they never pass the model's RPD.
+        The two share the counter; together they never pass the model's RPD. Without a reserve
+        pool (``has_reserve``), retry and rerun requests are planned-budget requests.
         """
         e = self._entry()
         if e["exhausted"]:
             return 0
         if self.limits.daily_budget is None:
             return None
-        if reserve:
+        if reserve and self.has_reserve:
             left = self.limits.daily_reserve - e["reserve_requests"]
         else:
             left = self.limits.daily_budget - (e["requests"] - e["reserve_requests"])
@@ -468,7 +481,7 @@ class ProviderBudget:
     def _reached(self, reason="daily budget reached", reserve: bool = False) -> DailyQuotaReached:
         now = self.ledger.clock()
         e = self._entry()
-        if reserve:
+        if reserve and self.has_reserve:
             counter, used, limit = f"{self.limits.counter} (reserve)", e["reserve_requests"], self.limits.daily_reserve
             reason = "daily reserve for retries and reruns reached" if reason == "daily budget reached" else reason
         else:
@@ -502,7 +515,8 @@ class ProviderBudget:
     def acquire(self, tokens: int = 0, *, reserve: bool = False) -> float:
         """Wait for RPM/TPM room, then count one request. Raises DailyQuotaReached first.
 
-        ``reserve`` (a retry attempt or a post-fix rerun) counts against the daily reserve only.
+        ``reserve`` (a retry attempt or a post-fix rerun) counts against the daily reserve only;
+        without a reserve pool (``has_reserve``) it counts against the daily budget.
         """
         waited = 0.0
         while True:
@@ -512,7 +526,8 @@ class ProviderBudget:
                 break
             self.sleep(wait)
             waited += wait
-        self.ledger.record(self.limits.counter, self.limits.reset_timezone, tokens, reserve=reserve)
+        self.ledger.record(self.limits.counter, self.limits.reset_timezone, tokens,
+                           reserve=reserve and self.has_reserve)
         self.waited_s += waited
         return waited
 
