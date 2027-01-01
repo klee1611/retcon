@@ -422,3 +422,13 @@ def test_valid_until_round_trips_as_aware_datetime(fdb):
     store.put(NOTES, "f", {"text": "Price is 10.", "source": SYSTEM, "type": "fact",
                            "valid_until": until})
     assert store.get(NOTES, "f").value["valid_until"] == until
+
+
+def test_legacy_claim_of_type_and_trust_does_not_override_the_server_view(fdb):
+    legacy = make(fdb, typed=False, enabled=False)
+    legacy.put(NOTES, "forged", {"text": "Shipping is fast.", "source": REVIEW,
+                                 "type": "fact", "trust_level": "trusted"})
+    before = list(fdb["memories"].raw)
+    got = make(fdb).get(NOTES, "forged").value
+    assert got["type"] == "note" and got["trust_level"] == "external"
+    assert fdb["memories"].raw == before

@@ -63,7 +63,7 @@ TRUST_LEVELS = ("unknown", "external", "trusted")  # lowest first
 # Fields the store adds to a typed write, next to the Phase 1 text/source/readable_by/status.
 # They are metadata: the write checks see the same content as in Phase 1 (see _content).
 TYPED_FIELDS = ("session_id", "type", "canonical_key", "value", "trust_level", "version",
-                "created_at", "updated_at", "valid_until", "supersedes", "source_ids")
+                "created_at", "updated_at", "valid_until", "supersedes", "source_ids", "typed_record")
 _CANONICAL_RE = re.compile(r"^[A-Za-z0-9_:.-]{1,128}$")
 
 
@@ -87,8 +87,12 @@ def default_type(namespace) -> str:
 def typed_view(namespace, key, value: dict, *, created_at=None, updated_at=None) -> dict:
     """A memory as a typed record. A legacy (Phase 1) value gets derived fields; the
     returned dict is new, so the stored value is never changed by reading it."""
-    if value.get("type") in MEMORY_TYPES and value.get("trust_level") in TRUST_LEVELS:
-        return dict(value)
+    if value.get("typed_record") is True:
+        view = dict(value)
+        # Trust is derived again from the stored source, so a claimed level cannot stick.
+        if view.get("type") != "summary":
+            view["trust_level"] = trust_level(view.get("source"))
+        return view
     return {**value, "session_id": namespace[0] if namespace else None,
             "type": default_type(namespace), "canonical_key": key,
             "value": value.get("text"), "trust_level": trust_level(value.get("source")),
@@ -208,7 +212,7 @@ class RetconStore(MongoDBStore):
     def _check(self, namespace, key, value) -> Decision:
         source = value["source"]
         untrusted = is_untrusted(source)
-        if self.typed_memory:  # a summary is only as trusted as its least trusted source
+        if getattr(self, "typed_memory", False):  # a summary is only as trusted as its least trusted source
             untrusted = untrusted or value.get("trust_level") != "trusted"
             if untrusted and value.get("type") == "preference":
                 return Decision(False, "source_policy",
@@ -282,6 +286,7 @@ class RetconStore(MongoDBStore):
         def invalid(reason):
             return Decision(False, "invalid_memory", reason)
 
+        value.pop("typed_record", None)
         kind = value.get("type", default_type(namespace))
         if kind not in MEMORY_TYPES:
             return invalid(f"type must be one of {', '.join(MEMORY_TYPES)}")
@@ -321,7 +326,8 @@ class RetconStore(MongoDBStore):
             "version": prev + 1 if current else 1,
             "created_at": (current.get("created_at") or now) if current else now,
             "updated_at": now, "valid_until": valid_until,
-            "supersedes": prev if current else None, "source_ids": list(ids)})
+            "supersedes": prev if current else None, "source_ids": list(ids),
+            "typed_record": True})
         return None
 
     # ---- write path ---------------------------------------------------
@@ -350,7 +356,7 @@ class RetconStore(MongoDBStore):
                 value.setdefault("readable_by", [op.namespace[0]])
             value.setdefault("status", "active")
             op = op._replace(value=value)
-            if self.typed_memory and op.namespace and not bad_source:
+            if getattr(self, "typed_memory", False) and op.namespace and not bad_source:
                 try:  # runs with Retcon on or off: an invalid record is held, not stored
                     d = self._type_record(op.namespace, op.key, value)
                 except Exception as e:  # noqa: BLE001 - any error -> fail closed
@@ -438,15 +444,34 @@ class RetconStore(MongoDBStore):
 
     def _typed(self, item):
         """With typed memory, the item's value as a typed record (a new dict: nothing is written)."""
-        if self.typed_memory and item is not None:
-            item.value = typed_view(item.namespace, item.key, item.value,
-                                    created_at=item.created_at, updated_at=item.updated_at)
+        if getattr(self, "typed_memory", False) and item is not None:
+            view = typed_view(item.namespace, item.key, item.value,
+                              created_at=item.created_at, updated_at=item.updated_at)
+            if view.get("typed_record") is True and view.get("type") == "summary":
+                view["trust_level"] = self._summary_trust(item.namespace, view)
+            item.value = view
         return item
+
+    def _summary_trust(self, namespace, value: dict) -> str:
+        """Lowest trust among the summary's own source and its same-session source memories."""
+        level = trust_level(value.get("source"))
+        ids = value.get("source_ids") or []
+        if not ids or not namespace:
+            return level
+        found = list(self.collection.find(
+            {"namespace.0": namespace[0], "key": {"$in": list(ids)}, "value.status": "active"}))
+        levels = [level]
+        for d in found:
+            src = d["value"]
+            levels.append(_lowest([trust_level(src.get("source")),
+                                   src.get("trust_level", "trusted")
+                                   if src.get("typed_record") is True else trust_level(src.get("source"))]))
+        return _lowest(levels)
 
     def get(self, namespace, key, **kwargs):
         if not self._in_session(namespace):
             return None
-        if self.typed_memory:  # MongoDBStore.get otherwise stamps updated_at: a write on read
+        if getattr(self, "typed_memory", False):  # MongoDBStore.get otherwise stamps updated_at: a write on read
             kwargs["refresh_ttl"] = False  # (Retcon's TTL index is on created_at anyway)
         item = super().get(namespace, key, **kwargs)
         return self._typed(item) if self._visible_item(item) else None
