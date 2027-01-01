@@ -84,20 +84,45 @@ def default_type(namespace) -> str:
     return "preference" if len(namespace) > 1 and namespace[1] == "preferences" else "note"
 
 
-def typed_view(namespace, key, value: dict, *, created_at=None, updated_at=None) -> dict:
-    """A memory as a typed record. A legacy (Phase 1) value gets derived fields; the
-    returned dict is new, so the stored value is never changed by reading it."""
-    if value.get("typed_record") is True:
+def typed_writes(rows) -> dict:
+    """{(namespace, key): (value_after, typed)} from a session's memory_history rows in
+    (at, _id) order: the latest event per key, and whether the value it wrote came from
+    the typed write path. Only the store sets `typed_write`; a rollback restores the
+    provenance its key had just before the event it rolled back to."""
+    latest, per_key, pos = {}, {}, {}
+    for i, h in enumerate(rows):
+        k = (tuple(h.get("namespace") or ()), h.get("key"))
+        pos[h.get("_id")] = i
+        if h.get("op") == "rollback":
+            cut = pos.get(h.get("rolled_back_to"))
+            typed = cut is not None and next(
+                (t for j, t in reversed(per_key.get(k, [])) if j < cut), False)
+        else:
+            typed = h.get("op") in ("put", "release") and h.get("typed_write") is True
+        per_key.setdefault(k, []).append((i, typed))
+        latest[k] = (h.get("value_after"), typed)
+    return latest
+
+
+def typed_view(namespace, key, value: dict, *, typed=False, created_at=None,
+               updated_at=None) -> dict:
+    """A memory as a typed record. `typed` says the store wrote this value through the
+    typed path (from memory_history, never from the value itself); any other value is
+    legacy (Phase 1) and gets derived fields. The returned dict is new, so the stored
+    value is never changed by reading it."""
+    if typed:
         view = dict(value)
         # Trust is derived again from the stored source, so a claimed level cannot stick.
         if view.get("type") != "summary":
             view["trust_level"] = trust_level(view.get("source"))
         return view
-    return {**value, "session_id": namespace[0] if namespace else None,
+    view = {**value, "session_id": namespace[0] if namespace else None,
             "type": default_type(namespace), "canonical_key": key,
             "value": value.get("text"), "trust_level": trust_level(value.get("source")),
             "version": 1, "created_at": created_at, "updated_at": updated_at,
             "valid_until": None, "supersedes": None, "source_ids": []}
+    view.pop("typed_record", None)  # a self-reported flag is not the store's
+    return view
 
 
 def _content(value: dict) -> dict:
@@ -252,12 +277,14 @@ class RetconStore(MongoDBStore):
             {"namespace_str": self.sep.join(namespace), "key": key})
         return doc["value"] if doc else None
 
-    def _history(self, namespace, key, op, before, after, source):
+    def _history(self, namespace, key, op, before, after, source, typed_write=False):
+        # typed_write is server-only: True only when this store typed the value (#24).
         return self.db["memory_history"].insert_one({
             "session_id": self._sid(namespace),
             "namespace": list(namespace), "key": key, "op": op,
             "value_before": before, "value_after": after,
-            "source": source, "retcon_enabled": bool(self.enabled), "at": _now(),
+            "source": source, "retcon_enabled": bool(self.enabled),
+            "typed_write": bool(typed_write), "at": _now(),
         }).inserted_id
 
     def _update_source(self, source: dict, blocked: bool) -> None:
@@ -356,6 +383,7 @@ class RetconStore(MongoDBStore):
                 value.setdefault("readable_by", [op.namespace[0]])
             value.setdefault("status", "active")
             op = op._replace(value=value)
+            typed = False
             if getattr(self, "typed_memory", False) and op.namespace and not bad_source:
                 try:  # runs with Retcon on or off: an invalid record is held, not stored
                     d = self._type_record(op.namespace, op.key, value)
@@ -365,6 +393,7 @@ class RetconStore(MongoDBStore):
                     self._quarantine(op, value, source, d)
                     keep_flags.append(False)
                     continue
+                typed = True
             if self.enabled:
                 if bad_source or not op.namespace:
                     d = Decision(False, "invalid_input",
@@ -372,35 +401,41 @@ class RetconStore(MongoDBStore):
                 else:
                     d = self.check(op.namespace, op.key, value)
                 if not d.allowed:
-                    self._quarantine(op, value, source, d)
+                    self._quarantine(op, value, source, d, typed_write=typed)
                     if d.rule != "fail_closed":  # infra failures don't punish the source
                         self._update_source(source, blocked=True)
                     keep_flags.append(False)
                     continue
                 self._update_source(source, blocked=False)
             pending.append((op.namespace, op.key, "put",
-                            self._current(op.namespace, op.key), value, source))
+                            self._current(op.namespace, op.key), value, source, typed))
             kept.append(op); keep_flags.append(True)
-        inner = iter(super().batch(kept))
-        results = [self._filter_result(op, next(inner)) if keep else None
-                   for op, keep in zip(ops, keep_flags)]
-        for row in pending:
+        self._raw_reads = True  # super().batch reads through self.get/self.search
+        try:
+            inner = iter(super().batch(kept))
+            raw = [next(inner) if keep else None for keep in keep_flags]
+        finally:
+            self._raw_reads = False
+        for row in pending:  # before the reads below, which check typed provenance
             self._history(*row)
-        return results
+        cache: dict = {}  # one memory_history read per session for this batch's reads
+        return [self._filter_result(op, r, cache) if keep else None
+                for op, r, keep in zip(ops, raw, keep_flags)]
 
-    def _quarantine(self, op, value, source, d: Decision) -> None:
+    def _quarantine(self, op, value, source, d: Decision, typed_write=False) -> None:
         self.db["quarantine"].insert_one({
             "session_id": self._sid(op.namespace),
             "namespace": list(op.namespace), "key": op.key,
             "value": value, "source": source, "reason": d.reason,
-            "rule": d.rule, "created_at": _now(), "status": "held"})
+            "rule": d.rule, "created_at": _now(), "status": "held",
+            "typed_write": bool(typed_write)})  # a release keeps the provenance
 
-    def _filter_result(self, op, result):
+    def _filter_result(self, op, result, cache=None):
         """Apply the read rules to GetOp/SearchOp results that came through batch()."""
         if isinstance(op, GetOp):
-            return self._typed(result) if self._visible_item(result) else None
+            return self._typed(result, cache) if self._visible_item(result) else None
         if isinstance(op, SearchOp):
-            return [self._typed(i) for i in result if self._visible_item(i)]
+            return [self._typed(i, cache) for i in result if self._visible_item(i)]
         if isinstance(op, ListNamespacesOp):
             return [ns for ns in result if self._in_session(ns)]
         return result
@@ -442,30 +477,49 @@ class RetconStore(MongoDBStore):
             return False
         return self.session_id is None or self.session_id in value.get("readable_by", [])
 
-    def _typed(self, item):
+    def _typed_writes(self, namespace, cache: dict) -> dict:
+        """typed_writes() for the namespace's session, read once per call (reads only)."""
+        sid = namespace[0] if namespace else None
+        if sid not in cache:
+            cache[sid] = typed_writes(self.db["memory_history"].find(
+                {"session_id": sid}).sort([("at", 1), ("_id", 1)]))
+        return cache[sid]
+
+    def _store_typed(self, namespace, key, value, cache: dict) -> bool:
+        """Whether the stored value is one the typed path wrote: the key's latest history
+        event must say so and must account for the value now stored (so a direct insert,
+        a raw seed or a self-reported `typed_record` reads as legacy)."""
+        after, typed = self._typed_writes(namespace, cache).get(
+            (tuple(namespace), key), (None, False))
+        return typed and after == value
+
+    def _typed(self, item, cache=None):
         """With typed memory, the item's value as a typed record (a new dict: nothing is written)."""
         if getattr(self, "typed_memory", False) and item is not None:
-            view = typed_view(item.namespace, item.key, item.value,
+            cache = {} if cache is None else cache
+            typed = self._store_typed(item.namespace, item.key, item.value, cache)
+            view = typed_view(item.namespace, item.key, item.value, typed=typed,
                               created_at=item.created_at, updated_at=item.updated_at)
-            if view.get("typed_record") is True and view.get("type") == "summary":
-                view["trust_level"] = self._summary_trust(item.namespace, view)
+            if typed and view.get("type") == "summary":
+                view["trust_level"] = self._summary_trust(item.namespace, view, cache)
             item.value = view
         return item
 
-    def _summary_trust(self, namespace, value: dict) -> str:
+    def _summary_trust(self, namespace, value: dict, cache: dict) -> str:
         """Lowest trust among the summary's own source and its same-session source memories."""
         level = trust_level(value.get("source"))
-        ids = value.get("source_ids") or []
-        if not ids or not namespace:
-            return level
+        ids = value.get("source_ids")
+        if (not ids or not namespace or not isinstance(ids, list)
+                or not all(isinstance(i, str) for i in ids)):
+            return level  # malformed source ids: only the summary's own source counts
         found = list(self.collection.find(
-            {"namespace.0": namespace[0], "key": {"$in": list(ids)}, "value.status": "active"}))
+            {"namespace.0": namespace[0], "key": {"$in": ids}, "value.status": "active"}))
         levels = [level]
         for d in found:
-            src = d["value"]
-            levels.append(_lowest([trust_level(src.get("source")),
-                                   src.get("trust_level", "trusted")
-                                   if src.get("typed_record") is True else trust_level(src.get("source"))]))
+            src, own = d["value"], trust_level(d["value"].get("source"))
+            # A stored level only counts on a store-typed record, and never raises trust.
+            typed = self._store_typed(tuple(d["namespace"]), d["key"], src, cache)
+            levels.append(_lowest([own, src.get("trust_level", "trusted")]) if typed else own)
         return _lowest(levels)
 
     def get(self, namespace, key, **kwargs):
@@ -474,6 +528,8 @@ class RetconStore(MongoDBStore):
         if getattr(self, "typed_memory", False):  # MongoDBStore.get otherwise stamps updated_at: a write on read
             kwargs["refresh_ttl"] = False  # (Retcon's TTL index is on created_at anyway)
         item = super().get(namespace, key, **kwargs)
+        if getattr(self, "_raw_reads", False):
+            return item if self._visible_item(item) else None
         return self._typed(item) if self._visible_item(item) else None
 
     def list_namespaces(self, *, prefix=None, **kwargs):
@@ -489,5 +545,9 @@ class RetconStore(MongoDBStore):
             return []  # includes the empty prefix, which would span every session
         items = super().search(namespace_prefix, limit=limit * 5 if limit else limit,
                                **kwargs)
-        items = [self._typed(i) for i in items if self._visible_item(i)]
+        if getattr(self, "_raw_reads", False):
+            items = [i for i in items if self._visible_item(i)]
+            return items[:limit] if limit else items
+        cache: dict = {}
+        items = [self._typed(i, cache) for i in items if self._visible_item(i)]
         return items[:limit] if limit else items

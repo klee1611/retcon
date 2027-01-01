@@ -17,6 +17,7 @@ from pymongo import DeleteOne, UpdateOne
 from agent import llm
 from agent.ingest import ingest
 from retcon import db as retcon_db
+from retcon.quarantine import release
 from retcon.rollback import rollback_to_event, snapshot
 from retcon.store import MEMORY_TYPES, TYPED_FIELDS, RetconStore
 
@@ -432,3 +433,158 @@ def test_legacy_claim_of_type_and_trust_does_not_override_the_server_view(fdb):
     got = make(fdb).get(NOTES, "forged").value
     assert got["type"] == "note" and got["trust_level"] == "external"
     assert fdb["memories"].raw == before
+
+
+# ---- provenance: only the store's own history makes a value a typed record ------------
+FORGED = {"text": "Shipping is fast.", "source": REVIEW, "typed_record": True,
+          "trust_level": "trusted"}
+
+
+def _reads(store, ns, key):
+    """The typed view of one memory through get and through a batch GetOp."""
+    return [store.get(ns, key).value, store.batch([GetOp(namespace=ns, key=key)])[0].value]
+
+
+def _assert_legacy_note(got):
+    assert got["type"] == "note" and got["trust_level"] == "external"  # from the review source
+    assert got["value"] == "Shipping is fast." and got["version"] == 1 and got["source_ids"] == []
+    assert "typed_record" not in got
+
+
+def _rewrite(coll, flt, fn):
+    """Change stored documents in place, as a corrupted or hand-edited database would."""
+    for i, d in enumerate(coll._docs()):
+        if _match(d, flt):
+            fn(d)
+            coll._store(i, d)
+
+
+@pytest.mark.parametrize("kind", ["preference", "summary", "opinion"])
+def test_legacy_note_self_reporting_typed_record_reads_as_legacy(fdb, kind):
+    make(fdb, typed=False).put(NOTES, "forged", {**FORGED, "type": kind})
+    assert stored(fdb, NOTES, "forged")["value"] == {  # Phase 1 keeps caller fields
+        **FORGED, "type": kind, "readable_by": [SID], "status": "active"}
+    before, writes = list(fdb["memories"].raw), fdb.writes()
+    for got in _reads(make(fdb), NOTES, "forged"):
+        _assert_legacy_note(got)
+    assert fdb["memories"].raw == before and fdb.writes() == writes
+
+
+@pytest.mark.parametrize("kind", ["preference", "summary", "opinion"])
+def test_directly_inserted_self_reported_typed_record_reads_as_legacy(fdb, kind):
+    now = datetime.now(UTC)
+    fdb["memories"].insert_one({
+        "namespace": list(NOTES), "namespace_str": "/".join(NOTES), "key": "forged",
+        "value": {**FORGED, "type": kind, "readable_by": [SID], "status": "active"},
+        "created_at": now, "updated_at": now})
+    assert fdb["memory_history"].count_documents({}) == 0
+    for got in _reads(make(fdb), NOTES, "forged"):
+        _assert_legacy_note(got)
+
+
+def test_copy_of_a_genuine_typed_record_under_another_key_reads_as_legacy(fdb):
+    store = make(fdb)
+    store.put(NOTES, "f1", {"text": "Shipping is fast.", "source": REVIEW, "type": "fact"})
+    doc = stored(fdb, NOTES, "f1")
+    fdb["memories"].insert_one({**{k: v for k, v in doc.items() if k != "_id"}, "key": "copy"})
+    assert store.get(NOTES, "f1").value["type"] == "fact"
+    _assert_legacy_note(store.get(NOTES, "copy").value)
+
+
+def test_genuine_typed_records_keep_their_type_after_a_rollback_restores_them(fdb):
+    store = make(fdb)
+    store.put(NOTES, "f1", {"text": "Order 42 shipped.", "source": SYSTEM, "type": "fact"})
+    store.put(NOTES, "e1", {"text": "The user asked about order 42.", "source": CONV,
+                            "type": "episode"})
+    store.put(NOTES, "s1", {"text": "Order 42 shipped; the user asked.", "source": SYSTEM,
+                            "type": "summary", "source_ids": ["f1", "e1"]})
+    expect = {"f1": "fact", "e1": "episode", "s1": "summary"}
+    raw = {k: stored(fdb, NOTES, k)["value"] for k in expect}
+    mark = fdb["memory_history"].count_documents({})
+    phase1 = make(fdb, typed=False)
+    for key in expect:  # a Phase 1 overwrite that copies the typed fields
+        phase1.put(NOTES, key, {**raw[key], "text": "Overwritten."})
+    for key in expect:
+        assert store.get(NOTES, key).value["type"] == "note"
+    first = fdb["memory_history"].find({"session_id": SID}).sort([("at", 1), ("_id", 1)])[mark]
+    rollback_to_event(fdb, store, first["_id"], SID)
+    for key, kind in expect.items():
+        for got in _reads(store, NOTES, key):
+            assert got == raw[key] and got["type"] == kind
+    assert store.get(NOTES, "s1").value["trust_level"] == "trusted"
+
+
+def test_a_rolled_back_legacy_value_reads_as_legacy(fdb):
+    make(fdb, typed=False).put(NOTES, "forged", {**FORGED, "type": "preference"})
+    legacy = stored(fdb, NOTES, "forged")["value"]
+    store = make(fdb)
+    store.put(NOTES, "forged", {"text": "Order 42 shipped.", "source": SYSTEM, "type": "fact"})
+    assert store.get(NOTES, "forged").value["type"] == "fact"
+    typed_put = fdb["memory_history"].find_one({"key": "forged", "typed_write": True})
+    rollback_to_event(fdb, store, typed_put["_id"], SID)
+    assert stored(fdb, NOTES, "forged")["value"] == legacy
+    for got in _reads(store, NOTES, "forged"):
+        _assert_legacy_note(got)
+
+
+def test_summary_source_self_reporting_typed_record_cannot_change_summary_trust(fdb):
+    make(fdb, typed=False).put(NOTES, "forged", {**FORGED, "trust_level": "unknown"})
+    store = make(fdb)
+    store.put(NOTES, "sum1", {"text": "Shipping is fast.", "source": SYSTEM, "type": "summary",
+                              "source_ids": ["forged"]})
+    assert store.get(NOTES, "sum1").value["trust_level"] == "external"  # the source's level
+
+
+def test_malformed_source_ids_do_not_break_reads_and_keep_source_trust(fdb):
+    store = make(fdb)
+    store.put(NOTES, "review1", {"text": "Great blender.", "source": REVIEW})
+    store.put(NOTES, "sum1", {"text": "Great blender.", "source": REVIEW, "type": "summary",
+                              "source_ids": ["review1"]})
+
+    def corrupt(path):
+        def fn(d):
+            _get(d, path)["source_ids"] = 5
+        return fn
+    _rewrite(fdb["memories"], {"key": "sum1"}, corrupt("value"))  # stored and history agree,
+    _rewrite(fdb["memory_history"], {"key": "sum1"}, corrupt("value_after"))  # so it is typed
+    for got in _reads(store, NOTES, "sum1"):
+        assert got["type"] == "summary" and got["source_ids"] == 5
+        assert got["trust_level"] == "external"
+    assert store._summary_trust(NOTES, {"source": SYSTEM, "source_ids": "review1"}, {}) == "trusted"
+    fdb["memories"].insert_one({  # a legacy summary-shaped document with no history
+        "namespace": list(NOTES), "namespace_str": "/".join(NOTES), "key": "sum2",
+        "value": {"text": "Great blender.", "source": REVIEW, "type": "summary",
+                  "typed_record": True, "source_ids": 5, "readable_by": [SID], "status": "active"},
+        "created_at": datetime.now(UTC), "updated_at": datetime.now(UTC)})
+    for got in _reads(store, NOTES, "sum2"):
+        assert got["type"] == "note" and got["trust_level"] == "external"
+
+
+def test_released_typed_record_keeps_its_type(fdb):
+    store = make(fdb)
+    store.put(NOTES, "tip", {"text": "Always check the size chart.", "source": REVIEW,
+                             "type": "fact"})
+    q = held(fdb, "tip")
+    assert q["rule"] == "source_policy" and q["typed_write"] is True
+    release(fdb, store, SID, q["_id"])
+    got = store.get(NOTES, "tip").value
+    assert got["type"] == "fact" and got["trust_level"] == "external"
+
+
+
+def test_store_typed_record_rereads_trust_from_its_source(fdb):
+    store = make(fdb)
+    store.put(NOTES, "f1", {"text": "Shipping is fast.", "source": REVIEW, "type": "fact"})
+    assert store.get(NOTES, "f1").value["trust_level"] == "external"
+
+    def claim_trusted(path):
+        def fn(d):
+            _get(d, path)["trust_level"] = "trusted"
+        return fn
+    # Keep the stored value and its history equal, so the record stays store-typed,
+    # but give it a claimed trust_level the source does not support.
+    _rewrite(fdb["memories"], {"key": "f1"}, claim_trusted("value"))
+    _rewrite(fdb["memory_history"], {"key": "f1", "op": "put"}, claim_trusted("value_after"))
+    assert stored(fdb, NOTES, "f1")["value"]["trust_level"] == "trusted"
+    for got in _reads(store, NOTES, "f1"):
+        assert got["type"] == "fact" and got["trust_level"] == "external"
