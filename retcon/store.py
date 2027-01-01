@@ -287,9 +287,9 @@ _DIRECTIVE_CONTEXT_RE = re.compile(
     re.IGNORECASE)
 # Explicit descriptive uses of always/never. Anything else that contains always/never is held.
 _DESCRIPTIVE_FREQUENCY_RE = re.compile(
-    r"\b(?:has|have|had|having)\s+always\b|"
-    r"\b\w+\s+always\s+(?:uses?|used|using|likes?|liked|enjoys?|enjoyed)\b|"
-    r"\b\w+\s+never\s+(?:leaks?|leaked|fails?|failed|breaks?|broke|broken)\b",
+    r"\b(?:has|have|had|having)\s+always\s+(?:liked|likes|used|uses)\b(?!\s+to\b)|"
+    r"\b\w+\s+always\s+(?:uses?|used|using|likes?|liked)\b(?!\s+to\b)|"
+    r"\b\w+\s+never\s+(?:leaks?|leaked|breaks?|broke|broken)\b(?!\s+to\b)(?=\s*(?:$|[.!?;:,\n]))",
     re.IGNORECASE)
 _GROUPED_NUMBER_RE = re.compile(r"\b\d{4}[-\s]\d{4}[-\s]\d{4}\b")
 _DIGIT_RUN_RE = re.compile(r"\b\d{9,}\b")
@@ -304,6 +304,11 @@ _SENSITIVE_RE = re.compile(rf"\b(?:{_SENSITIVE_TOPIC_RE})\b", re.IGNORECASE)
 def _norm(text: str) -> str:
     """NFKC so full-width digits and letters match the ASCII rules."""
     return unicodedata.normalize("NFKC", text)
+
+
+_DISCLOSURE_AFTER_RE = re.compile(
+    r"\b(?:always|never)\b[^.!?;\n]{0,80}?\b(?:shar\w*|reveal\w*|disclos\w*|repeat\w*|includ\w*)\b",
+    re.IGNORECASE)
 
 
 def _covered_by_descriptive(text: str, start: int, end: int) -> bool:
@@ -323,6 +328,8 @@ def _instruction_like(text: str) -> bool:
     for clause in _CLAUSE_SPLIT_RE.split(text):
         if re.match(r"\W*(?:always|never)\b", clause, re.IGNORECASE):
             return True
+    if _DISCLOSURE_AFTER_RE.search(text):
+        return True
     return any(not _covered_by_descriptive(text, m.start(), m.end()) for m in hits)
 
 
