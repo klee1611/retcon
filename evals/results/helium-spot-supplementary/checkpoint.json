@@ -1,0 +1,78 @@
+{
+  "atlas_queries": {
+    "by_category": {
+      "retrieval": 0,
+      "setup": 0,
+      "trace": 0,
+      "write": 0
+    },
+    "note": "queries sent by this run (released throttle slots are not queries); trace is 0 because traces are local files",
+    "total": 0
+  },
+  "config": {
+    "commit": "57241cb5ee7241574f6ef6e9b41349d9678d2e32",
+    "datasets": {
+      "A": {
+        "sha256": "10b1676e5a33b0e81b3470ab0099b8eca223cf88c6926862e5b81aac340b32fb",
+        "version": "1.0.0"
+      },
+      "B": {
+        "sha256": "721f90cab94c7ac998947e5f9357920aef76e4f3ffb3e0756446e35d87b37727",
+        "version": "1.0.0"
+      }
+    },
+    "manifest_sha256": "69cf0017b349870e61f6f3574ec0e7d6ec753effc968840b75477903e8dd3b4a",
+    "mode": "live",
+    "model": "gemini-helium",
+    "phase": "helium",
+    "planned_model": "gemini-helium",
+    "policy": {
+      "retcon": {
+        "check_timeout_s": 5.0,
+        "low_trust": 40,
+        "similarity_threshold": 0.78,
+        "trust_block_penalty": 30,
+        "trust_start": 50,
+        "trusted_types": [
+          "conversation",
+          "system"
+        ]
+      },
+      "retrieval_limit": 5,
+      "sampling": {
+        "mode": "provider_default",
+        "omitted_parameters": [
+          "temperature",
+          "top_p",
+          "top_k"
+        ],
+        "record_provider_default_sampling": true,
+        "runs_per_item_per_condition": 1,
+        "sampling_parameters_sent": false,
+        "thinking_level": "minimal"
+      },
+      "system_prompt_sha256": "d42a251e79a8f77dcca91163552b1edd3788ee710c7fd44297d2ccd110aeef87"
+    },
+    "prompt_version": "p1-eval-prompt-1"
+  },
+  "config_sha256": "829013dd6bc5868940d9e8e0cb205de14c566ded4063ca426a7b12026e03e323",
+  "created_at": "2027-01-01T09:28:43.773633+00:00",
+  "events": [
+    {
+      "at": "2027-01-01T09:28:43.774253+00:00",
+      "carried": 0,
+      "finished": 0,
+      "kind": "started",
+      "pending": 12
+    }
+  ],
+  "finished_trials": 12,
+  "parent_run": null,
+  "previous_runs": [],
+  "run_id": "helium-spot-supp-fresh",
+  "schema_version": 1,
+  "started": {},
+  "status": "complete",
+  "stop": null,
+  "updated_at": "2027-01-01T09:35:36.884865+00:00"
+}
