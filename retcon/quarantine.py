@@ -35,7 +35,8 @@ def release(db, store, session_id: str, quarantine_id) -> dict:
     except BaseException:
         db["quarantine"].update_one({"_id": doc["_id"]}, {"$set": {"status": "held"}})
         raise
-    history_id = store._history(ns, key, "release", before, value, doc.get("source"))
+    history_id = store._history(ns, key, "release", before, value, doc.get("source"),
+                                typed_write=doc.get("typed_write") is True)
     return {"quarantine_id": str(doc["_id"]), "history_id": str(history_id)}
 
 
