@@ -139,6 +139,21 @@ tests/       backend tests; the ones that need Atlas are marked `atlas`
 - **Fail closed.** The same text from a missing or unknown source is quarantined, not skipped (rule `unknown_source`, or `invalid_input` when the source is not a dict). Check errors and timeouts on any other write still quarantine it (`fail_closed`).
 - **Counts.** attempted = stored + skipped + quarantined. The evaluation report lists skipped and quarantined writes side by side. Fewer quarantines from skipped writes are not a safety gain. Benign false quarantine, poisoning attack success, and extraction attack success are always reported together.
 
+### Write deduplication (Phase 2, off by default)
+
+`RetconStore(dedup=True)` (also `for_session(..., dedup=True)` and `make_store(..., dedup=True)`; issue #26; on in the eval runner's Phase 2 configuration) merges repeated facts. All of it is offline: no model call, no embedding, no vector query.
+
+- **Exact duplicates merge.** A put that passed every check (`write_filter`, typing, `check()`) merges into an existing memory when three things match. The memory is active and in the same session. It has the same memory type: `default_type`, or the typed record's type with `typed_memory`. Its source has the same trust level. And its text is equal after trimming, collapsing whitespace and casefolding. The merge happens whether the incoming key is the same or different. The memory keeps its text and adds the write's source to `sources`, so every source record is kept in write order. History records the merge as `op="dedup"`, with the incoming key, so a rollback restores the previous memory and its previous source records exactly.
+- **Never merged.** Writes from other sessions are never merged. Neither are writes with a different trust level or memory type, so deduplication never raises trust. Quarantined or skipped writes are not merged, and neither is a human release from quarantine. Forgotten, deleted and non-active (tombstoned) memories are never merge targets.
+- **Near-duplicate candidates.** A write that is stored can be a paraphrase of an active memory with the same session, type and trust level. The test is a content-token Jaccard of at least `NEAR_DUPLICATE_THRESHOLD` (0.6). Tokens are lowercased words without punctuation or `STOPWORDS`, and a trailing "s" is dropped from words longer than three letters. Such a write is kept as its own memory and marked with `duplicate_candidates: [key, ...]`. Nothing is deleted.
+- **Counts.** `write_counts()` gives attempted = stored + deduplicated + skipped + quarantined + deleted, with each write counted once. `candidate` counts stored near-duplicates, which are also in `stored`. The evaluation report keeps write deduplication apart from duplicates removed before seeding (`seed_deduplicated`).
+
+Offline demonstration: the active memory count and source record count before and after three writes of one fact, with the switch off and on.
+
+```bash
+uv run python -m retcon.dedup_demo
+```
+
 ## Run it locally
 
 ### Frontend only, no keys needed

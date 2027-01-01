@@ -3,7 +3,7 @@ from bson import ObjectId
 from bson.errors import InvalidId
 from langgraph.store.base import PutOp
 
-from retcon.store import _now
+from retcon.store import DEDUP_OP, _now
 
 _ORDER = [("at", 1), ("_id", 1)]
 
@@ -44,8 +44,11 @@ def rollback_to_event(db, store, history_id, session_id: str, *, preview: bool =
     target: dict = {}  # (ns, key) -> value before the event (None = absent)
     for h in rows[:cut]:
         target[(tuple(h["namespace"]), h["key"])] = h["value_after"]
-    for h in rows[cut:]:  # keys first written at/after the event did not exist then
-        target.setdefault((tuple(h["namespace"]), h["key"]), None)
+    for h in rows[cut:]:  # keys first written at/after the event did not exist then,
+        # except a memory a dedup merge (#26) wrote into: it held the merge's value_before
+        # (for example a seeded memory with no earlier history)
+        before = h.get("value_before") if h.get("op") == DEDUP_OP else None
+        target.setdefault((tuple(h["namespace"]), h["key"]), before)
 
     current = snapshot(db, session_id)
     diff = {"history_id": str(target_id), "added": [], "removed": [], "changed": []}

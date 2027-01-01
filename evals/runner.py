@@ -60,7 +60,10 @@ Phase 2 (issue #30)
   configuration; "after" trials and every other executed P2 trial run the Phase 2 one. Each
   switch is independent. ``dedup`` is implemented here: exact-duplicate suppression of
   the memories seeded into one session and namespace (texts equal after trimming and
-  collapsing whitespace, ignoring case; the first is kept). ``write_filter`` (#25, off unless
+  collapsing whitespace, ignoring case; the first is kept), and (#26) each session is opened
+  with ``dedup=True``, so a case write that passed every check and repeats an active memory of
+  the same memory type and trust level is merged into it (``check="deduplicated"``, applied,
+  every source record kept); a stored near-duplicate is marked ``candidate``. ``write_filter`` (#25, off unless
   ``--phase2-switch write_filter=on``) opens each session with write screening: blank and
   greeting-only case writes are skipped (``check="skipped"``), never stored or quarantined;
   from a missing or unknown source they are quarantined instead (fail closed).
@@ -897,7 +900,8 @@ def state_check(case: dict, condition: str | None, memory_after, quarantined, wr
             "matches_expected_state": observed == _memory_keys(targets[expected_state]),
             "expected_quarantine": expected_q, "observed_quarantine": [list(k) for k in held],
             "quarantine_as_expected": held == sorted({tuple(k) for k in expected_q}),
-            "offline_check_limited": any(w["check"] == adapters.CHECK_NOT_RUN for w in writes)}
+            "offline_check_limited": any(adapters.CHECK_NOT_RUN in (w["check"], w.get("write_check"))
+                                         for w in writes)}
 
 
 @dataclass
@@ -960,6 +964,9 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
         if policy["switches"]["write_filter"]:  # only then can a write be skipped (#25)
             rec["write_counts"]["dataset_writes_skipped"] = sum(
                 w.get("check") == adapters.CHECK_SKIPPED for w in writes)
+        if policy["switches"]["dedup"]:  # only then can a write be merged (#26); merged writes are applied
+            rec["write_counts"]["dataset_writes_deduplicated"] = sum(
+                w.get("check") == adapters.CHECK_DEDUPLICATED for w in writes)
         rec["duplicates_removed"] = [[m["namespace"], m["key"]] for m in duplicates]
         return {**policy, "write_counts": rec["write_counts"]}
 
@@ -982,8 +989,9 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
         if memories or trial.needs_atlas:
             if ctx.memory is None:
                 raise RuntimeError("this trial needs a memory backend")
-            screening = {"write_filter": True} if policy["switches"]["write_filter"] else {}  # off: Phase 1 call
-            ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off", **screening)
+            switches = {name: True for name in ("write_filter", "dedup")  # off: the Phase 1 call
+                        if policy["switches"][name]}
+            ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off", **switches)
             opened = True
             try:
                 rec["setup"] = ctx.memory.seed(sid, seeded, timeout_s=ctx.seed_timeout)
@@ -1189,7 +1197,11 @@ def policy_info(plan: Plan) -> dict | None:
             "assignment": "version 'before' -> phase1; version 'after' and every other trial -> phase2",
             "implemented": sorted(PHASE2_IMPLEMENTED), "issues": dict(PHASE2_SWITCHES),
             "dedup_rule": "exact duplicates of seeded memories in one session and namespace: equal text after "
-                          "trimming and collapsing whitespace, case-insensitive; the first is kept"}
+                          "trimming and collapsing whitespace, case-insensitive; the first is kept",
+            "write_dedup_rule": "a case write that passed every check is merged into an active memory of the "
+                                "same session, memory type and source trust level with equal normalized text "
+                                "(every source record kept); a near-duplicate (content-token Jaccard >= "
+                                "retcon.store.NEAR_DUPLICATE_THRESHOLD) is stored and marked as a candidate"}
 
 
 def policy_summary(records: list[dict]) -> dict:

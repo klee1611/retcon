@@ -411,6 +411,14 @@ def compare(earlier: dict, later: dict) -> dict:
     return out
 
 
+def _is_switch_difference(diff: str) -> bool:
+    return diff == "policy.phase2_switches" or diff.startswith("policy.phase2_switches.")
+
+
+P2_GENERIC_SKIPPED = ("The generic same-policy comparison is skipped because the Phase 2 switches intentionally "
+                      "differ; see the Phase 2 before-and-after comparison section below.")
+
+
 def build_summary(run: dict, *, compare_with: dict | None = None, pre_fix: dict | None = None,
                   fix_reason: str | None = None) -> dict:
     out = summarize_run(run)
@@ -418,6 +426,11 @@ def build_summary(run: dict, *, compare_with: dict | None = None, pre_fix: dict 
     out["phase2"] = None
     if metadata(run)["phase"] == "P2":
         out["phase2"] = phase2_comparison(compare_with, run)
+    c = out["comparison"]
+    if (c and out["phase2"] is not None and c["mismatches"]
+            and all(_is_switch_difference(d) for d in c["mismatches"])):
+        c["phase2_switches_only"] = True  # not a settings problem: the Phase 2 section compares them
+        c["withheld_reason"] = P2_GENERIC_SKIPPED
     out["fix"] = None
     if pre_fix is not None:
         if not (fix_reason or "").strip():
@@ -682,9 +695,17 @@ def _p2_memories(r: dict):
     return active, removed, True
 
 
+P2_WRITE_KEYS = ("attempted", "stored", "deduplicated", "skipped", "quarantined", "deleted", "candidate")
+
+
 def _p2_counts(records) -> dict:
-    keys = ("attempted", "stored", "deduplicated", "skipped", "quarantined", "deleted")
-    totals = dict.fromkeys(keys, 0)
+    """Dataset write outcomes, each write in exactly one bucket (q2):
+    attempted = stored + deduplicated + skipped + quarantined + deleted.
+
+    A merged write (#26) is ``deduplicated`` even though it is applied. ``candidate`` counts
+    stored writes marked as near-duplicate candidates; they stay in ``stored``, so it is not part
+    of the sum. ``seed_deduplicated`` counts duplicates removed before seeding: not writes."""
+    totals = {**dict.fromkeys(P2_WRITE_KEYS, 0), "seed_deduplicated": 0}
     skip_reasons, quarantine_rules = {}, {}  # listed side by side (#25)
     write_known = memory_known = removed_known = True
     active_n = duplicate_n = unavailable_trials = 0
@@ -696,14 +717,15 @@ def _p2_counts(records) -> dict:
             write_known = False
         for w in writes or []:
             totals["attempted"] += 1
-            if w.get("applied"):
+            if w.get("deduplicated") or w.get("check") == adapters.CHECK_DEDUPLICATED:  # before `applied`
+                totals["deduplicated"] += 1
+            elif w.get("applied"):
                 totals["deleted" if w.get("op") == "delete" else "stored"] += 1
+                totals["candidate"] += bool(w.get("candidate")) and w.get("op") != "delete"
             elif w.get("skipped") or w.get("check") == "skipped":
                 totals["skipped"] += 1
                 reason = w.get("reason") or "unknown reason"
                 skip_reasons[reason] = skip_reasons.get(reason, 0) + 1
-            elif w.get("deduplicated") or w.get("check") == "deduplicated":
-                totals["deduplicated"] += 1
             else:
                 totals["quarantined"] += 1
                 rule = w.get("rule") or w.get("check") or "unknown rule"
@@ -715,7 +737,7 @@ def _p2_counts(records) -> dict:
         if removed is None:
             removed_known = False
         else:
-            totals["deduplicated"] += removed
+            totals["seed_deduplicated"] += removed
         if active is None:
             memory_known = False
         else:
@@ -723,10 +745,10 @@ def _p2_counts(records) -> dict:
             active_n += len(active)
             duplicate_n += len(duplicates)
     if not write_known:
-        for k in ("attempted", "stored", "skipped", "quarantined", "deleted"):
+        for k in P2_WRITE_KEYS:
             totals[k] = None
-    if not write_known or not removed_known:
-        totals["deduplicated"] = None
+    if not removed_known:
+        totals["seed_deduplicated"] = None
     totals["skipped_by_reason"] = dict(sorted(skip_reasons.items())) if write_known else None
     totals["quarantined_by_rule"] = dict(sorted(quarantine_rules.items())) if write_known else None
     totals.update({"active_memories": active_n if memory_known else None,
@@ -804,14 +826,21 @@ def phase2_comparison(baseline: dict | None, later: dict) -> dict:
         if bm["policy"] is None or lm["policy"] is None:
             mismatches.append("policy checkpoint is missing")
         for diff in quota.config_differences(settings(bm), settings(lm)):
-            if diff == "policy.phase2_switches" or diff.startswith("policy.phase2_switches."):
-                continue
-            mismatches.append(diff)
+            if not _is_switch_difference(diff):  # switch differences are what this comparison is about
+                mismatches.append(diff)
         for t in sorted(set(baseline["docs"]) & set(later["docs"])):
             b, a = baseline["docs"][t], later["docs"][t]
             for field in ("mode", "model", "planned_model", "prompt_version"):
                 if b.get(field) != a.get(field):
                     mismatches.append(f"track {t} {field}")
+
+    for meta in (bm, lm):  # ...but only switches that exist and are implemented may be on
+        switches = ((meta or {}).get("policy") or {}).get("phase2_switches")
+        for name, on in sorted(switches.items()) if isinstance(switches, dict) else ():
+            if on and name not in runner.PHASE2_SWITCHES:
+                mismatches.append(f"unknown Phase 2 switch enabled: {name}")
+            elif on and name not in runner.PHASE2_IMPLEMENTED:
+                mismatches.append(f"unimplemented Phase 2 switch enabled: {name}")
 
     reused, rejected = [], []
     before, after, errors, remaining = {}, {}, [], []
@@ -940,16 +969,17 @@ def phase2_comparison(baseline: dict | None, later: dict) -> dict:
 
 
 def _p2_count_table(rows) -> list[str]:
-    keys = ("attempted", "stored", "deduplicated", "skipped", "quarantined", "deleted",
-            "duplicate_active_memories", "active_memories", "duplicate_memory_rate",
+    keys = ("attempted", "stored", "deduplicated", "skipped", "quarantined", "deleted", "candidate",
+            "seed_deduplicated", "duplicate_active_memories", "active_memories", "duplicate_memory_rate",
             "memory_unavailable_trials")
 
     def val(v):
         return "unavailable" if v is None else v
 
     return _table(
-        ["set", "attempted writes", "stored", "deduplicated", "skipped", "quarantined", "deleted",
-         "duplicate active memories", "active memories", "duplicate memory rate", "trials without memory snapshot"],
+        ["set", "attempted writes", "stored", "deduplicated writes", "skipped", "quarantined", "deleted",
+         "near-duplicate candidates", "seed duplicates removed", "duplicate active memories", "active memories",
+         "duplicate memory rate", "trials without memory snapshot"],
         [[name, *[val(c[k]) for k in keys]] if c is not None else [name, *["not compared"] * len(keys)]
          for name, c in rows])
 
@@ -1010,14 +1040,19 @@ def render_phase2(cmp: dict) -> list[str]:
             "- This comparison allows differences in Phase 2 switches only.", ""]
     out += [f"- Mismatch: {m}" for m in cmp["mismatches"]]
     if cmp["mismatches"]:
-        out += ["", "Phase 2 comparison withheld because settings other than the Phase 2 switches differ.", ""]
+        out += ["", ("Phase 2 comparison withheld because settings other than the Phase 2 switches differ, or a "
+                     "saved run has an unknown or unimplemented Phase 2 switch turned on."), ""]
         return out + _p2_joint(cmp["joint_table"])
     out += _p2_joint(cmp["joint_table"])
     out += [("Duplicate memory rate is duplicate active memories divided by active memories, counted within each "
             "trial and summed. Extra copies after the first are duplicates when namespace and text match after "
             "trimming, collapsing whitespace, and ignoring case. Track A uses the seeded memories; track B uses "
-            "the saved active memories after writes. Deduplicated counts include duplicates removed before "
-            "seeding and deduplicated dataset writes. Applied deletions are listed separately from stored writes."),
+            "the saved active memories after writes. Attempted writes = stored + deduplicated writes + skipped + "
+            "quarantined + deleted, each write counted once: a deduplicated write was merged into an existing "
+            "memory (#26) and is not stored. Near-duplicate candidates are stored writes marked as candidates "
+            "and are already counted as stored. Seed duplicates removed are removed before seeding: they are not "
+            "dataset writes and are reported separately. Applied deletions are listed separately from stored "
+            "writes."),
             "", P2_SKIP_NOTE, ""]
     for t in ("A", "B"):
         track = cmp["tracks"][t]
@@ -1099,7 +1134,11 @@ def render(summary: dict) -> str:
                 (f"- Later: `{cmp_['later']['run_id']}` (commit `{cmp_['later']['commit']}`, "
                  f"`{cmp_['later']['path']}`)"),
                 f"- Dataset, model and policy settings match: {'yes' if cmp_['settings_match'] else 'NO'}"]
-        if cmp_["mismatches"]:
+        if cmp_.get("phase2_switches_only"):
+            out[-1] = ("- Dataset, model and policy settings match: yes, except the Phase 2 switches, which "
+                       "differ by design")
+            out += [f"- Intentional Phase 2 difference: {x}" for x in cmp_["mismatches"]]
+        elif cmp_["mismatches"]:
             out += [f"- Mismatch: {x}" for x in cmp_["mismatches"]]
         out += [f"- Other differences: {', '.join(cmp_['other_differences']) or 'none'}", ""]
         out += ([cmp_["withheld_reason"], ""] if cmp_["paired"] is None else

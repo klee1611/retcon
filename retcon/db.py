@@ -118,17 +118,17 @@ def _base(db: Database):
 
 
 def make_store(db: Database, *, session_id: str, enabled: bool = True,
-               typed_memory: bool = False, write_filter: bool = False):
+               typed_memory: bool = False, write_filter: bool = False, dedup: bool = False):
     """A RetconStore view bound to one session.
 
     The base store is built once per (client, database) and reused, because
     building it costs several round trips; each call returns a cheap view that
     can only read and write `session_id`'s namespaces. `typed_memory` is the
-    Phase 2 typed-record switch (#24) and `write_filter` the write-screening
-    switch (#25), both off by default.
+    Phase 2 typed-record switch (#24), `write_filter` the write-screening
+    switch (#25) and `dedup` the write-deduplication switch (#26), all off by default.
     """
     return _base(db).for_session(session_id, enabled=enabled, typed_memory=typed_memory,
-                                 write_filter=write_filter)
+                                 write_filter=write_filter, dedup=dedup)
 
 
 def make_admin_store(db: Database, *, enabled: bool = True):

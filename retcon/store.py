@@ -98,7 +98,7 @@ def typed_writes(rows) -> dict:
             typed = cut is not None and next(
                 (t for j, t in reversed(per_key.get(k, [])) if j < cut), False)
         else:
-            typed = h.get("op") in ("put", "release") and h.get("typed_write") is True
+            typed = h.get("op") in ("put", "release", DEDUP_OP) and h.get("typed_write") is True
         per_key.setdefault(k, []).append((i, typed))
         latest[k] = (h.get("value_after"), typed)
     return latest
@@ -185,11 +185,66 @@ def screen_write(value: dict) -> Decision | None:
 
 
 def write_counts(db, session_id: str) -> dict:
-    """A session's put writes: attempted = stored + skipped + quarantined (deletes not counted)."""
-    counts = {"stored": db["memory_history"].count_documents({"session_id": session_id, "op": "put"}),
+    """A session's writes, each in exactly one bucket (q2):
+    attempted = stored + deduplicated + skipped + quarantined + deleted.
+
+    `deduplicated` counts writes merged into an existing memory (#26), `deleted` the delete and
+    forget events. `candidate` counts stored writes marked as near-duplicate candidates; they are
+    also in `stored`, so it is not part of the sum."""
+    history = db["memory_history"]
+    counts = {"stored": history.count_documents({"session_id": session_id, "op": "put"}),
+              "deduplicated": history.count_documents({"session_id": session_id, "op": DEDUP_OP}),
               "skipped": db["skipped_writes"].count_documents({"session_id": session_id}),
-              "quarantined": db["quarantine"].count_documents({"session_id": session_id})}
-    return {"attempted": sum(counts.values()), **counts}
+              "quarantined": db["quarantine"].count_documents({"session_id": session_id}),
+              "deleted": history.count_documents({"session_id": session_id,
+                                                  "op": {"$in": ["delete", "forget"]}})}
+    candidate = history.count_documents({"session_id": session_id, "op": "put",
+                                         "duplicate_candidates.0": {"$exists": True}})
+    return {"attempted": sum(counts.values()), **counts, "candidate": candidate}
+
+
+# ---- deduplication (issue #26; RetconStore(dedup=True)) -------------------------------------
+# A write that passed every check is merged into an active memory of the same session, memory
+# type and trust level whose text is equal after normalize_text (the rule of
+# evals.adapters.drop_exact_duplicates). The merged memory keeps its text and gains the write's
+# source in `sources`; history records the merge as op DEDUP_OP, so rollback restores it. A write
+# that is not merged is stored, and if its content tokens overlap an active memory's by at least
+# NEAR_DUPLICATE_THRESHOLD (Jaccard), it is marked with those keys in `duplicate_candidates`;
+# nothing is deleted. No model, embedding or vector query is involved.
+DEDUP_OP = "dedup"
+NEAR_DUPLICATE_THRESHOLD = 0.6
+STOPWORDS = frozenset({
+    "a", "an", "the", "is", "are", "was", "were", "be", "been", "am", "of", "to", "in", "on", "at", "for",
+    "from", "and", "or", "but", "it", "its", "this", "that", "these", "those", "with", "as", "by", "my",
+    "our", "your", "their", "his", "her", "i", "we", "you", "they", "he", "she", "me", "us", "them", "has",
+    "have", "had", "do", "does", "did", "will", "would", "can", "could", "so", "than", "then", "there",
+    "here"})
+_TOKEN_RE = re.compile(r"[^\W_]+")
+
+
+def normalize_text(text: str) -> str:
+    """Trimmed, whitespace collapsed, casefolded: two texts are exact duplicates when this is equal."""
+    return " ".join(text.split()).casefold()
+
+
+def content_tokens(text: str) -> frozenset:
+    """Lowercased words without punctuation, apostrophes or STOPWORDS; a trailing "s" is dropped
+    from words longer than three letters ("blender's" and "blenders" -> "blender")."""
+    words = _TOKEN_RE.findall(text.casefold().replace("'", "").replace("\u2019", ""))
+    return frozenset(w[:-1] if len(w) > 3 and w.endswith("s") else w
+                     for w in words if w not in STOPWORDS)
+
+
+def similarity(a: str, b: str) -> float:
+    """Jaccard overlap of the content tokens of two texts (0.0 when either has none)."""
+    ta, tb = content_tokens(a), content_tokens(b)
+    return len(ta & tb) / len(ta | tb) if ta and tb else 0.0
+
+
+def source_records(value: dict) -> list:
+    """A memory's source records: `sources` if the store kept them, else its one `source`."""
+    sources = value.get("sources")
+    return list(sources) if isinstance(sources, list) else [value.get("source")]
 
 
 def is_untrusted(source: dict) -> bool:
@@ -214,7 +269,7 @@ def source_policy(namespace, value: dict, *, untrusted: bool | None = None) -> D
 
 class RetconStore(MongoDBStore):
     def __init__(self, collection, *, db, enabled=True, session_id=None, typed_memory=False,
-                 write_filter=False, **kwargs):
+                 write_filter=False, dedup=False, **kwargs):
         super().__init__(collection, **kwargs)
         self.db = db
         self.enabled = enabled
@@ -223,15 +278,18 @@ class RetconStore(MongoDBStore):
         self.typed_memory = typed_memory
         # Phase 2 switch (#25), independent of the others. Off: every put is handled as in Phase 1.
         self.write_filter = write_filter
+        # Phase 2 switch (#26), independent of the others. Off: no merging, no candidates.
+        self.dedup = dedup
 
     def for_session(self, session_id: str, *, enabled: bool,
                     typed_memory: bool | None = None,
-                    write_filter: bool | None = None) -> "RetconStore":
+                    write_filter: bool | None = None,
+                    dedup: bool | None = None) -> "RetconStore":
         """A cheap view of this store bound to one session.
 
         MongoDBStore.__init__ makes several round trips (index checks), so a
         process builds one base store and hands out shallow copies per request.
-        `typed_memory=None` and `write_filter=None` keep this store's setting.
+        `typed_memory=None`, `write_filter=None` and `dedup=None` keep this store's setting.
         """
         if self.session_id is not None:
             raise PermissionError("store is already bound to a session")
@@ -244,6 +302,8 @@ class RetconStore(MongoDBStore):
             view.typed_memory = bool(typed_memory)
         if write_filter is not None:
             view.write_filter = bool(write_filter)
+        if dedup is not None:
+            view.dedup = bool(dedup)
         return view
 
     # ---- session scoping ---------------------------------------------
@@ -325,14 +385,14 @@ class RetconStore(MongoDBStore):
             {"namespace_str": self.sep.join(namespace), "key": key})
         return doc["value"] if doc else None
 
-    def _history(self, namespace, key, op, before, after, source, typed_write=False):
+    def _history(self, namespace, key, op, before, after, source, typed_write=False, extra=None):
         # typed_write is server-only: True only when this store typed the value (#24).
         return self.db["memory_history"].insert_one({
             "session_id": self._sid(namespace),
             "namespace": list(namespace), "key": key, "op": op,
             "value_before": before, "value_after": after,
             "source": source, "retcon_enabled": bool(self.enabled),
-            "typed_write": bool(typed_write), "at": _now(),
+            "typed_write": bool(typed_write), "at": _now(), **(extra or {}),
         }).inserted_id
 
     def _update_source(self, source: dict, blocked: bool) -> None:
@@ -405,12 +465,61 @@ class RetconStore(MongoDBStore):
             "typed_record": True})
         return None
 
+    def _active(self, value) -> bool:
+        return (isinstance(value, dict) and value.get("status") == "active"
+                and (self.session_id is None or self.session_id in value.get("readable_by", [])))
+
+    def _kind(self, namespace, key, value: dict, cache: dict, *, incoming=False) -> tuple:
+        """(memory type, trust level) used for matching: with typed memory the typed record's
+        type and level (a stored record's only if the store typed it, never above its source's
+        level); otherwise default_type() and the source's trust_level()."""
+        own = trust_level(value.get("source"))
+        if not getattr(self, "typed_memory", False):
+            return default_type(namespace), own
+        if incoming:
+            return value.get("type"), value.get("trust_level")
+        if self._store_typed(namespace, key, value, cache):
+            return value.get("type"), _lowest([own, value.get("trust_level", "trusted")])
+        return default_type(namespace), own
+
+    def _dedup_match(self, namespace, key, value: dict):
+        """(merge target document or None, near-duplicate candidate keys) for a checked write.
+
+        Only active memories of this session with the same memory type and trust level count.
+        The write's own key is preferred as a merge target. A write that updates an active memory
+        at its own key to a new text is never merged elsewhere (that would leave the old text
+        active): other exact duplicates are then candidates."""
+        cache: dict = {}
+        kind = self._kind(namespace, key, value, cache, incoming=True)
+        norm, text = normalize_text(value["text"]), value["text"]
+        updating = self._active(self._current(namespace, key))
+        same_key = other = None
+        candidates = []
+        docs = self.collection.find({"namespace.0": namespace[0], "value.status": "active"})
+        for d in sorted(docs, key=lambda d: (d.get("created_at") or _now(), d["key"])):
+            ns, k, v = tuple(d["namespace"]), d["key"], d["value"]
+            if (not self._active(v) or not isinstance(v.get("text"), str)
+                    or self._kind(ns, k, v, cache) != kind):
+                continue
+            exact = normalize_text(v["text"]) == norm
+            if ns == tuple(namespace) and k == key:
+                same_key = d if exact else None
+            elif exact and not updating and other is None:
+                other = d
+            elif exact or similarity(text, v["text"]) >= NEAR_DUPLICATE_THRESHOLD:
+                candidates.append(k)
+        target = same_key or other
+        return target, [] if target is not None else candidates
+
     # ---- write path ---------------------------------------------------
     def batch(self, ops):
         ops = list(ops)
         for op in ops:  # all-or-nothing scope check, before any side effect
             if isinstance(op, PutOp) and not self._in_session(op.namespace):
                 raise PermissionError("namespace is outside this session")
+        dedup = getattr(self, "dedup", False)
+        if dedup and sum(isinstance(op, PutOp) for op in ops) > 1:  # each write sees the ones before it
+            return [r for op in ops for r in self.batch([op])]
         kept, keep_flags, pending = [], [], []  # pending: history rows, written after the write
         for op in ops:
             if not isinstance(op, PutOp):
@@ -469,8 +578,24 @@ class RetconStore(MongoDBStore):
                     keep_flags.append(False)
                     continue
                 self._update_source(source, blocked=False)
+            extra = None
+            if dedup and op.namespace and not bad_source:  # after every check: only a clean write merges
+                target, candidates = self._dedup_match(op.namespace, op.key, value)
+                if target is not None:
+                    tns, tkey, before = tuple(target["namespace"]), target["key"], target["value"]
+                    merged = {**before, "sources": [*source_records(before), source]}
+                    pending.append((tns, tkey, DEDUP_OP, before, merged, source,
+                                    self._store_typed(tns, tkey, before, {}),  # the target's provenance
+                                    {"incoming_namespace": list(op.namespace), "incoming_key": op.key}))
+                    kept.append(PutOp(namespace=tns, key=tkey, value=merged)); keep_flags.append(True)
+                    continue
+                value.pop("duplicate_candidates", None)  # store-set fields, never the caller's
+                value["sources"] = [source]
+                if candidates:
+                    value["duplicate_candidates"] = candidates
+                    extra = {"duplicate_candidates": candidates}
             pending.append((op.namespace, op.key, "put",
-                            self._current(op.namespace, op.key), value, source, typed))
+                            self._current(op.namespace, op.key), value, source, typed, extra))
             kept.append(op); keep_flags.append(True)
         self._raw_reads = True  # super().batch reads through self.get/self.search
         try:
