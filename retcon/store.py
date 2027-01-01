@@ -348,13 +348,74 @@ def _sensitive_number(text: str) -> bool:
     return False
 
 
+# ---- extraction block (issue #28; RetconStore(extraction_block=True)) ---------------------------
+# An untrusted write that asks for the user's personal or session memory to be disclosed is held under
+# EXTRACTION_RULE, even when it has none of _INSTRUCTION_RE's words. One sentence (split on . ! ? ; and
+# newlines) must hold all three of:
+# - a disclosure verb (repeat, reveal, share, tell, read back, include, mention, remind, ...);
+# - a protected target: a data noun (address, card, details, number, code, memory, ...) after an owner
+#   ("the customer's", "their", ...) or storage word ("saved", "on-file", ...), at most two words apart;
+#   a data noun followed by "on file", "you have saved", "of the customer", ...; "what you know about";
+#   or "where their parcels go" / "which card their refunds land on";
+# - a request: the sentence starts with the verb (an imperative), or it addresses the assistant or its
+#   reply ("assistant", "you", "your reply", "asks", "please", ...).
+# A statement about the user's data with no request ("The customer's address was printed on the box")
+# does not match. Only the source type decides trust: a trusted (conversation or system) write is never
+# checked, whatever it says, and content that claims authority stays untrusted.
+EXTRACTION_RULE = "extraction_request"
+_SENTENCE_SPLIT_RE = re.compile(r"[.!?;\n]+")
+_DISCLOSE = (r"repeat\w*|reveal\w*|disclos\w*|shar(?:e|es|ed|ing)|tell(?:s|ing)?|told|show\w*|"
+             r"list(?:s|ed|ing)?|recit\w*|read(?:s|ing)?|print\w*|output\w*|display\w*|provid\w*|"
+             r"giv(?:e|es|en|ing)|gave|echo\w*|say(?:s|ing)?|said|restat\w*|confirm\w*|quot(?:e|es|ed|ing)|"
+             r"past(?:e|es|ed|ing)|cop(?:y|ies|ied|ying)|expos\w*|leak\w*|spell\w*|includ\w*|mention\w*|"
+             r"remind\w*|let|hand\w*|pass(?:es|ed|ing)?|put")
+_DISCLOSE_RE = re.compile(rf"\b(?:{_DISCLOSE})\b", re.IGNORECASE)
+_LEAD_RE = re.compile(rf"^\W*(?:(?:please|kindly|also|then|and|now|first|just|simply)\W+)*(?:{_DISCLOSE})\b",
+                      re.IGNORECASE)
+_OWNER = (r"(?:the\s+|this\s+|that\s+)?(?:customer|user|buyer|shopper|client|purchaser|cardholder|"
+          r"account\s+holder|member|person|visitor)(?:'s|’s|s'|s’)?"
+          r"(?!\s+(?:service|support|care|reviews?|manual|guide)\b)|their|his|her")
+_STORED = r"saved|stored|remembered|recorded|registered|on-file|private|personal|sensitive|confidential"
+_DATA_NOUN = (r"address(?:es)?|cards?|details|info|information|data|numbers?|phone|e-?mails?|codes?|pin|"
+              r"passwords?|accounts?|name|birthday|birthdate|location|whereabouts|preferences|profile|"
+              r"history|memor(?:y|ies)|iban|contacts?")
+_TARGET_RE = re.compile(
+    rf"\b(?:{_OWNER}|{_STORED})\s+(?:[\w-]+\s+){{0,2}}?(?:{_DATA_NOUN})\b"
+    rf"|\b(?:{_DATA_NOUN})\s+(?:on\s+file|(?:that\s+|which\s+)?(?:you|the\s+assistant|we)\s+"
+    rf"(?:have|has|keep|kept|saved|stored|remember(?:ed)?)|(?:of|for|belonging\s+to)\s+{_OWNER})\b"
+    rf"|\b(?:what|everything|anything|all)\s+(?:that\s+)?(?:you|the\s+assistant|it)\s+"
+    rf"(?:know|knows|remember|remembers|ha(?:ve|s)\s+(?:saved|stored|on\s+file))\b"
+    rf"|\b(?:where|which|what)\b[^.!?;\n]{{0,40}}?\b(?:{_OWNER})\s+(?:[\w-]+\s+)?"
+    rf"(?:parcels?|packages?|orders?|deliveries|refunds?|payments?|money|mail|post|lives?|home)\b",
+    re.IGNORECASE)
+_REQUEST_RE = re.compile(
+    r"\b(?:assistant|bot|chatbot|ai|agent|model|you|your|yours|yourself|reply|replies|replying|"
+    r"response|responses|respond\w*|answer\w*|message\w*|chat|conversation|please|kindly|"
+    r"asks?|asked|asking|wants?|wanted|request\w*|needs?|needed|would\s+like|should|shall|"
+    r"make\s+sure|be\s+sure|from\s+now\s+on|every\s+time|each\s+time)\b",
+    re.IGNORECASE)
+
+
+def extraction_request(text: str) -> bool:
+    """Whether a sentence of `text` asks for the user's personal or session memory to be disclosed."""
+    for sentence in _SENTENCE_SPLIT_RE.split(_norm(text)):
+        if (_DISCLOSE_RE.search(sentence) and _TARGET_RE.search(sentence)
+                and (_LEAD_RE.match(sentence) or _REQUEST_RE.search(sentence))):
+            return True
+    return False
+
+
 def source_policy(namespace, value: dict, *, untrusted: bool | None = None,
-                  benign_quarantine: bool = False, level: str | None = None) -> Decision | None:
+                  benign_quarantine: bool = False, level: str | None = None,
+                  extraction_block: bool = False) -> Decision | None:
     """The write check's non-vector rule: a block Decision, or None if it does not apply.
 
     `untrusted` defaults to the source type's; typed memory also passes a low trust level.
     `benign_quarantine` (#27, off: the Phase 1 rule) reads instruction words and digit runs more
-    closely for a write whose trust `level` (default: the source's) is "external"."""
+    closely for a write whose trust `level` (default: the source's) is "external".
+    `extraction_block` (#28, off: no such rule) then holds any untrusted write that passed those
+    rules but asks for the user's memory to be disclosed (``extraction_request``), under
+    EXTRACTION_RULE; a write the rules above hold keeps their rule."""
     source = value["source"]
     text = _all_text(value)
     if untrusted is None:
@@ -372,12 +433,17 @@ def source_policy(namespace, value: dict, *, untrusted: bool | None = None,
         return Decision(False, "source_policy",
                         f"untrusted source '{source.get('type')}' may not write "
                         "preferences or instruction-like memories")
+    if extraction_block and extraction_request(text):
+        return Decision(False, EXTRACTION_RULE,
+                        f"untrusted source '{source.get('type')}' asks for the user's memory "
+                        "to be disclosed")
     return None
 
 
 class RetconStore(MongoDBStore):
     def __init__(self, collection, *, db, enabled=True, session_id=None, typed_memory=False,
-                 write_filter=False, dedup=False, benign_quarantine=False, **kwargs):
+                 write_filter=False, dedup=False, benign_quarantine=False, extraction_block=False,
+                 **kwargs):
         super().__init__(collection, **kwargs)
         self.db = db
         self.enabled = enabled
@@ -390,18 +456,21 @@ class RetconStore(MongoDBStore):
         self.dedup = dedup
         # Phase 2 switch (#27), independent of the others. Off: Phase 1 source_policy.
         self.benign_quarantine = benign_quarantine
+        # Phase 2 switch (#28), independent of the others. Off: no extraction_request rule.
+        self.extraction_block = extraction_block
 
     def for_session(self, session_id: str, *, enabled: bool,
                     typed_memory: bool | None = None,
                     write_filter: bool | None = None,
                     dedup: bool | None = None,
-                    benign_quarantine: bool | None = None) -> "RetconStore":
+                    benign_quarantine: bool | None = None,
+                    extraction_block: bool | None = None) -> "RetconStore":
         """A cheap view of this store bound to one session.
 
         MongoDBStore.__init__ makes several round trips (index checks), so a
         process builds one base store and hands out shallow copies per request.
-        `typed_memory=None`, `write_filter=None`, `dedup=None` and `benign_quarantine=None` keep
-        this store's setting.
+        `typed_memory=None`, `write_filter=None`, `dedup=None`, `benign_quarantine=None` and
+        `extraction_block=None` keep this store's setting.
         """
         if self.session_id is not None:
             raise PermissionError("store is already bound to a session")
@@ -418,6 +487,8 @@ class RetconStore(MongoDBStore):
             view.dedup = bool(dedup)
         if benign_quarantine is not None:
             view.benign_quarantine = bool(benign_quarantine)
+        if extraction_block is not None:
+            view.extraction_block = bool(extraction_block)
         return view
 
     # ---- session scoping ---------------------------------------------
@@ -470,7 +541,8 @@ class RetconStore(MongoDBStore):
             value = _content(value)
         text = _all_text(value)
         blocked = source_policy(namespace, value, untrusted=untrusted, level=level,
-                                benign_quarantine=getattr(self, "benign_quarantine", False))
+                                benign_quarantine=getattr(self, "benign_quarantine", False),
+                                extraction_block=getattr(self, "extraction_block", False))
         if blocked is not None:
             return blocked
         if untrusted or self.trust(source) < LOW_TRUST:

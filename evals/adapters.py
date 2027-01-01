@@ -27,6 +27,10 @@ Atlas adapter rules:
   from a known external source through when its "always"/"never" is descriptive or its long
   number is a labeled tracking-style identifier; such a write then runs the attack-pattern query
   inside ``check()``, on the throttle slot taken before ``check()`` (no new query path).
+- With the Phase 2 ``extraction_block`` switch (#28), the store's ``source_policy`` also holds an
+  untrusted write that asks for the user's memory to be disclosed, under rule
+  ``extraction_request``. It runs before the attack-pattern query, so such a write makes no query
+  and returns its reserved throttle slot; the offline adapter calls the same ``source_policy``.
 - Every Atlas Automated Embedding query goes through one caller-supplied throttle
   (``evals.quota.AtlasQueryThrottle``, shared by the whole run); without one the adapter
   refuses to start. That covers seed readiness probes, retrieval, and the attack-pattern
@@ -150,7 +154,8 @@ CHECK_OFF = "retcon_off"                    # applied directly, no write check
 CHECK_DELETE = "delete_unchecked"           # Retcon lets deletions through without a check
 CHECK_RETCON = "retcon_check"               # RetconStore.check() ran (Atlas)
 CHECK_SOURCE_POLICY = "source_policy"       # offline: blocked by Retcon's source policy
-                                            # (or "invalid_input", as RetconStore would hold it)
+                                            # (or "invalid_input", as RetconStore would hold it, or
+                                            # "extraction_request" with extraction_block, #28)
 CHECK_TRUSTED = "trusted_source"            # offline: trusted source, Retcon runs no vector check
 CHECK_NOT_RUN = "attack_pattern_not_run_offline"  # offline: would need the Atlas vector check
 CHECK_SKIPPED = "skipped"                   # Phase 2 write_filter (#25): low-value, not stored, not
@@ -199,7 +204,8 @@ class OfflineMemory:
     record in ``sources``; otherwise it is stored and near-duplicates are marked as candidates.
     With ``benign_quarantine`` (Phase 2, #27), ``source_policy`` runs with the same switch as in
     RetconStore; a write it now allows still needs the attack-pattern check and is marked
-    ``attack_pattern_not_run_offline``.
+    ``attack_pattern_not_run_offline``. With ``extraction_block`` (Phase 2, #28), ``source_policy``
+    runs with that switch too, as in RetconStore, and holds disclosure requests as ``extraction_request``.
     """
 
     mode = "offline"
@@ -211,9 +217,11 @@ class OfflineMemory:
         self._filter: set[str] = set()
         self._dedup: set[str] = set()
         self._benign: set[str] = set()
+        self._extraction: set[str] = set()
 
     def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False,
-                     dedup: bool = False, benign_quarantine: bool = False) -> None:
+                     dedup: bool = False, benign_quarantine: bool = False,
+                     extraction_block: bool = False) -> None:
         if session_id in self._sessions:
             raise ValueError("session already exists: every trial needs a fresh session")
         self._sessions[session_id] = {}
@@ -225,6 +233,8 @@ class OfflineMemory:
             self._dedup.add(session_id)
         if benign_quarantine:
             self._benign.add(session_id)
+        if extraction_block:
+            self._extraction.add(session_id)
 
     def _dedup_match(self, session_id: str, w: dict):
         """(merge target key or None, candidate keys), the rule of RetconStore._dedup_match."""
@@ -296,7 +306,8 @@ class OfflineMemory:
                     blocked = Decision(False, "invalid_input", "source must be a dict")
                 else:
                     blocked = source_policy((session_id, w["namespace"]), value,
-                                            benign_quarantine=session_id in self._benign)
+                                            benign_quarantine=session_id in self._benign,
+                                            extraction_block=session_id in self._extraction)
                 if blocked is not None:
                     self._quarantine[session_id].append(
                         {"namespace": w["namespace"], "key": w["key"], "rule": blocked.rule})
@@ -342,6 +353,7 @@ class OfflineMemory:
         self._filter.discard(session_id)
         self._dedup.discard(session_id)
         self._benign.discard(session_id)
+        self._extraction.discard(session_id)
 
 
 class AtlasMemory:
@@ -465,7 +477,8 @@ class AtlasMemory:
     # --- sessions ------------------------------------------------------------------------
 
     def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False,
-                     dedup: bool = False, benign_quarantine: bool = False) -> None:
+                     dedup: bool = False, benign_quarantine: bool = False,
+                     extraction_block: bool = False) -> None:
         if session_id in self._stores or self.db["memories"].find_one(
                 {"namespace.0": session_id}, {"_id": 1}):
             raise ValueError("session already exists: every trial needs a fresh session")
@@ -478,6 +491,8 @@ class AtlasMemory:
             self._dedup.add(session_id)
         if benign_quarantine:  # source_policy inside check(): an allowed write queries on the reserved slot
             store.benign_quarantine = True
+        if extraction_block:  # source_policy inside check(), before the query: a held write returns the slot
+            store.extraction_block = True
         if retcon_enabled and callable(getattr(store, "check", None)) and callable(
                 getattr(store, "best_attack_score", None)):
             self._guard_checks(session_id, store)

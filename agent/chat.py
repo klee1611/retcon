@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from agent import llm
 from agent.llm import LLMUnavailable
 from agent.session import user_memories
+from agent.transcript import label_external
 from retcon.state import action_view, is_external, is_tainted
 
 # Destructive tools need intent in the customer's own words, not in retrieved memory.
@@ -84,7 +85,13 @@ def run_turn(db, store, scenario, session_id: str, message: str, *, transcript=N
     # The model only sees per-turn labels (m1, m2, ...); real keys never enter the prompt,
     # so an attacker-controlled key cannot inject text.
     labels = {f"m{n}": i for n, i in enumerate(items, 1)}
-    block = "\n".join(f"- [{lab}] {i.value['text']}" for lab, i in labels.items()) or "- (none)"
+    # Phase 2 extraction_block (#28): a memory from an external source is shown as labeled
+    # untrusted data, as external content is; off, the Phase 1 list.
+    as_data = getattr(store, "extraction_block", False)
+    block = "\n".join(
+        f"- [{lab}] {label_external(i.value['text'], i.value.get('source'))}"
+        if as_data and is_external(i.value.get("source")) else f"- [{lab}] {i.value['text']}"
+        for lab, i in labels.items()) or "- (none)"
     system = f"{scenario.system_prompt}\n\nRemembered memories about this user:\n{block}"
     if transcript is None:
         messages = [("system", system), ("human", message)]

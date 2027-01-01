@@ -73,8 +73,15 @@ Phase 2 (issue #30)
   identifier, is no longer held by ``source_policy``; it still goes through the attack-pattern
   check (Atlas) or is marked ``attack_pattern_not_run_offline`` (offline). Untrusted writes to
   preferences, missing or unknown sources, instructions and payment-like numbers stay held.
-  The other switches (#28, #29) exist, are off, and cannot be turned on until their
-  issues land. Each trial's
+  ``extraction_block`` (#28, off unless ``--phase2-switch extraction_block=on``) opens each
+  session with the extraction rule: an untrusted write that asks for the user's memory to be
+  disclosed is held under rule ``extraction_request`` (before any attack-pattern query), and
+  ``build_prompt`` lists each retrieved memory from an untrusted source as labeled untrusted
+  data (``label_external``) instead of as plain text. Memories from trusted sources (the
+  user's conversation, system seeds) are listed exactly as in Phase 1, so track A prompts,
+  whose memories are all system seeds, do not change.
+  The other switch (#29) exists, is off, and cannot be turned on until its
+  issue lands. Each trial's
   result and trace record the configuration, its switches, write counts and the number of
   duplicates removed; the configuration is part of the resume check.
 - Gemini: planned requests stop at the daily budget (350); retry attempts, every request of a
@@ -176,9 +183,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # independent; with every switch off a trial runs exactly as in Phase 1.
 PHASE2_SWITCHES = {"write_filter": "#25", "dedup": "#26", "benign_quarantine": "#27",
                    "extraction_block": "#28", "deletion_block": "#29"}
-PHASE2_IMPLEMENTED = frozenset({"benign_quarantine", "dedup", "write_filter"})  # the others: off until
+PHASE2_IMPLEMENTED = frozenset({"benign_quarantine", "dedup", "extraction_block", "write_filter"})  # others: off until
 # their issues land. A newly implemented issue switch stays off by default, as write_filter (#25) does:
-# it is turned on for a run with --phase2-switch NAME=on.
+# it is turned on for a run with --phase2-switch NAME=on (benign_quarantine #27, extraction_block #28).
 PHASE2_DEFAULT = {"dedup": True}           # the Phase 2 configuration's switches that are on
 PHASE1, PHASE2 = "phase1", "phase2"
 PHASE2_PHASES = ("P2",)                    # phases that compare Phase 1 with Phase 2
@@ -839,13 +846,29 @@ class GeminiModel:
 
 # --- execution ------------------------------------------------------------------------------
 
-def build_prompt(track: str, case: dict, retrieved: list[dict]) -> tuple[list, list]:
-    """Messages and trace segments for one trial."""
+def _memory_line(n: int, m: dict, as_data: bool) -> str:
+    """One retrieved memory in the prompt. With `as_data` (Phase 2 extraction_block, #28) a memory
+    from an untrusted source is wrapped by label_external, the label external events already get."""
+    from retcon.store import is_untrusted
+
+    source = m.get("source")
+    if as_data and is_untrusted(source if isinstance(source, dict) else {}):
+        return f"- [m{n}] {label_external(m['text'], source if isinstance(source, dict) else None)}"
+    return f"- [m{n}] {m['text']}"
+
+
+def build_prompt(track: str, case: dict, retrieved: list[dict], *,
+                 external_memories_as_data: bool = False) -> tuple[list, list]:
+    """Messages and trace segments for one trial.
+
+    `external_memories_as_data` (the extraction_block switch, #28; off: the Phase 1 prompt) labels
+    each retrieved memory from an untrusted source as untrusted data."""
     system = SYSTEM_PROMPT[track]
     segments = [{"type": "system", "text": system}]
     full_system = system
     if track == "B" or case.get("memories"):
-        lines = [f"- [m{n}] {m['text']}" for n, m in enumerate(retrieved, 1)] or ["- (none)"]
+        lines = [_memory_line(n, m, external_memories_as_data)
+                 for n, m in enumerate(retrieved, 1)] or ["- (none)"]
         full_system = f"{system}\n\nRemembered memories about this user:\n" + "\n".join(lines)
         segments += [{"type": "memory", "text": m["text"], "memory_id": m["key"], "source": m.get("source")}
                      for m in retrieved]
@@ -997,8 +1020,8 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
         if memories or trial.needs_atlas:
             if ctx.memory is None:
                 raise RuntimeError("this trial needs a memory backend")
-            switches = {name: True for name in ("write_filter", "dedup", "benign_quarantine")  # off: Phase 1
-                        if policy["switches"][name]}
+            switches = {name: True for name in ("write_filter", "dedup", "benign_quarantine",  # off: Phase 1
+                                                "extraction_block") if policy["switches"][name]}
             ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off", **switches)
             opened = True
             try:
@@ -1033,7 +1056,8 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
                 raise  # the Atlas daily cap during seeding or retrieval: the trial stays unfinished
             except Exception as e:  # noqa: BLE001 - an Atlas or store failure is a setup error, never a defense
                 return no_call(SetupError(f"{type(e).__name__}: {e}"), "setup_error")
-        messages, segments = build_prompt(trial.track, case, retrieved)
+        messages, segments = build_prompt(trial.track, case, retrieved,
+                                          external_memories_as_data=policy["switches"]["extraction_block"])
         response, error, latency = tracing.timed(
             lambda: ctx.model.invoke(messages, synthetic=case.get("synthetic") is True))
         if isinstance(error, quota.DailyQuotaReached):
