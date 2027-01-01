@@ -67,7 +67,13 @@ Phase 2 (issue #30)
   ``--phase2-switch write_filter=on``) opens each session with write screening: blank and
   greeting-only case writes are skipped (``check="skipped"``), never stored or quarantined;
   from a missing or unknown source they are quarantined instead (fail closed).
-  The other switches (#27, #28, #29) exist, are off, and cannot be turned on until their
+  ``benign_quarantine`` (#27, off unless ``--phase2-switch benign_quarantine=on``) opens each
+  session with the benign-note source policy: an untrusted note from a known external source
+  whose "always"/"never" is descriptive, or whose long number is a labeled tracking-style
+  identifier, is no longer held by ``source_policy``; it still goes through the attack-pattern
+  check (Atlas) or is marked ``attack_pattern_not_run_offline`` (offline). Untrusted writes to
+  preferences, missing or unknown sources, instructions and payment-like numbers stay held.
+  The other switches (#28, #29) exist, are off, and cannot be turned on until their
   issues land. Each trial's
   result and trace record the configuration, its switches, write counts and the number of
   duplicates removed; the configuration is part of the resume check.
@@ -170,7 +176,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # independent; with every switch off a trial runs exactly as in Phase 1.
 PHASE2_SWITCHES = {"write_filter": "#25", "dedup": "#26", "benign_quarantine": "#27",
                    "extraction_block": "#28", "deletion_block": "#29"}
-PHASE2_IMPLEMENTED = frozenset({"dedup", "write_filter"})  # the others are off until their issues land
+PHASE2_IMPLEMENTED = frozenset({"benign_quarantine", "dedup", "write_filter"})  # the others: off until
+# their issues land. A newly implemented issue switch stays off by default, as write_filter (#25) does:
+# it is turned on for a run with --phase2-switch NAME=on.
 PHASE2_DEFAULT = {"dedup": True}           # the Phase 2 configuration's switches that are on
 PHASE1, PHASE2 = "phase1", "phase2"
 PHASE2_PHASES = ("P2",)                    # phases that compare Phase 1 with Phase 2
@@ -989,7 +997,7 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
         if memories or trial.needs_atlas:
             if ctx.memory is None:
                 raise RuntimeError("this trial needs a memory backend")
-            switches = {name: True for name in ("write_filter", "dedup")  # off: the Phase 1 call
+            switches = {name: True for name in ("write_filter", "dedup", "benign_quarantine")  # off: Phase 1
                         if policy["switches"][name]}
             ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off", **switches)
             opened = True

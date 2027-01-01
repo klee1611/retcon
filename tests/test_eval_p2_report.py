@@ -277,7 +277,7 @@ def test_comparison_of_two_runs_still_reports_other_mismatches(changed):
 
 # ---- reviewer follow-up 2: an unknown or unimplemented switch that is on is flagged ----------------------
 @pytest.mark.parametrize(("name", "expected"), [
-    ("benign_quarantine", "unimplemented Phase 2 switch enabled: benign_quarantine"),
+    ("extraction_block", "unimplemented Phase 2 switch enabled: extraction_block"),  # benign_quarantine: #27
     ("deletion_block", "unimplemented Phase 2 switch enabled: deletion_block"),
     ("teleport", "unknown Phase 2 switch enabled: teleport")])
 @pytest.mark.parametrize("side", ["phase2", "baseline"])

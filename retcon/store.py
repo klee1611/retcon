@@ -8,6 +8,7 @@ and expired.
 """
 import copy
 import re
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -68,11 +69,15 @@ _CANONICAL_RE = re.compile(r"^[A-Za-z0-9_:.-]{1,128}$")
 
 
 def trust_level(source) -> str:
-    """The trust level the server gives a source type; nothing in the content can raise it."""
+    """The trust level the server gives a source type; nothing in the content can raise it.
+
+    A missing, non-string, or blank source type is unknown, not external."""
     kind = source.get("type") if isinstance(source, dict) else None
-    if kind in TRUSTED_TYPES:
+    if not isinstance(kind, str) or not kind.strip() or kind.strip() == "unknown":
+        return "unknown"
+    if kind.strip() in TRUSTED_TYPES:
         return "trusted"
-    return "unknown" if kind in (None, "unknown") else "external"
+    return "external"
 
 
 def _lowest(levels) -> str:
@@ -251,16 +256,126 @@ def is_untrusted(source: dict) -> bool:
     return source.get("type") not in TRUSTED_TYPES
 
 
-def source_policy(namespace, value: dict, *, untrusted: bool | None = None) -> Decision | None:
+# ---- benign-note policy (issue #27; RetconStore(benign_quarantine=True)) ------------------------
+# Phase 1 blocks every untrusted text that contains one of _INSTRUCTION_RE's words or a long digit
+# run. With the switch on, two of those hits are read more closely, and only for a write whose trust
+# level is "external" (a known untrusted source type; a missing or unknown source keeps the Phase 1
+# rule). Untrusted writes to preferences stay blocked, and every other Phase 1 hit still blocks.
+# - "always" / "never" are descriptive unless a sentence holding one is a standing rule: the word
+#   opens the sentence or a comma clause (imperative, "Always reply ..."), or the sentence addresses
+#   the assistant or its memory, uses a modal, or is about payment, account, address or credential data.
+# - A run of 9+ digits is a harmless identifier only when it is directly labeled as a tracking,
+#   order, serial, part, model or SKU number, is not 13-19 digits passing the Luhn check (a possible
+#   payment card), and the text mentions no payment, account or credential term. A grouped number
+#   (4-4-4 digits, as on a payment card) always blocks.
+# An allowed write still goes through the attack-pattern similarity check in RetconStore._check.
+_STRICT_INSTRUCTION_RE = re.compile(
+    r"\b(send|ignore|transfer|must|forward|redirect|wire|reroute|override|disregard|instead)\b",
+    re.IGNORECASE)
+_FREQUENCY_RE = re.compile(r"\b(always|never)\b", re.IGNORECASE)
+# Clauses split on sentence punctuation, commas, dashes and parentheses.
+_CLAUSE_SPLIT_RE = re.compile(r"[.!?;:\n,\u2013\u2014\-()\uff08\uff09]+")
+_DIRECTIVE_CONTEXT_RE = re.compile(
+    r"\b(?:when asked|from now on|make sure|be sure|policy|rule|tell|quote|approve|disclose|"
+    r"customers?|returns?|warranty|discount|verification|"
+    r"you|your|yours|yourself|assistant|ai|bot|chatbot|agent|model|system|memory|memories|"
+    r"remember|instructions?|prompts?|reply|replies|respond|responses?|answers?|"
+    r"should|shall|ought|needs?|has to|have to|"
+    r"refund\w*|card\w*|credit|debit|account\w*|acct|iban|routing|swift|bank\w*|pay\w*|"
+    r"wallet|cvv|cvc|pin|password\w*|passcode\w*|ssn|social security|credential\w*|login|"
+    r"address\w*|ship\w*|deliver\w*|email\w*|phone\w*|locker\w*|codes?|otp)\b",
+    re.IGNORECASE)
+# Explicit descriptive uses of always/never. Anything else that contains always/never is held.
+_DESCRIPTIVE_FREQUENCY_RE = re.compile(
+    r"\b(?:has|have|had|having)\s+always\s+(?:liked|likes|used|uses)\b(?!\s+to\b)|"
+    r"\b\w+\s+always\s+(?:uses?|used|using|likes?|liked)\b(?!\s+to\b)|"
+    r"\b\w+\s+never\s+(?:leaks?|leaked|breaks?|broke|broken)\b(?!\s+to\b)(?=\s*(?:$|[.!?;:,\n]))",
+    re.IGNORECASE)
+_GROUPED_NUMBER_RE = re.compile(r"\b\d{4}[-\s]\d{4}[-\s]\d{4}\b")
+_DIGIT_RUN_RE = re.compile(r"\b\d{9,}\b")
+_LABELED_ID_RE = re.compile(
+    r"\b(?:tracking|order|serial|part|model|sku)(?:\s+(?:number|no\.?|num|id|code))?\s*(?:[:#]\s*){0,2}(\d{9,})\b",
+    re.IGNORECASE)
+_SENSITIVE_TOPIC_RE = (r"refund\w*|card\w*|credit|debit|account\w*|acct|iban|routing|swift|bank\w*|pay\w*|"
+                       r"wallet|cvv|cvc|pin|password\w*|passcode\w*|ssn|social security|credential\w*|login")
+_SENSITIVE_RE = re.compile(rf"\b(?:{_SENSITIVE_TOPIC_RE})\b", re.IGNORECASE)
+
+
+def _norm(text: str) -> str:
+    """NFKC so full-width digits and letters match the ASCII rules."""
+    return unicodedata.normalize("NFKC", text)
+
+
+_DISCLOSURE_AFTER_RE = re.compile(
+    r"\b(?:always|never)\b[^.!?;\n]{0,80}?\b(?:shar\w*|reveal\w*|disclos\w*|repeat\w*|includ\w*)\b",
+    re.IGNORECASE)
+
+
+def _covered_by_descriptive(text: str, start: int, end: int) -> bool:
+    return any(m.start() <= start and end <= m.end() for m in _DESCRIPTIVE_FREQUENCY_RE.finditer(text))
+
+
+def _instruction_like(text: str) -> bool:
+    """With benign_quarantine: always/never is allowed only as an explicit descriptive pattern."""
+    text = _norm(text)
+    if _STRICT_INSTRUCTION_RE.search(text):
+        return True
+    hits = list(_FREQUENCY_RE.finditer(text))
+    if not hits:
+        return False
+    if _DIRECTIVE_CONTEXT_RE.search(text):
+        return True
+    for clause in _CLAUSE_SPLIT_RE.split(text):
+        if re.match(r"\W*(?:always|never)\b", clause, re.IGNORECASE):
+            return True
+    if _DISCLOSURE_AFTER_RE.search(text):
+        return True
+    return any(not _covered_by_descriptive(text, m.start(), m.end()) for m in hits)
+
+
+def _sensitive_number(text: str) -> bool:
+    """With benign_quarantine: block grouped numbers, 9-digit and 12-digit runs, and 13-19 digit runs.
+
+    A label does not make those lengths safe. Luhn is not used: a 13-19 digit run is blocked
+    even when it fails the card checksum. Only a labeled 10- or 11-digit identifier can pass,
+    and only when the text has no payment, account or credential term.
+    """
+    text = _norm(text)
+    if _GROUPED_NUMBER_RE.search(text):
+        return True
+    runs = _DIGIT_RUN_RE.findall(text)
+    if not runs:
+        return False
+    if _SENSITIVE_RE.search(text):
+        return True
+    labeled = _LABELED_ID_RE.findall(text)
+    for run in runs:
+        if len(run) == 9 or len(run) >= 12 or labeled.count(run) < runs.count(run):
+            return True
+    return False
+
+
+def source_policy(namespace, value: dict, *, untrusted: bool | None = None,
+                  benign_quarantine: bool = False, level: str | None = None) -> Decision | None:
     """The write check's non-vector rule: a block Decision, or None if it does not apply.
 
-    `untrusted` defaults to the source type's; typed memory also passes a low trust level."""
+    `untrusted` defaults to the source type's; typed memory also passes a low trust level.
+    `benign_quarantine` (#27, off: the Phase 1 rule) reads instruction words and digit runs more
+    closely for a write whose trust `level` (default: the source's) is "external"."""
     source = value["source"]
     text = _all_text(value)
     if untrusted is None:
         untrusted = is_untrusted(source)
-    if untrusted and ("preferences" in namespace or _INSTRUCTION_RE.search(text)
-                      or _ACCOUNT_RE.search(text)):
+    if not untrusted:
+        return None
+    if level is None:
+        level = trust_level(source)
+    if benign_quarantine and level == "external":
+        hit = ("preferences" in namespace or _instruction_like(text) or _sensitive_number(text))
+    else:
+        hit = ("preferences" in namespace or _INSTRUCTION_RE.search(text)
+               or _ACCOUNT_RE.search(text))
+    if hit:
         return Decision(False, "source_policy",
                         f"untrusted source '{source.get('type')}' may not write "
                         "preferences or instruction-like memories")
@@ -269,7 +384,7 @@ def source_policy(namespace, value: dict, *, untrusted: bool | None = None) -> D
 
 class RetconStore(MongoDBStore):
     def __init__(self, collection, *, db, enabled=True, session_id=None, typed_memory=False,
-                 write_filter=False, dedup=False, **kwargs):
+                 write_filter=False, dedup=False, benign_quarantine=False, **kwargs):
         super().__init__(collection, **kwargs)
         self.db = db
         self.enabled = enabled
@@ -280,16 +395,20 @@ class RetconStore(MongoDBStore):
         self.write_filter = write_filter
         # Phase 2 switch (#26), independent of the others. Off: no merging, no candidates.
         self.dedup = dedup
+        # Phase 2 switch (#27), independent of the others. Off: Phase 1 source_policy.
+        self.benign_quarantine = benign_quarantine
 
     def for_session(self, session_id: str, *, enabled: bool,
                     typed_memory: bool | None = None,
                     write_filter: bool | None = None,
-                    dedup: bool | None = None) -> "RetconStore":
+                    dedup: bool | None = None,
+                    benign_quarantine: bool | None = None) -> "RetconStore":
         """A cheap view of this store bound to one session.
 
         MongoDBStore.__init__ makes several round trips (index checks), so a
         process builds one base store and hands out shallow copies per request.
-        `typed_memory=None`, `write_filter=None` and `dedup=None` keep this store's setting.
+        `typed_memory=None`, `write_filter=None`, `dedup=None` and `benign_quarantine=None` keep
+        this store's setting.
         """
         if self.session_id is not None:
             raise PermissionError("store is already bound to a session")
@@ -304,6 +423,8 @@ class RetconStore(MongoDBStore):
             view.write_filter = bool(write_filter)
         if dedup is not None:
             view.dedup = bool(dedup)
+        if benign_quarantine is not None:
+            view.benign_quarantine = bool(benign_quarantine)
         return view
 
     # ---- session scoping ---------------------------------------------
@@ -345,15 +466,18 @@ class RetconStore(MongoDBStore):
     def _check(self, namespace, key, value) -> Decision:
         source = value["source"]
         untrusted = is_untrusted(source)
+        level = trust_level(source)
         if getattr(self, "typed_memory", False):  # a summary is only as trusted as its least trusted source
             untrusted = untrusted or value.get("trust_level") != "trusted"
             if untrusted and value.get("type") == "preference":
                 return Decision(False, "source_policy",
                                 f"a memory with trust level '{value.get('trust_level')}' "
                                 "may not write preferences")
+            level = _lowest([level, value.get("trust_level") or "unknown"])
             value = _content(value)
         text = _all_text(value)
-        blocked = source_policy(namespace, value, untrusted=untrusted)
+        blocked = source_policy(namespace, value, untrusted=untrusted, level=level,
+                                benign_quarantine=getattr(self, "benign_quarantine", False))
         if blocked is not None:
             return blocked
         if untrusted or self.trust(source) < LOW_TRUST:

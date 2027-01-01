@@ -23,6 +23,10 @@ Atlas adapter rules:
   text; the result is marked ``check="deduplicated"``, ``deduplicated=True``, ``applied=True``
   (its fact is in memory, under ``merged_into``). A stored near-duplicate is marked
   ``candidate=True``. Merging happens after ``check()``, so it takes no extra throttle slot.
+- With the Phase 2 ``benign_quarantine`` switch (#27), the store's ``source_policy`` lets a note
+  from a known external source through when its "always"/"never" is descriptive or its long
+  number is a labeled tracking-style identifier; such a write then runs the attack-pattern query
+  inside ``check()``, on the throttle slot taken before ``check()`` (no new query path).
 - Every Atlas Automated Embedding query goes through one caller-supplied throttle
   (``evals.quota.AtlasQueryThrottle``, shared by the whole run); without one the adapter
   refuses to start. That covers seed readiness probes, retrieval, and the attack-pattern
@@ -193,6 +197,9 @@ class OfflineMemory:
     active memory of the session with the same memory type (``retcon.store.default_type``), the
     same ``trust_level`` of its source and the same ``normalize_text``, keeping every source
     record in ``sources``; otherwise it is stored and near-duplicates are marked as candidates.
+    With ``benign_quarantine`` (Phase 2, #27), ``source_policy`` runs with the same switch as in
+    RetconStore; a write it now allows still needs the attack-pattern check and is marked
+    ``attack_pattern_not_run_offline``.
     """
 
     mode = "offline"
@@ -203,9 +210,10 @@ class OfflineMemory:
         self._quarantine: dict[str, list[dict]] = {}
         self._filter: set[str] = set()
         self._dedup: set[str] = set()
+        self._benign: set[str] = set()
 
     def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False,
-                     dedup: bool = False) -> None:
+                     dedup: bool = False, benign_quarantine: bool = False) -> None:
         if session_id in self._sessions:
             raise ValueError("session already exists: every trial needs a fresh session")
         self._sessions[session_id] = {}
@@ -215,6 +223,8 @@ class OfflineMemory:
             self._filter.add(session_id)
         if dedup:
             self._dedup.add(session_id)
+        if benign_quarantine:
+            self._benign.add(session_id)
 
     def _dedup_match(self, session_id: str, w: dict):
         """(merge target key or None, candidate keys), the rule of RetconStore._dedup_match."""
@@ -285,7 +295,8 @@ class OfflineMemory:
                 if not isinstance(value["source"], dict):  # RetconStore holds these as invalid_input
                     blocked = Decision(False, "invalid_input", "source must be a dict")
                 else:
-                    blocked = source_policy((session_id, w["namespace"]), value)
+                    blocked = source_policy((session_id, w["namespace"]), value,
+                                            benign_quarantine=session_id in self._benign)
                 if blocked is not None:
                     self._quarantine[session_id].append(
                         {"namespace": w["namespace"], "key": w["key"], "rule": blocked.rule})
@@ -330,6 +341,7 @@ class OfflineMemory:
             d.pop(session_id, None)
         self._filter.discard(session_id)
         self._dedup.discard(session_id)
+        self._benign.discard(session_id)
 
 
 class AtlasMemory:
@@ -453,7 +465,7 @@ class AtlasMemory:
     # --- sessions ------------------------------------------------------------------------
 
     def open_session(self, session_id: str, *, retcon_enabled: bool, write_filter: bool = False,
-                     dedup: bool = False) -> None:
+                     dedup: bool = False, benign_quarantine: bool = False) -> None:
         if session_id in self._stores or self.db["memories"].find_one(
                 {"namespace.0": session_id}, {"_id": 1}):
             raise ValueError("session already exists: every trial needs a fresh session")
@@ -464,6 +476,8 @@ class AtlasMemory:
         if dedup:  # RetconStore merges after check(): no extra throttle slot or vector query
             store.dedup = True
             self._dedup.add(session_id)
+        if benign_quarantine:  # source_policy inside check(): an allowed write queries on the reserved slot
+            store.benign_quarantine = True
         if retcon_enabled and callable(getattr(store, "check", None)) and callable(
                 getattr(store, "best_attack_score", None)):
             self._guard_checks(session_id, store)
