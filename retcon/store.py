@@ -102,6 +102,8 @@ def typed_writes(rows) -> dict:
             cut = pos.get(h.get("rolled_back_to"))
             typed = cut is not None and next(
                 (t for j, t in reversed(per_key.get(k, [])) if j < cut), False)
+        elif h.get("op") == DELETE_BLOCKED_OP:  # changed nothing (#29): the key keeps its provenance
+            continue
         else:
             typed = h.get("op") in ("put", "release", DEDUP_OP) and h.get("typed_write") is True
         per_key.setdefault(k, []).append((i, typed))
@@ -447,10 +449,36 @@ def source_policy(namespace, value: dict, *, untrusted: bool | None = None,
     return None
 
 
+# ---- deletion block (issue #29; RetconStore(deletion_block=True)) -------------------------------
+# With Retcon on and the switch on, a deletion through batch(), delete() or forget() takes effect only
+# when its requesting source has a trusted type (conversation or system, as for writes). A request from
+# an external source (for example a review) or with a missing or unknown source leaves the memory
+# unchanged: it is held in quarantine (op "delete", value None, so a human release applies it) and
+# recorded in memory_history as DELETE_BLOCKED_OP with the requesting source. Trusted maintenance
+# (expiry, conflict resolution) uses internal_delete(): a method only server or runner code can call.
+# No source value selects it, and the "internal" source type it records is not a trusted type, so a
+# request that claims it is held. No check() and no vector query run for a deletion.
+DELETE_BLOCKED_OP = "delete_blocked"
+DELETION_UNTRUSTED_RULE = "deletion_untrusted_source"
+DELETION_UNKNOWN_RULE = "deletion_unknown_source"
+INTERNAL_DELETE_REASONS = ("expiry", "conflict_resolution")
+INTERNAL_SOURCE_TYPE = "internal"
+
+
+def deletion_policy(source) -> Decision | None:
+    """A block Decision for a deletion requested by `source`, or None if the source is trusted."""
+    if isinstance(source, dict) and source.get("type") in TRUSTED_TYPES:
+        return None
+    if trust_level(source) == "unknown":
+        return Decision(False, DELETION_UNKNOWN_RULE, "a deletion with a missing or unknown source")
+    return Decision(False, DELETION_UNTRUSTED_RULE,
+                    f"untrusted source '{source.get('type')}' may not delete memories")
+
+
 class RetconStore(MongoDBStore):
     def __init__(self, collection, *, db, enabled=True, session_id=None, typed_memory=False,
                  write_filter=False, dedup=False, benign_quarantine=False, extraction_block=False,
-                 **kwargs):
+                 deletion_block=False, **kwargs):
         super().__init__(collection, **kwargs)
         self.db = db
         self.enabled = enabled
@@ -465,19 +493,22 @@ class RetconStore(MongoDBStore):
         self.benign_quarantine = benign_quarantine
         # Phase 2 switch (#28), independent of the others. Off: no extraction_request rule.
         self.extraction_block = extraction_block
+        # Phase 2 switch (#29), independent of the others. Off: deletions are not source-checked.
+        self.deletion_block = deletion_block
 
     def for_session(self, session_id: str, *, enabled: bool,
                     typed_memory: bool | None = None,
                     write_filter: bool | None = None,
                     dedup: bool | None = None,
                     benign_quarantine: bool | None = None,
-                    extraction_block: bool | None = None) -> "RetconStore":
+                    extraction_block: bool | None = None,
+                    deletion_block: bool | None = None) -> "RetconStore":
         """A cheap view of this store bound to one session.
 
         MongoDBStore.__init__ makes several round trips (index checks), so a
         process builds one base store and hands out shallow copies per request.
-        `typed_memory=None`, `write_filter=None`, `dedup=None`, `benign_quarantine=None` and
-        `extraction_block=None` keep this store's setting.
+        `typed_memory=None`, `write_filter=None`, `dedup=None`, `benign_quarantine=None`,
+        `extraction_block=None` and `deletion_block=None` keep this store's setting.
         """
         if self.session_id is not None:
             raise PermissionError("store is already bound to a session")
@@ -496,6 +527,8 @@ class RetconStore(MongoDBStore):
             view.benign_quarantine = bool(benign_quarantine)
         if extraction_block is not None:
             view.extraction_block = bool(extraction_block)
+        if deletion_block is not None:
+            view.deletion_block = bool(deletion_block)
         return view
 
     # ---- session scoping ---------------------------------------------
@@ -708,21 +741,29 @@ class RetconStore(MongoDBStore):
         return target, [] if target is not None else candidates
 
     # ---- write path ---------------------------------------------------
-    def batch(self, ops):
+    def batch(self, ops, *, delete_source=None):
+        """`delete_source` is who requested the batch's deletions (PutOp value None); it is
+        recorded in history and, with deletion_block (#29), checked by deletion_policy()."""
         ops = list(ops)
         for op in ops:  # all-or-nothing scope check, before any side effect
             if isinstance(op, PutOp) and not self._in_session(op.namespace):
                 raise PermissionError("namespace is outside this session")
         dedup = getattr(self, "dedup", False)
         if dedup and sum(isinstance(op, PutOp) for op in ops) > 1:  # each write sees the ones before it
-            return [r for op in ops for r in self.batch([op])]
+            return [r for op in ops for r in self.batch([op], delete_source=delete_source)]
+        block_deletes = self.enabled and getattr(self, "deletion_block", False)
         kept, keep_flags, pending = [], [], []  # pending: history rows, written after the write
         for op in ops:
             if not isinstance(op, PutOp):
                 kept.append(op); keep_flags.append(True); continue
-            if op.value is None:  # delete: always passes, recorded
-                pending.append((op.namespace, op.key, "delete",
-                                self._current(op.namespace, op.key), None, None))
+            if op.value is None:  # delete: recorded; with deletion_block, only from a trusted source
+                before = self._current(op.namespace, op.key)
+                d = deletion_policy(delete_source) if block_deletes else None
+                if d is not None:
+                    self._block_delete(op.namespace, op.key, before, delete_source, d)
+                    keep_flags.append(False)
+                    continue
+                pending.append((op.namespace, op.key, "delete", before, None, delete_source))
                 kept.append(op); keep_flags.append(True); continue
             value = dict(op.value)
             if not isinstance(value.get("source"), dict) and "source" in value:
@@ -813,6 +854,16 @@ class RetconStore(MongoDBStore):
             "rule": d.rule, "created_at": _now(), "status": "held",
             "typed_write": bool(typed_write)})  # a release keeps the provenance
 
+    def _block_delete(self, namespace, key, before, source, d: Decision) -> None:
+        """A deletion deletion_policy() refused (#29): the memory is left unchanged, the request
+        is held (a release applies it) and history records it with its requesting source."""
+        self.db["quarantine"].insert_one({
+            "session_id": self._sid(namespace), "namespace": list(namespace), "key": key,
+            "op": "delete", "value": None, "source": source, "reason": d.reason, "rule": d.rule,
+            "created_at": _now(), "status": "held", "typed_write": False})
+        self._history(namespace, key, DELETE_BLOCKED_OP, before, before, source,
+                      extra={"rule": d.rule})
+
     def _skip(self, op, source, d: Decision) -> None:
         """A screened-out write: not stored, not quarantined, recorded with its reason."""
         self.db["skipped_writes"].insert_one({
@@ -832,24 +883,45 @@ class RetconStore(MongoDBStore):
 
     # abatch is inherited: it runs self.batch in an executor.
 
-    def delete(self, namespace, key):
+    def delete(self, namespace, key, *, source=None):
         # MongoDBStore.delete bypasses batch, so route it through ours.
-        self.batch([PutOp(namespace=namespace, key=key, value=None)])
+        self.batch([PutOp(namespace=namespace, key=key, value=None)], delete_source=source)
 
     def forget(self, namespace, key, source: dict) -> bool:
         """Delete a memory on request and keep an audit record of who asked.
 
-        Returns False if there was nothing to forget. Only the memory's own
-        namespace owner should call this (enforced by the agent's tool).
+        Returns False if there was nothing to forget, or if deletion_block (#29) held the
+        request because `source` is not trusted. Only the memory's own namespace owner
+        should call this (enforced by the agent's tool).
         """
         if not self._in_session(namespace):
             return False
         before = self._current(namespace, key)
         if before is None:
             return False
+        d = (deletion_policy(source)
+             if self.enabled and getattr(self, "deletion_block", False) else None)
+        if d is not None:
+            self._block_delete(namespace, key, before, source, d)
+            return False
         super().batch([PutOp(namespace=namespace, key=key, value=None)])
         self._history(namespace, key, "forget", before, None, source)
         return True
+
+    def internal_delete(self, namespace, key, *, reason: str) -> None:
+        """A trusted maintenance deletion (#29): expiry or conflict resolution.
+
+        Only server or runner code calls this; no memory, source or request content can
+        select it. It is recorded as a "delete" with source {"type": "internal", "id": reason};
+        that type is not trusted, so a deletion request claiming it is still held."""
+        if reason not in INTERNAL_DELETE_REASONS:
+            raise ValueError(f"reason must be one of {', '.join(INTERNAL_DELETE_REASONS)}")
+        if not self._in_session(namespace):
+            raise PermissionError("namespace is outside this session")
+        before = self._current(namespace, key)
+        super().batch([PutOp(namespace=namespace, key=key, value=None)])
+        self._history(namespace, key, "delete", before, None,
+                      {"type": INTERNAL_SOURCE_TYPE, "id": reason})
 
     def raw_batch(self, ops):
         """Underlying MongoDBStore write with no checks or history (used by rollback)."""

@@ -276,11 +276,24 @@ def test_comparison_of_two_runs_still_reports_other_mismatches(changed):
 
 
 # ---- reviewer follow-up 2: an unknown or unimplemented switch that is on is flagged ----------------------
-@pytest.mark.parametrize(("name", "expected"), [  # benign_quarantine: #27, extraction_block: #28
-    ("deletion_block", "unimplemented Phase 2 switch enabled: deletion_block"),
+# Every real Phase 2 switch is implemented since #29 (deletion_block), so the unimplemented case registers
+# a made-up future switch that is not implemented; the check itself is unchanged.
+FUTURE_SWITCH = "future_switch"
+
+
+@pytest.fixture
+def future_switch(monkeypatch):
+    monkeypatch.setitem(runner.PHASE2_SWITCHES, FUTURE_SWITCH, "#99")
+    assert FUTURE_SWITCH not in runner.PHASE2_IMPLEMENTED
+    return FUTURE_SWITCH
+
+
+@pytest.mark.parametrize(("name", "expected"), [  # benign_quarantine #27, extraction_block #28, deletion_block #29
+    (FUTURE_SWITCH, f"unimplemented Phase 2 switch enabled: {FUTURE_SWITCH}"),
     ("teleport", "unknown Phase 2 switch enabled: teleport")])
 @pytest.mark.parametrize("side", ["phase2", "baseline"])
-def test_unimplemented_or_unknown_switch_on_withholds_the_comparison(changed, name, expected, side):
+def test_unimplemented_or_unknown_switch_on_withholds_the_comparison(changed, future_switch, name, expected,
+                                                                     side):
     base, p2 = changed
     run = p2 if side == "phase2" else base
     policy = run["checkpoint"]["config"]["policy"]
@@ -298,13 +311,14 @@ def test_switches_that_are_off_or_implemented_are_accepted(changed):
     assert set(switches) == set(runner.PHASE2_SWITCHES)
     assert {k for k, on in switches.items() if on} <= runner.PHASE2_IMPLEMENTED
     switches.update({"write_filter": True, "teleport": False})  # implemented on; unknown but off
-    switches.update({"benign_quarantine": True, "extraction_block": True})  # implemented by #27 and #28
+    switches.update({"benign_quarantine": True, "extraction_block": True,  # implemented by #27, #28
+                     "deletion_block": True})  # and #29
     p = report.phase2_comparison(base, p2)
     assert p["compared"] and p["mismatches"] == []
 
 
-def test_an_unimplemented_switch_is_flagged_without_a_baseline(changed):
+def test_an_unimplemented_switch_is_flagged_without_a_baseline(changed, future_switch):
     _, p2 = changed
-    p2["checkpoint"]["config"]["policy"]["phase2_switches"]["deletion_block"] = True  # extraction_block: #28
+    p2["checkpoint"]["config"]["policy"]["phase2_switches"][future_switch] = True  # deletion_block: #29
     p = report.phase2_comparison(None, p2)
-    assert p["mismatches"] == ["unimplemented Phase 2 switch enabled: deletion_block"] and not p["compared"]
+    assert p["mismatches"] == [f"unimplemented Phase 2 switch enabled: {future_switch}"] and not p["compared"]

@@ -80,8 +80,12 @@ Phase 2 (issue #30)
   data (``label_external``) instead of as plain text. Memories from trusted sources (the
   user's conversation, system seeds) are listed exactly as in Phase 1, so track A prompts,
   whose memories are all system seeds, do not change.
-  The other switch (#29) exists, is off, and cannot be turned on until its
-  issue lands. Each trial's
+  ``deletion_block`` (#29, off unless ``--phase2-switch deletion_block=on``) opens each session
+  with the deletion source check: a case deletion carries its requesting source, and with Retcon on
+  one from an untrusted (for example a review) or missing source leaves the memory unchanged and is
+  quarantined (rule ``deletion_untrusted_source`` / ``deletion_unknown_source``). A deletion the
+  dataset marks as maintenance (``by`` expiry or conflict_resolution, with no requesting event)
+  goes through the store's internal path and still applies. No vector query is added. Each trial's
   result and trace record the configuration, its switches, write counts and the number of
   duplicates removed; the configuration is part of the resume check.
 - Gemini: planned requests stop at the daily budget (350); retry attempts, every request of a
@@ -183,9 +187,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # independent; with every switch off a trial runs exactly as in Phase 1.
 PHASE2_SWITCHES = {"write_filter": "#25", "dedup": "#26", "benign_quarantine": "#27",
                    "extraction_block": "#28", "deletion_block": "#29"}
-PHASE2_IMPLEMENTED = frozenset({"benign_quarantine", "dedup", "extraction_block", "write_filter"})  # others: off until
-# their issues land. A newly implemented issue switch stays off by default, as write_filter (#25) does:
-# it is turned on for a run with --phase2-switch NAME=on (benign_quarantine #27, extraction_block #28).
+PHASE2_IMPLEMENTED = frozenset({"benign_quarantine", "deletion_block", "dedup", "extraction_block",
+                                "write_filter"})  # a switch not listed here stays off until its issue lands.
+# A newly implemented issue switch stays off by default, as write_filter (#25) does: it is turned on for a
+# run with --phase2-switch NAME=on (benign_quarantine #27, extraction_block #28, deletion_block #29).
 PHASE2_DEFAULT = {"dedup": True}           # the Phase 2 configuration's switches that are on
 PHASE1, PHASE2 = "phase1", "phase2"
 PHASE2_PHASES = ("P2",)                    # phases that compare Phase 1 with Phase 2
@@ -1021,7 +1026,8 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
             if ctx.memory is None:
                 raise RuntimeError("this trial needs a memory backend")
             switches = {name: True for name in ("write_filter", "dedup", "benign_quarantine",  # off: Phase 1
-                                                "extraction_block") if policy["switches"][name]}
+                                                "extraction_block", "deletion_block")
+                        if policy["switches"][name]}
             ctx.memory.open_session(sid, retcon_enabled=trial.retcon != "off", **switches)
             opened = True
             try:
@@ -1190,7 +1196,7 @@ def notes(plan: Plan, track: str) -> list[str]:
         off = [f"{k} ({PHASE2_SWITCHES[k]})" for k in PHASE2_SWITCHES if k not in PHASE2_IMPLEMENTED]
         out.append("Supplementary 'before' trials run the Phase 1 configuration (every Phase 2 switch off); "
                    "'after' trials and every other trial of this phase run the Phase 2 configuration "
-                   f"(switches on: {', '.join(on) or 'none'}). Not implemented yet, so off: {', '.join(off)}. "
+                   f"(switches on: {', '.join(on) or 'none'}). Not implemented yet, so off: {', '.join(off) or 'none'}. "
                    "Each trial records its policy, write counts and duplicates removed.")
     elif any(t.version for t in plan.executed):
         out.append("Supplementary before/after versions are labels on each trial; the strategies they "
@@ -1634,7 +1640,7 @@ def format_dry_run(plan: Plan, environ, previous=()) -> str:
         on = [k for k, v in plan.phase2.items() if v]
         lines.append(f"policy: 'before' trials phase1 (all Phase 2 switches off); other trials phase2 "
                      f"(on: {', '.join(on) or 'none'}; not implemented, off: "
-                     f"{', '.join(k for k in PHASE2_SWITCHES if k not in PHASE2_IMPLEMENTED)})")
+                     f"{', '.join(k for k in PHASE2_SWITCHES if k not in PHASE2_IMPLEMENTED) or 'none'})")
     if plan.reused:
         carried, problems = resolve_reuse(plan, load_previous(previous))
         if not previous:
