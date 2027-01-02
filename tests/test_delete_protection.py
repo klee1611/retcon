@@ -10,7 +10,17 @@ from types import SimpleNamespace
 
 import pytest
 from langgraph.store.base import Item, PutOp
-from test_memory_types import CONV, NOTES, OTHER, PREFS, REVIEW, SID, SYSTEM, FakeDB, make
+from test_memory_types import (
+    CONV,
+    NOTES,
+    OTHER,
+    PREFS,
+    REVIEW,
+    SID,
+    SYSTEM,
+    FakeDB,
+    make,
+)
 from test_source_policy import _atlas
 from test_write_screening import _NoTrace, _Recording
 
@@ -418,6 +428,7 @@ def test_adapter_deletion_decisions_with_the_switch_on():
         "conv": (True, src, None), "exp": (True, internal, None), "cr": (True, internal, None),
         "fake-by": (False, src, DELETION_UNKNOWN_RULE)}  # only the two maintenance kinds are internal
     assert {k for _, k in snap} == {"rev", "nosrc", "unk", "claim-exp", "claim-int", "fake-by"}
+    assert held == sorted(("preferences", k, r) for k, (ok, _, r) in got.items() if not ok)
 
 
 def test_atlas_adapter_deletions_make_no_query_and_take_no_throttle_slot(monkeypatch):
