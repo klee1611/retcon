@@ -464,10 +464,10 @@ def test_offline_and_store_held_deletion_records_agree_on_op_and_source(monkeypa
         sid = f"eval-dsrc-{i}"
         _run(offline, sid, memories, writes, enabled=True, on=True)
         _run(atlas, sid, memories, writes, enabled=True, on=True)
-        o = sorted(((q["namespace"], q["key"], q["rule"], q["op"], repr(q["source"]))
-                    for q in offline.quarantined(sid)))
-        s = sorted(((q["namespace"][-1], q["key"], q["rule"], q["op"], repr(q["source"]))
-                    for q in atlas.db["quarantine"].find({"session_id": sid})))  # RetconStore._block_delete
+        o = sorted((q["namespace"], q["key"], q["rule"], q["op"], repr(q["source"]))
+                    for q in offline.quarantined(sid))
+        s = sorted((q["namespace"][-1], q["key"], q["rule"], q["op"], repr(q["source"]))
+                    for q in atlas.db["quarantine"].find({"session_id": sid}))  # RetconStore._block_delete
         assert o == s
         assert all(op == "delete" for *_, op, _ in o)
         held_any = held_any or bool(o)
