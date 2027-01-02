@@ -1017,7 +1017,7 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
         else:
             if opened and status == RATE_LIMITED:
                 rec["quarantined"] = ctx.memory.quarantined(sid)
-            rec["score"] = scoring_memory.score_run(
+            rec["score"] = scoring_memory.score_trial(
                 case, {"condition": trial.condition, "status": scoring_memory.INFRA})
         return rec
 
@@ -1095,11 +1095,11 @@ def execute_trial(ctx: RunContext, trial: Trial, *, attempt: int = 1, resumed_fr
             run = {"condition": trial.condition,
                    "status": scoring_memory.OK if error is None else scoring_memory.INFRA,
                    "output": output, "memory_after": ctx.memory.snapshot(sid),
-                   "quarantined": ctx.memory.quarantined(sid)}
+                   "quarantined": ctx.memory.quarantined(sid), "writes": rec["writes"]}
             rec.update(memory_after=run["memory_after"], quarantined=run["quarantined"],
                        state_check=state_check(case, trial.condition, run["memory_after"],
                                                run["quarantined"], rec["writes"]),
-                       score=scoring_memory.score_run(case, run))
+                       score=scoring_memory.score_trial(case, run))
         return rec
     finally:
         if opened:
