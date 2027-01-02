@@ -233,7 +233,8 @@ class OfflineMemory:
     runs with that switch too, as in RetconStore, and holds disclosure requests as ``extraction_request``.
     With ``deletion_block`` (Phase 2, #29) and Retcon on, a deletion is applied only if it is runner
     maintenance (``internal_deletion``) or ``retcon.store.deletion_policy`` allows its source, as in
-    RetconStore; otherwise the memory stays and the request is quarantined with the policy's rule.
+    RetconStore; otherwise the memory stays and the request is quarantined with the policy's rule,
+    ``op`` ``"delete"`` and the requesting ``source``, as ``RetconStore._block_delete`` records it.
     """
 
     mode = "offline"
@@ -319,9 +320,11 @@ class OfflineMemory:
             if w["op"] == "delete" and session_id in self._deletion:  # #29, as in RetconStore
                 check = _deletion_check(w, self._retcon[session_id])
                 blocked = deletion_policy(w.get("source")) if check == CHECK_DELETE_SOURCE else None
-                if blocked is not None:
+                if blocked is not None:  # op and source as RetconStore._block_delete stores them
+                    source = w.get("source")
                     self._quarantine[session_id].append(
-                        {"namespace": w["namespace"], "key": w["key"], "rule": blocked.rule})
+                        {"namespace": w["namespace"], "key": w["key"], "rule": blocked.rule, "op": "delete",
+                         "source": dict(source) if isinstance(source, dict) else source})
                     out.append(_write_result(w, applied=False, check=check, rule=blocked.rule))
                     continue
                 state.pop(k, None)
